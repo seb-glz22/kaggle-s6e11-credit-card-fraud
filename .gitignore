@@ -1,0 +1,46 @@
+# ============================================================================
+# Datos pesados, archivos comprimidos y CSVs masivos (alojar en Releases / LFS)
+# ============================================================================
+raw/
+data_optimized/
+data.tar
+data.tar.*
+*.tar
+*.tar.xz
+*.tar.zst
+*.7z
+*.zip
+*.parquet
+*.csv
+submission.csv
+
+# ============================================================================
+# Carpetas locales no destinadas al repositorio público
+# ============================================================================
+skills/
+.agents/
+.agent/
+
+# ============================================================================
+# Entornos Python, cachés y artefactos temporales de Jupyter
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================================
+# Archivos del sistema operativo y temporales
+# ============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log

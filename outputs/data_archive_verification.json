@@ -1,0 +1,299 @@
+{
+  "verified_utc": "2026-12-23T16:59:58.544451+00:00",
+  "original_payload_bytes": 170438688,
+  "original_payload_mib": 162.543,
+  "original_zip_data_compressed_bytes": 48025323,
+  "original_zip_data_compressed_mib": 45.801,
+  "benchmarks": [
+    {
+      "name": "data.tar.zst",
+      "method": "tar + Zstandard (level 22, max ultra)",
+      "ok": true,
+      "archive_bytes": 39139175,
+      "archive_mib": 37.326,
+      "compression_ratio": 4.355,
+      "size_reduction_pct": 77.04,
+      "compress_seconds": 382.02,
+      "cli_create": "tar --zstd --options zstd:compression-level=22,zstd:threads=0 -cf data.tar.zst raw data_optimized",
+      "cli_extract": "tar --zstd -xf data.tar.zst -C <dest_dir>"
+    },
+    {
+      "name": "data.tar.xz",
+      "method": "tar + XZ/LZMA2 (level 9, solid stream)",
+      "ok": true,
+      "archive_bytes": 36937844,
+      "archive_mib": 35.227,
+      "compression_ratio": 4.614,
+      "size_reduction_pct": 78.33,
+      "compress_seconds": 93.07,
+      "cli_create": "tar -J --options xz:compression-level=9 -cf data.tar.xz raw data_optimized",
+      "cli_extract": "tar -J -xf data.tar.xz -C <dest_dir>",
+      "archive_sha256": "d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0",
+      "final_path": "data.tar.xz"
+    },
+    {
+      "name": "data.7z",
+      "method": "7-Zip LZMA2 (level 9 via bsdtar)",
+      "ok": true,
+      "archive_bytes": 36943921,
+      "archive_mib": 35.232,
+      "compression_ratio": 4.613,
+      "size_reduction_pct": 78.32,
+      "compress_seconds": 93.28,
+      "cli_create": "tar --format 7zip --options 7zip:compression=lzma2,7zip:compression-level=9 -cf data.7z raw data_optimized",
+      "cli_extract": "tar -xf data.7z -C <dest_dir>"
+    }
+  ],
+  "selected_archive": "data.tar.xz",
+  "selected_archive_sha256": "d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0",
+  "decompress_verify_seconds": 1.98,
+  "sha256_all_match": true,
+  "missing_files": [],
+  "extra_files": [],
+  "files_verified": [
+    {
+      "path": "data_optimized/sample_submission.parquet",
+      "bytes_original": 1771458,
+      "bytes_extracted": 1771458,
+      "sha256_original": "e7375ca8e923ab9d6797c6cae93c62cba100e2127edaa1e23f7409e9e2218e58",
+      "sha256_extracted": "e7375ca8e923ab9d6797c6cae93c62cba100e2127edaa1e23f7409e9e2218e58",
+      "sha256_match": true,
+      "format_check": {
+        "type": "parquet",
+        "magic_ok": true,
+        "parquet_version": 2,
+        "columns_count": 2,
+        "columns": [
+          "id",
+          "is_fraud"
+        ],
+        "data_rows": 299984
+      }
+    },
+    {
+      "path": "data_optimized/test.parquet",
+      "bytes_original": 6447606,
+      "bytes_extracted": 6447606,
+      "sha256_original": "c0c65851fad0fa266f422b6d54848ef8e63398ae57e940f74dcf39c7bc198424",
+      "sha256_extracted": "c0c65851fad0fa266f422b6d54848ef8e63398ae57e940f74dcf39c7bc198424",
+      "sha256_match": true,
+      "format_check": {
+        "type": "parquet",
+        "magic_ok": true,
+        "parquet_version": 2,
+        "columns_count": 25,
+        "columns": [
+          "id",
+          "amount_usd",
+          "hours_since_last_txn",
+          "txn_count_last_24h",
+          "distance_from_home_km",
+          "card_age_months",
+          "customer_age",
+          "account_balance_usd",
+          "cvv_retry_count",
+          "velocity_score",
+          "time_of_day_hour",
+          "day_of_week",
+          "merchant_risk_score",
+          "prior_disputes",
+          "merchant_category",
+          "card_type",
+          "auth_method",
+          "channel",
+          "device_type",
+          "is_foreign_transaction",
+          "is_new_merchant",
+          "used_vpn",
+          "ip_country_mismatch",
+          "billing_shipping_mismatch",
+          "is_ai_generated_scam_attempt"
+        ],
+        "data_rows": 299984
+      }
+    },
+    {
+      "path": "data_optimized/train.parquet",
+      "bytes_original": 14218815,
+      "bytes_extracted": 14218815,
+      "sha256_original": "57d576048debe1017b05a7510387c1026b192c5332e175b15ecff5963ed0c059",
+      "sha256_extracted": "57d576048debe1017b05a7510387c1026b192c5332e175b15ecff5963ed0c059",
+      "sha256_match": true,
+      "format_check": {
+        "type": "parquet",
+        "magic_ok": true,
+        "parquet_version": 2,
+        "columns_count": 26,
+        "columns": [
+          "id",
+          "amount_usd",
+          "hours_since_last_txn",
+          "txn_count_last_24h",
+          "distance_from_home_km",
+          "card_age_months",
+          "customer_age",
+          "account_balance_usd",
+          "cvv_retry_count",
+          "velocity_score",
+          "time_of_day_hour",
+          "day_of_week",
+          "merchant_risk_score",
+          "prior_disputes",
+          "merchant_category",
+          "card_type",
+          "auth_method",
+          "channel",
+          "device_type",
+          "is_foreign_transaction",
+          "is_new_merchant",
+          "used_vpn",
+          "ip_country_mismatch",
+          "billing_shipping_mismatch",
+          "is_ai_generated_scam_attempt",
+          "is_fraud"
+        ],
+        "data_rows": 699960
+      }
+    },
+    {
+      "path": "raw/sample_submission.csv",
+      "bytes_original": 8399564,
+      "bytes_extracted": 8399564,
+      "sha256_original": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa",
+      "sha256_extracted": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa",
+      "sha256_match": true,
+      "format_check": {
+        "type": "csv",
+        "columns_count": 2,
+        "columns": [
+          "id",
+          "is_fraud"
+        ],
+        "data_rows": 299984,
+        "sample_first_5_cols": [
+          [
+            "699960",
+            "0.016699525687182123"
+          ],
+          [
+            "699961",
+            "0.016699525687182123"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "raw/test.csv",
+      "bytes_original": 41068069,
+      "bytes_extracted": 41068069,
+      "sha256_original": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+      "sha256_extracted": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+      "sha256_match": true,
+      "format_check": {
+        "type": "csv",
+        "columns_count": 25,
+        "columns": [
+          "id",
+          "amount_usd",
+          "hours_since_last_txn",
+          "txn_count_last_24h",
+          "distance_from_home_km",
+          "card_age_months",
+          "customer_age",
+          "account_balance_usd",
+          "cvv_retry_count",
+          "velocity_score",
+          "time_of_day_hour",
+          "day_of_week",
+          "merchant_risk_score",
+          "prior_disputes",
+          "merchant_category",
+          "card_type",
+          "auth_method",
+          "channel",
+          "device_type",
+          "is_foreign_transaction",
+          "is_new_merchant",
+          "used_vpn",
+          "ip_country_mismatch",
+          "billing_shipping_mismatch",
+          "is_ai_generated_scam_attempt"
+        ],
+        "data_rows": 299984,
+        "sample_first_5_cols": [
+          [
+            "699960",
+            "28.21",
+            "4.52",
+            "4",
+            "17.87"
+          ],
+          [
+            "699961",
+            "644.9",
+            "5.48",
+            "1",
+            "6.68"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "raw/train.csv",
+      "bytes_original": 98533176,
+      "bytes_extracted": 98533176,
+      "sha256_original": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+      "sha256_extracted": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+      "sha256_match": true,
+      "format_check": {
+        "type": "csv",
+        "columns_count": 26,
+        "columns": [
+          "id",
+          "amount_usd",
+          "hours_since_last_txn",
+          "txn_count_last_24h",
+          "distance_from_home_km",
+          "card_age_months",
+          "customer_age",
+          "account_balance_usd",
+          "cvv_retry_count",
+          "velocity_score",
+          "time_of_day_hour",
+          "day_of_week",
+          "merchant_risk_score",
+          "prior_disputes",
+          "merchant_category",
+          "card_type",
+          "auth_method",
+          "channel",
+          "device_type",
+          "is_foreign_transaction",
+          "is_new_merchant",
+          "used_vpn",
+          "ip_country_mismatch",
+          "billing_shipping_mismatch",
+          "is_ai_generated_scam_attempt",
+          "is_fraud"
+        ],
+        "data_rows": 699960,
+        "sample_first_5_cols": [
+          [
+            "0",
+            "61.16",
+            "9.77",
+            "1",
+            "17.78"
+          ],
+          [
+            "1",
+            "24.83",
+            "1.54",
+            "3",
+            "13.06"
+          ]
+        ]
+      }
+    }
+  ]
+}
