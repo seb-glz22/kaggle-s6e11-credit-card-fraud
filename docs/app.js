@@ -1,450 +1,667 @@
 /* ==========================================================================
-   Interactive Portfolio Controller — 100% Audited S6E11 Figures (Zero CDN)
+   Fraud Risk Intelligence — Zero-Black-Box Visual Guide (GDPR & SR 11-7)
+   100% Static Vanilla JS — Animated Flow, GDPR Map, SHAP, 20-Case Committee
    ========================================================================== */
 (function () {
   "use strict";
 
-  // 1. FRAUD PATTERN EXPLORER DATA (100% audited from reporte_corporativo_fraude_s6e11.md)
-  const PATTERN_DATASETS = {
-    auth: {
-      title: "Tasa de fraude por método de autenticación (brecha de 12.9×)",
-      max: 7.0,
-      color: "#C53030",
-      caption: "Hallazgo: operar sin autenticación (6.44%) multiplica por 12.9× el riesgo frente a Biometric (0.50%). Implicación: impulsar biometría/OTP como reto en Banda Ámbar ataca directamente la principal vulnerabilidad de canal.",
-      items: [
-        { label: "No Authentication", val: 6.44, disp: "6.44%", color: "#C53030" },
-        { label: "3D Secure", val: 1.47, disp: "1.47%", color: "#2563EB" },
-        { label: "OTP", val: 1.41, disp: "1.41%", color: "#2563EB" },
-        { label: "PIN", val: 0.87, disp: "0.87%", color: "#0284C7" },
-        { label: "Biometric", val: 0.50, disp: "0.50%", color: "#047857" },
-      ],
-    },
-    merchant: {
-      title: "Tasa de fraude por rubro del comercio (conversión rápida a efectivo)",
-      max: 8.0,
-      color: "#C53030",
-      caption: "Hallazgo: Gift Cards (7.30%), Crypto Exchange (6.53%) y Gaming (5.51%) concentran las mayores tasas de fraude frente a rubros cotidianos como Groceries (1.11%). Implicación: priorizar controles dinámicos sobre rubros líquidos de alta conversión.",
-      items: [
-        { label: "Gift Cards", val: 7.30, disp: "7.30%", color: "#C53030" },
-        { label: "Crypto Exchange", val: 6.53, disp: "6.53%", color: "#C53030" },
-        { label: "Gaming", val: 5.51, disp: "5.51%", color: "#DC2626" },
-        { label: "Electronics", val: 3.08, disp: "3.08%", color: "#D97706" },
-        { label: "Streaming", val: 2.25, disp: "2.25%", color: "#D97706" },
-        { label: "Travel", val: 1.86, disp: "1.86%", color: "#64748B" },
-        { label: "Groceries / Online Retail", val: 1.11, disp: "1.11%", color: "#0284C7" },
-      ],
-    },
-    flags: {
-      title: "Efecto multiplicativo de banderas de riesgo simultáneas (0 a 5)",
-      max: 100.0,
-      color: "#C53030",
-      caption: "Hallazgo: al pasar de 0 banderas activas (0.70%) a 3 (51.89%), 4 (83.93%) o 5 banderas simultáneas (100.0%), el riesgo escala de forma casi vertical. Implicación: las interacciones entre señales justifican árboles de profundidad d=2 frente a reglas aisladas.",
-      items: [
-        { label: "5 banderas activas (n=4)", val: 100.0, disp: "100.0%", color: "#991B1B" },
-        { label: "4 banderas activas (n=112)", val: 83.93, disp: "83.93%", color: "#B91C1C" },
-        { label: "3 banderas activas (n=1,268)", val: 51.89, disp: "51.89%", color: "#DC2626" },
-        { label: "2 banderas activas (n=11,455)", val: 18.18, disp: "18.18%", color: "#D97706" },
-        { label: "1 bandera activa (n=137,966)", val: 3.61, disp: "3.61%", color: "#2563EB" },
-        { label: "0 banderas activas (n=549,155)", val: 0.70, disp: "0.70%", color: "#047857" },
-      ],
-    },
-    age_amount: {
-      title: "Exposición por edad del titular y modalidades por monto (curva en U)",
-      max: 3.5,
-      color: "#6D28D9",
-      caption: "Hallazgo: la incidencia crece monotónicamente con la edad (0.41% en 18–25 años hasta 2.82% en >75 años) y dibuja una curva en U por monto (card testing en $1–$9: 1.63%, valle en $27–$32: 1.20%, liquidación en >$90: 2.92%). Implicación: evaluar sesgo/equidad regulatoria de customer_age antes de bloqueos automáticos.",
-      items: [
-        { label: "Monto decil superior (>$90)", val: 2.92, disp: "2.92%", color: "#C53030" },
-        { label: "Edad > 75 años", val: 2.82, disp: "2.82%", color: "#6D28D9" },
-        { label: "Edad 66–75 años", val: 2.57, disp: "2.57%", color: "#7C3AED" },
-        { label: "Monto decil bajo ($1–$9, card testing)", val: 1.63, disp: "1.63%", color: "#D97706" },
-        { label: "Consumo habitual ($27–$32)", val: 1.20, disp: "1.20%", color: "#0284C7" },
-        { label: "Edad 18–25 años", val: 0.41, disp: "0.41%", color: "#047857" },
-      ],
-    },
-  };
+  const ZBB_BASE =
+    "https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md";
 
-  function renderPatternChart(key) {
-    const ds = PATTERN_DATASETS[key];
-    const target = document.getElementById("pattern-chart");
-    if (!ds || !target) return;
-    let html = `<div style="font-weight:700;color:#0F172A;margin-bottom:14px;font-size:0.95rem;">${ds.title}</div><div class="bar-list">`;
-    ds.items.forEach((it) => {
-      const pct = Math.max(2, (it.val / ds.max) * 100).toFixed(1);
-      html += `
-        <div class="bar-row">
-          <div class="bar-label" title="${it.label}">${it.label}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${it.color};"></div></div>
-          <div class="bar-val">${it.disp}</div>
-        </div>`;
-    });
-    html += `</div><div class="bar-caption">${ds.caption}</div>`;
-    target.innerHTML = html;
-  }
-
-  document.querySelectorAll("[data-pattern]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-pattern]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderPatternChart(btn.dataset.pattern);
-    });
-  });
-  renderPatternChart("auth");
-
-  // 2. MODEL COMPARISON INTERACTIVE METRIC CHART (8 audited experiments)
-  const MODELS = [
-    { name: "1. LogisticRegression (Baseline)", family: "Lineal (GLM)", roc: 0.94139, rocStd: "± 0.00348", pr: 0.48623, logloss: 0.04725, brier: 0.01134, cpu: 79.8, winner: false, color: "#475569" },
-    { name: "2. LightGBM Default (Raw)", family: "LightGBM", roc: 0.94420, rocStd: "± 0.00360", pr: 0.48145, logloss: 0.04708, brier: 0.01140, cpu: 157.5, winner: false, color: "#64748B" },
-    { name: "3. LightGBM Tuned d=2 (Raw)", family: "LightGBM", roc: 0.94742, rocStd: "± 0.00291", pr: 0.51423, logloss: 0.04537, brier: 0.01096, cpu: 523.6, winner: false, color: "#2563EB" },
-    { name: "4. LightGBM Tuned + FE", family: "LightGBM", roc: 0.94755, rocStd: "± 0.00276", pr: 0.51366, logloss: 0.04540, brier: 0.01097, cpu: 415.6, winner: false, color: "#2563EB" },
-    { name: "5. XGBoost Tuned + FE", family: "XGBoost", roc: 0.94765, rocStd: "± 0.00317", pr: 0.51489, logloss: 0.04531, brier: 0.01095, cpu: 626.9, winner: false, color: "#0284C7" },
-    { name: "6. HistGradientBoosting + FE", family: "Sklearn HGB", roc: 0.94728, rocStd: "± 0.00301", pr: 0.51240, logloss: 0.04550, brier: 0.01099, cpu: 603.9, winner: false, color: "#0284C7" },
-    { name: "7A. Log-Odds Blend (40/40/20) ★", family: "Ensamble", roc: 0.94783, rocStd: "± 0.00301", pr: 0.51570, logloss: 0.04527, brier: 0.01094, cpu: 0.1, winner: true, color: "#6D28D9" },
-    { name: "7B. Meta-Stacking Log-Odds (OOF)", family: "Ensamble", roc: 0.94777, rocStd: "± 0.00302", pr: 0.51529, logloss: 0.04528, brier: 0.01095, cpu: 7.7, winner: false, color: "#047857" },
+  /* ------------------------------------------------------------------------
+     1. HERO INTERACTIVE 4-STAGE FLOW & LIVE TRANSACTION ANIMATION
+     ------------------------------------------------------------------------ */
+  const STAGES = [
+    {
+      short: "1 · 34 señales sin fuga",
+      x: 154,
+      storyTitle: "Por qué no borramos los valores extremos",
+      storyBody:
+        "En una cartera con 1,67 % de fraude (58,88 compras buenas por cada fraude), aprobar todo daría 98,33 % de Accuracy perdiendo $1,29M. Conservamos el 100 % de los outliers (hasta 10,6× más fraude) y añadimos solo 10 pistas derivadas que probaron su valor sin fuga.",
+      techTitle: "24 originales + 8 frecuencias por fold + 2 pistas de centavos",
+      techBody:
+        "Almacenado en Apache Parquet (-88,5 % RAM, 24,2× más rápido), auditado con 0 nulos, 0 duplicados, 0 PII real y sellado criptográficamente con SHA-256.",
+      anchor: "#1-bienvenida-e-interiorizaci%C3%B3n-de-la-data-entender-el-negocio-y-las-variables-antes-de-tocar-un-modelo",
+      anchorLabel: "Leer Cap. 1 · Interiorización de la Data"
+    },
+    {
+      short: "2 · Comité 40/40/20 (Ganador)",
+      x: 422,
+      storyTitle: "Por qué ganó el ensamble Log-Odds frente a cada modelo solo",
+      storyBody:
+        "Un LightGBM profundo (31 hojas) memorizó ruido y cayó por debajo de la Regresión Logística en PR-AUC. Limitar la profundidad a max_depth=2 produjo el gran salto, y unir 3 familias independientes (LightGBM 40 % + XGBoost 40 % + HistGradientBoosting 20 %) en escala Log-Odds batió a todos en las 4 métricas.",
+      techTitle: "7A Log-Odds Blend (5-Fold CV Estratificado)",
+      techBody:
+        "ROC-AUC 0,94783 ± 0,00301 · PR-AUC 0,51570 (30,9× azar) · LogLoss 0,04527 · Brier 0,01094. Superó incluso al Meta-Stacking OOF por principio de parsimonia.",
+      anchor: "#2-los-modelos-utilizados-y-el-poder-de-los-ensambles",
+      anchorLabel: "Leer Cap. 2 · Modelos y Ensambles"
+    },
+    {
+      short: "3 · Política de 3 Bandas",
+      x: 694,
+      storyTitle: "Bloquear mejor en vez de castigar al cliente bueno",
+      storyBody:
+        "Como evitamos SMOTE, la probabilidad p̂ está calibrada y sirve para calcular pérdida esperada (p̂ × monto). En vez de un corte rígido, abrimos 3 carriles: Verde (< 0,057, 95 % sin fricción), Ámbar (reto biométrico/OTP que rescata +3.007 fraudes) y Roja (≥ 0,253, solo 1,38 % del tráfico).",
+      techTitle: "Top 5 % captura 71,9 % fraudes y 74,4 % del dinero en USD",
+      techBody:
+        "El Recall en dólares supera al Recall en casos en todas las bandas porque el ensamble prioriza los ataques de ticket alto ($110,50 promedio vs. $27,25 mediana).",
+      anchor: "#3-indicadores-de-medici%C3%B3n-de-resultados-y-traducci%C3%B3n-a-dinero-y-riesgo",
+      anchorLabel: "Leer Cap. 3 · Métricas y 3 Bandas"
+    },
+    {
+      short: "4 · GDPR & Fed SR 11-7",
+      x: 964,
+      storyTitle: "Sin ley ni gobierno bancario no hay producción",
+      storyBody:
+        "Cada alerta genera motivos humanos con SHAP (Art. 22 GDPR), la Banda Ámbar evita bloqueos ciegos y SR 11-7 exige validación independiente (Effective Challenge), despliegue Shadow Mode → Canary y alertas vivas de deriva (PSI > 0,25).",
+      techTitle: "Explicabilidad auditable + Stage-Gates bancarios",
+      techBody:
+        "Incluye auditoría ética sobre customer_age (#6 en SHAP), matriz RACI con separación de aprobadores y control continuo Champion-Challenger.",
+      anchor: "#5-marco-legal-europeo-gdpr-aplicado-al-fraude-con-tarjetas",
+      anchorLabel: "Leer Cap. 5 y 6 · GDPR y SR 11-7"
+    }
   ];
 
-  const METRIC_META = {
-    roc: { label: "ROC-AUC CV (5 Folds) — mayor es mejor", min: 0.940, max: 0.9485, fmt: (m) => `${m.roc.toFixed(5)}`, note: "Restringir profundidad a max_depth=2 elevó el ROC-AUC en +0.00322 sobre LightGBM por defecto; el ensamble Log-Odds 40/40/20 lideró con 0.94783 ± 0.00301." },
-    pr: { label: "PR-AUC / Average Precision (OOF) — mayor es mejor", min: 0.475, max: 0.520, fmt: (m) => `${m.pr.toFixed(5)}`, note: "El salto decisivo en clase minoritaria (1.67%) ocurrió al limitar profundidad a d=2 (+0.03278 PR-AUC). El ensamble 7A multiplicó por 30.9× el azar (0.0167)." },
-    logloss: { label: "LogLoss (OOF) — menor implica mejor calibración", min: 0.0445, max: 0.0480, invert: true, fmt: (m) => `${m.logloss.toFixed(5)}`, note: "Menor LogLoss refleja probabilidades más confiables. 7A obtuvo el mínimo global (0.04527) sin distorsionar la prevalencia real con SMOTE." },
-    brier: { label: "Brier Score (OOF) — menor implica mejor calibración cuadrática", min: 0.0108, max: 0.0115, invert: true, fmt: (m) => `${m.brier.toFixed(5)}`, note: "Con Brier = 0.01094, las probabilidades calibradas del ensamble permiten operar reglas de pérdida esperada (p̂ × monto)." },
-  };
+  const stageDetail = document.getElementById("stage-detail");
+  const hudStage = document.getElementById("hud-stage");
+  const hudState = document.getElementById("hud-state");
+  const packetEl = document.getElementById("txn-packet");
+  const telText = document.getElementById("sim-telemetry-text");
 
-  function renderModelChart(metricKey) {
-    const mm = METRIC_META[metricKey];
-    const el = document.getElementById("model-metric-chart");
-    if (!mm || !el) return;
-    let html = `<div style="font-weight:700;color:#0F172A;margin-bottom:14px;font-size:0.93rem;">${mm.label}</div><div class="bar-list">`;
-    MODELS.forEach((m) => {
-      const raw = m[metricKey];
-      const norm = mm.invert
-        ? ((mm.max - raw) / (mm.max - mm.min)) * 88 + 10
-        : ((raw - mm.min) / (mm.max - mm.min)) * 88 + 10;
-      const pct = Math.max(8, Math.min(100, norm)).toFixed(1);
-      html += `
-        <div class="bar-row">
-          <div class="bar-label" style="${m.winner ? "color:#6D28D9;font-weight:800;" : ""}" title="${m.name}">${m.name}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${m.color};"></div></div>
-          <div class="bar-val" style="${m.winner ? "color:#6D28D9;" : ""}">${mm.fmt(m)}</div>
-        </div>`;
+  function selectStage(idx) {
+    const s = STAGES[idx];
+    if (!s) return;
+    document.querySelectorAll(".stage-node").forEach((n) => {
+      n.classList.toggle("is-active", Number(n.dataset.stage) === idx);
     });
-    html += `</div><div class="bar-caption">${mm.note}</div>`;
-    el.innerHTML = html;
-  }
-
-  document.querySelectorAll("[data-metric]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-metric]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderModelChart(btn.dataset.metric);
-    });
-  });
-  renderModelChart("roc");
-
-  // 3. INTERACTIVE THREE-BAND THRESHOLD SIMULATOR (strictly audited table values!)
-  const SCENARIOS = [
-    {
-      id: "top1", label: "Top 1% (t = 0.3533)", t: "0.3533",
-      band: "Banda Roja — Bloqueo / Prioridad Máxima", badgeClass: "badge-red",
-      vol: "6,999 (1.00%)", frauds: "4,566", recCases: "39.06%", recUsd: "41.01%",
-      prec: "65.24%", lift: "39.1×",
-      summary: "Máxima pureza de alerta: 2 de cada 3 operaciones alertadas son fraude confirmado, capturando 41.01% de la pérdida monetaria en apenas 1% del tráfico.",
-    },
-    {
-      id: "optf1", label: "Óptimo F1 (t = 0.2530)", t: "0.2530",
-      band: "Umbral Banda Roja (Fricción Mínima)", badgeClass: "badge-red",
-      vol: "9,672 (1.38%)", frauds: "5,397", recCases: "46.20%", recUsd: "No tabulado*",
-      prec: "55.80%", lift: "33.4×",
-      summary: "Frontera recomendada para bloqueo automático o revisión prioritaria: deja intacto el 99.4% de las compras legítimas (solo 4,275 FP sobre 688,271 compras buenas).",
-    },
-    {
-      id: "top2", label: "Top 2% (t = 0.1693)", t: "0.1693",
-      band: "Banda Ámbar Alta — Step-Up Reforzado", badgeClass: "badge-amber",
-      vol: "13,999 (2.00%)", frauds: "6,308", recCases: "53.97%", recUsd: "56.17%",
-      prec: "45.06%", lift: "27.0×",
-      summary: "Duplicando el volumen retado al 2%, la cobertura monetaria asciende a 56.17% de los dólares expuestos con casi la mitad de las alertas siendo fraude real.",
-    },
-    {
-      id: "cost", label: "Óptimo Costo $15/FP (t = 0.1090)", t: "0.1090",
-      band: "Banda Ámbar — Óptimo Económico Simulado", badgeClass: "badge-amber",
-      vol: "2.90% del tráfico", frauds: "No tabulado*", recCases: "61.70%", recUsd: "Beneficio neto $637,937",
-      prec: "35.50%", lift: "21.3×",
-      summary: "Maximiza el beneficio neto simulado ($637,937) bajo costo proxy de $15 USD por alerta falsa y pérdida del 100% del monto en fraude no detectado.",
-    },
-    {
-      id: "top5", label: "Top 5% (t = 0.0570) ★", t: "0.0570",
-      band: "Umbral Banda Ámbar / Verde (Política Recomendada)", badgeClass: "badge-amber",
-      vol: "34,998 (5.00%)", frauds: "8,404", recCases: "71.90%", recUsd: "74.37%",
-      prec: "24.01%", lift: "14.4×",
-      summary: "Frontera entre aprobación instantánea (95% del tráfico) y reto biométrico/OTP: captura 74.37% del dinero fraudulento (+3,007 fraudes extra sobre F1) manteniendo sin fricción al 96.1% de compras legítimas.",
-    },
-    {
-      id: "top10", label: "Top 10% (t = 0.0238)", t: "0.0238",
-      band: "Cobertura Amplia (Alta Fricción si se bloquea)", badgeClass: "badge-blue",
-      vol: "69,996 (10.00%)", frauds: "9,707", recCases: "83.04%", recUsd: "85.14%",
-      prec: "13.87%", lift: "8.3×",
-      summary: "Solo viable mediante controles silenciosos o fricción mínima (ej. biometría pasiva), ya que la precisión desciende a 13.87% al escalar el volumen revisado.",
-    },
-    {
-      id: "youden", label: "Índice Youden (t = 0.0150)", t: "0.0150",
-      band: "Máximo J = 0.7493 (Referencia Estadística)", badgeClass: "badge-blue",
-      vol: "14.13% del tráfico", frauds: "No tabulado*", recCases: "87.80%", recUsd: "No tabulado*",
-      prec: "FPR 12.88%", lift: "No tabulado*",
-      summary: "Punto que maximiza TPR − FPR (J = 0.7493). Útil como cota estadística superior, pero excesivo en fricción (12.88% de falsos positivos) para operación directa.",
-    },
-  ];
-
-  const simBar = document.getElementById("sim-pills");
-  function renderScenario(id) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[4];
-    document.querySelectorAll("[data-scen]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.scen === sc.id);
-    });
-    const out = document.getElementById("sim-output");
-    if (!out) return;
-    out.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-        <div>
-          <span class="badge ${sc.badgeClass}">${sc.band}</span>
-          <h4 style="margin:8px 0 0;font-size:1.08rem;color:#0F172A;">Escenario: ${sc.label}</h4>
-        </div>
-        <div class="mono" style="font-size:0.9rem;font-weight:700;color:#0F1E36;background:#F1F5F9;padding:6px 12px;border-radius:8px;border:1px solid #CBD5E1;">
-          Umbral t = ${sc.t}
+    hudStage.textContent = s.short;
+    stageDetail.innerHTML = `
+      <div class="sd-col">
+        <span class="sd-tag">En palabras claras</span>
+        <h3>${s.storyTitle}</h3>
+        <p>${s.storyBody}</p>
+      </div>
+      <div class="sd-col">
+        <span class="sd-tag is-tech">Evidencia auditada</span>
+        <h3>${s.techTitle}</h3>
+        <p>${s.techBody}</p>
+        <div class="sd-foot">
+          <a class="inline-link" href="${ZBB_BASE}${s.anchor}" target="_blank" rel="noopener">${s.anchorLabel}</a>
         </div>
       </div>
-      <div class="sim-grid">
-        <div class="sim-stat"><div class="sim-stat-k">Volumen Alertado</div><div class="sim-stat-v">${sc.vol}</div></div>
-        <div class="sim-stat"><div class="sim-stat-k">Recall Fraudes (Casos)</div><div class="sim-stat-v" style="color:#047857;">${sc.recCases}</div></div>
-        <div class="sim-stat"><div class="sim-stat-k">Recall Monto / Beneficio</div><div class="sim-stat-v" style="color:#6D28D9;">${sc.recUsd}</div></div>
-        <div class="sim-stat"><div class="sim-stat-k">Precisión · Lift</div><div class="sim-stat-v" style="color:#0284C7;">${sc.prec} · ${sc.lift}</div></div>
-      </div>
-      <p style="margin:14px 0 0;font-size:0.9rem;color:#334155;">${sc.summary}</p>
-      <p style="margin:6px 0 0;font-size:0.78rem;color:#64748B;">*Las celdas marcadas como "No tabulado" respetan estrictamente la trazabilidad del reporte fuente sin extrapolar cifras no impresas en la celda 39 del cuaderno.</p>
     `;
   }
 
-  if (simBar) {
-    SCENARIOS.forEach((sc) => {
-      const btn = document.createElement("button");
-      btn.className = "pill-btn";
-      btn.type = "button";
-      btn.dataset.scen = sc.id;
-      btn.textContent = sc.label;
-      btn.addEventListener("click", () => renderScenario(sc.id));
-      simBar.appendChild(btn);
+  document.querySelectorAll(".stage-node").forEach((el) => {
+    const go = () => selectStage(Number(el.dataset.stage));
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
     });
-    renderScenario("top5");
-  }
+  });
+  selectStage(0);
 
-  // 4. SHAP GLOBAL & LOCAL INSPECTOR
-  const SHAP_GLOBAL = [
-    { name: "merchant_risk_score", val: 0.836, eng: false },
-    { name: "velocity_score", val: 0.733, eng: false },
-    { name: "cvv_retry_count", val: 0.519, eng: false },
-    { name: "auth_method", val: 0.440, eng: false },
-    { name: "is_new_merchant", val: 0.410, eng: false },
-    { name: "customer_age", val: 0.409, eng: false },
-    { name: "merchant_category", val: 0.150, eng: false },
-    { name: "ip_country_mismatch", val: 0.128, eng: false },
-    { name: "used_vpn", val: 0.124, eng: false },
-    { name: "hours_since_last_txn", val: 0.123, eng: false },
-    { name: "freq_customer_age (#11 · FE)", val: 0.117, eng: true },
-    { name: "freq_hours_since_last_txn (#15 · FE)", val: 0.096, eng: true },
+  let flowTimers = [];
+  const FLOW_STEPS = [
+    { idx: 0, state: "Paso 1/4 · Señales", msg: "1) Llega una compra de $110: se leen sus 34 variables limpias (sin datos personales PII y conservando alertas extremas)." },
+    { idx: 1, state: "Paso 2/4 · Comité 40/40/20", msg: "2) LightGBM (40%), XGBoost (40%) y HGB (20%) combinan sus puntos de convicción en espacio Log-Odds." },
+    { idx: 2, state: "Paso 3/4 · Política 3 Bandas", msg: "3) La probabilidad calibrada p̂ ubica la compra en Banda Ámbar (reto biométrico) o Roja (revisión prioritaria)." },
+    { idx: 3, state: "Paso 4/4 · GDPR + SR 11-7", msg: "4) SHAP emite Reason Codes auditables para Art. 22 GDPR y el sistema registra métricas para vigilancia PSI bajo SR 11-7." }
   ];
 
-  const shapGlobalEl = document.getElementById("shap-global-bars");
-  if (shapGlobalEl) {
-    let html = '<div class="bar-list">';
-    SHAP_GLOBAL.forEach((s) => {
-      const pct = ((s.val / 0.88) * 100).toFixed(1);
-      const col = s.eng ? "#6D28D9" : "#2563EB";
-      html += `
-        <div class="bar-row">
-          <div class="bar-label mono" style="font-size:0.8rem;${s.eng ? "color:#6D28D9;" : ""}">${s.name}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div>
-          <div class="bar-val">${s.val.toFixed(3)}</div>
-        </div>`;
+  document.getElementById("btn-sim-txn").addEventListener("click", () => {
+    flowTimers.forEach((t) => clearTimeout(t));
+    flowTimers = [];
+    packetEl.setAttribute("opacity", "1");
+    packetEl.setAttribute("transform", "translate(60, 212)");
+    FLOW_STEPS.forEach((step, i) => {
+      flowTimers.push(setTimeout(() => {
+        selectStage(step.idx);
+        hudState.textContent = step.state;
+        packetEl.setAttribute("transform", `translate(${STAGES[step.idx].x}, 212)`);
+        telText.textContent = step.msg;
+      }, i * 950 + 80));
     });
-    html += '</div><div class="bar-caption">Impacto medio absoluto |SHAP| en espacio log-odds sobre muestra estratificada de 5,000 transacciones (0.84 s en CPU). En púrpura se destacan las dos variables engineered que ingresaron al Top 15 global.</div>';
-    shapGlobalEl.innerHTML = html;
-  }
+    flowTimers.push(setTimeout(() => {
+      hudState.textContent = "Decisión auditable completada";
+    }, FLOW_STEPS.length * 950 + 250));
+  });
 
-  const SHAP_LOCAL = {
-    tp: {
-      badge: '<span class="badge badge-red">Fraude Confirmado (TP) · Prob = 1.000</span>',
-      note: "Descomposición auditable (Reason Codes Art. 22 GDPR): los reintentos de CVV, discrepancias de dirección/IP, falta de autenticación y uso de VPN empujan el riesgo al extremo superior.",
-      maxAbs: 4.0,
-      items: [
-        { f: "cvv_retry_count = 2", v: +3.83 },
-        { f: "billing_shipping_mismatch = 1", v: +2.25 },
-        { f: "ip_country_mismatch = 1", v: +2.13 },
-        { f: "auth_method = No Auth", v: +1.49 },
-        { f: "used_vpn = 1", v: +1.36 },
-        { f: "merchant_risk_score = 56.80", v: +1.28 },
-        { f: "is_new_merchant = 0", v: -0.23 },
-      ],
+  /* ------------------------------------------------------------------------
+     2. CAPÍTULO 2 — INTERACTIVE GDPR 4-ARTICLE ARCHITECTURAL MAP
+     ------------------------------------------------------------------------ */
+  const GDPR_ARTICLES = {
+    art5: {
+      badge: "GDPR · ARTÍCULO 5 (PRINCIPIOS)",
+      title: "Minimización, finalidad e integridad desde el diseño",
+      desc: "La ley prohíbe acumular datos «por si acaso» y exige exactitud e integridad verificable. Si un portero solo necesita saber si eres mayor de edad, no tiene por qué guardar tu historial médico.",
+      controlLabel: "CONTROL EN S6E11",
+      controlVal: "Auditoría de 0 PII real, poda empírica a 34 señales justificadas en CV, Parquet con tipos estrictos y manifiesto SHA-256.",
+      rightLabel: "DERECHO PROTEGIDO",
+      rightVal: "Privacidad desde el diseño: reduce drásticamente el daño potencial ante incidentes.",
+      anchor: "#52-art%C3%ADculo-5-minimizaci%C3%B3n-limitaci%C3%B3n-de-finalidad-e-integridad"
     },
-    tn: {
-      badge: '<span class="badge badge-green">Compra Legítima Aprobada (TN) · Prob = 0.0003</span>',
-      note: "Perfil consistente de bajo riesgo: titular joven, comercio habitual con riesgo normal, cero reintentos de CVV y rubro cotidiano (Groceries) empujan el logit hacia cero.",
-      maxAbs: 1.1,
-      items: [
-        { f: "customer_age = 24", v: -0.98 },
-        { f: "merchant_risk_score = 30.50", v: -0.34 },
-        { f: "is_new_merchant = 0", v: -0.20 },
-        { f: "cvv_retry_count = 0", v: -0.19 },
-        { f: "merchant_category = Groceries", v: -0.18 },
-        { f: "freq_hours_since_last_txn", v: +0.15 },
-      ],
+    art6: {
+      badge: "GDPR · ARTÍCULO 6 + CONSIDERANDO 47",
+      title: "Base legal: por qué no pide un clic en cada pago",
+      desc: "El consentimiento es solo una de seis bases legales. En pagos operan la ejecución del contrato (6.1.b), la obligación PSD2 (6.1.c) y el Considerando 47, que reconoce explícitamente prevenir fraude como interés legítimo.",
+      controlLabel: "LÍMITE EN S6E11",
+      controlVal: "Uso estrictamente acotado a protección antifraude: prohibido reciclar puntajes de fraude para marketing o precios de crédito.",
+      rightLabel: "DERECHO PROTEGIDO",
+      rightVal: "Tratamiento proporcional y transparente sin usos ocultos.",
+      anchor: "#53-art%C3%ADculo-6-y-considerando-47-puede-el-banco-analizar-mis-compras-sin-pedirme-permiso-cada-vez"
     },
+    art22: {
+      badge: "GDPR · ARTÍCULO 22 (CORAZÓN DE LA IA)",
+      title: "Ningún bloqueo automático ciego ni sin recurso humano",
+      desc: "Cuando un algoritmo toma decisiones automatizadas con efecto significativo (como bloquear acceso al dinero), el cliente tiene derecho a explicación significativa, a expresar su punto de vista y a pedir intervención humana real.",
+      controlLabel: "SOLUCIÓN EN S6E11",
+      controlVal: "SHAP local genera Reason Codes comprensibles en < 1 s y la Banda Ámbar (step-up) deja al 99,4 % de compras legítimas sin bloqueo duro.",
+      rightLabel: "DERECHO PROTEGIDO",
+      rightVal: "Intervención humana real (Human-in-the-Loop) y explicación entendible sin revelar trucos de evasión.",
+      anchor: "#54-art%C3%ADculo-22-el-coraz%C3%B3n-del-problema--decisiones-automatizadas-shap-y-la-banda-%C3%A1mbar"
+    },
+    art35: {
+      badge: "GDPR · ARTÍCULO 35 (DPIA) + EQUIDAD",
+      title: "Estudio previo de impacto y el dilema de customer_age",
+      desc: "Antes de encender un motor de scoring masivo en producción, el Art. 35 exige una DPIA (Evaluación de Impacto). En nuestros datos, la edad pesa (#6 en SHAP) porque adultos mayores sufren 7× más estafas.",
+      controlLabel: "POSTURA ÉTICA S6E11",
+      controlVal: "Prohibir usar edad para bloqueos duros, entrenar modelo retador sin edad en Fase 2 y destinar la señal solo a protección benigna.",
+      rightLabel: "DERECHO PROTEGIDO",
+      rightVal: "Trato justo (Art. 5.1.a) y protección activa contra estafas sin discriminar acceso financiero.",
+      anchor: "#55-art%C3%ADculo-35-dpia-y-el-dilema-%C3%A9tico-legal-real-de-customer_age"
+    }
   };
 
-  function renderLocalShap(mode) {
-    const d = SHAP_LOCAL[mode];
-    const el = document.getElementById("shap-local-box");
-    if (!d || !el) return;
-    let html = `<div style="margin-bottom:14px;">${d.badge}</div>`;
-    d.items.forEach((it) => {
-      const w = Math.min(48, (Math.abs(it.v) / d.maxAbs) * 48).toFixed(1);
-      const isPos = it.v >= 0;
-      const leftStyle = isPos ? `left:50%;width:${w}%;background:#C53030;` : `right:50%;width:${w}%;background:#0284C7;`;
-      const sign = isPos ? `+${it.v.toFixed(2)}` : it.v.toFixed(2);
-      html += `
-        <div class="shap-local-row">
-          <div class="mono" style="font-size:0.78rem;color:#0F172A;">${it.f}</div>
-          <div class="shap-mid-track"><div class="shap-mid-zero"></div><div class="shap-mid-bar" style="${leftStyle}"></div></div>
-          <div class="mono" style="text-align:right;font-weight:700;color:${isPos ? "#B91C1C" : "#0369A1"};">${sign}</div>
-        </div>`;
+  const gdprPanel = document.getElementById("gdpr-visual-panel");
+  function showGdpr(key) {
+    const g = GDPR_ARTICLES[key];
+    if (!g) return;
+    document.querySelectorAll(".gdpr-tab").forEach((b) => {
+      const act = b.dataset.gdpr === key;
+      b.classList.toggle("is-active", act);
+      b.setAttribute("aria-selected", String(act));
     });
-    html += `<div class="bar-caption">${d.note}</div>`;
-    el.innerHTML = html;
+    gdprPanel.innerHTML = `
+      <span class="gvp-badge">${g.badge}</span>
+      <h3>${g.title}</h3>
+      <p>${g.desc}</p>
+      <div class="gvp-grid">
+        <div class="gvp-box"><span>${g.controlLabel}</span><strong>${g.controlVal}</strong></div>
+        <div class="gvp-box"><span>${g.rightLabel}</span><strong>${g.rightVal}</strong></div>
+      </div>
+      <a class="gvp-link" href="${ZBB_BASE}${g.anchor}" target="_blank" rel="noopener">Profundizar en Documentación Zero-Black-Box →</a>
+    `;
   }
+  document.querySelectorAll(".gdpr-tab").forEach((b) => b.addEventListener("click", () => showGdpr(b.dataset.gdpr)));
+  showGdpr("art5");
 
-  document.querySelectorAll("[data-shap-local]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-shap-local]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderLocalShap(btn.dataset.shapLocal);
-    });
-  });
-  renderLocalShap("tp");
+  /* ------------------------------------------------------------------------
+     3. CAPÍTULO 3 — SHAP REASON CODES & customer_age ETHICS EXPLORER
+     ------------------------------------------------------------------------ */
+  const SHAP_CASES = {
+    fraud: {
+      heading: "Motivos SHAP (log-odds) · Fraude real auditado (Prob = 1,000)",
+      chipCls: "is-red",
+      chipText: "BANDA ROJA · Bloqueo preventivo + Analista",
+      noteTitle: "Transparencia Art. 22 sin revelar secretos del modelo",
+      noteBody: "El analista ve en 2 segundos que confluyen múltiples señales objetivas de ataque (reintentos de CVV, IP inconsistente, ausencia de autenticación y VPN). Nunca se bloquea solo por la edad.",
+      humanMsg: "<strong>Explicación al cliente:</strong> «Detuvimos preventivamente este pago por seguridad al detectar varios reintentos del código CVV, conexión desde una ubicación inusual y ausencia de verificación adicional. ¿Deseas que un asesor lo valide contigo?»",
+      bars: [
+        { name: "cvv_retry_count = 2", pct: 98, val: "+3.83", cls: "is-up" },
+        { name: "billing_shipping_mismatch = 1", pct: 60, val: "+2.25", cls: "is-up" },
+        { name: "ip_country_mismatch = 1", pct: 56, val: "+2.13", cls: "is-up" },
+        { name: "auth = No Authentication", pct: 40, val: "+1.49", cls: "is-up" },
+        { name: "used_vpn = 1", pct: 36, val: "+1.36", cls: "is-up" },
+        { name: "merchant_risk = 56.80", pct: 34, val: "+1.28", cls: "is-up" }
+      ]
+    },
+    senior: {
+      heading: "Gobierno ético de customer_age · Adulto mayor ante posible estafa",
+      chipCls: "is-amber",
+      chipText: "BANDA ÁMBAR · Protección benigna (Step-Up)",
+      noteTitle: "Cómo proteger sin discriminar por edad",
+      noteBody: "En los datos, mayores de 75 años tienen 7× más incidencia por ingeniería social. Si una compra activa comercio líquido + edad alta, NO aplicamos bloqueo duro automático: enviamos un reto amable con aviso educativo anti-estafa.",
+      humanMsg: "<strong>Mensaje protector al cliente:</strong> «Antes de confirmar esta compra en Gift Cards, recuerda que el banco nunca te pedirá comprar tarjetas regalo por teléfono. Confirma con tu huella o código OTP si reconoces esta operación.»",
+      bars: [
+        { name: "merchant_cat = Gift Cards", pct: 74, val: "Riesgo 7.3%", cls: "is-up" },
+        { name: "auth = No Authentication", pct: 64, val: "12.9× riesgo", cls: "is-up" },
+        { name: "customer_age = 71 (proteger)", pct: 42, val: "Solo aviso", cls: "is-warn" },
+        { name: "cvv_retry_count = 0", pct: 22, val: "Sin fallos", cls: "is-down" },
+        { name: "Política aplicada", pct: 50, val: "Step-Up", cls: "is-warn" }
+      ]
+    },
+    legit: {
+      heading: "Motivos SHAP (log-odds) · Compra legítima auditada (Prob = 0,0003)",
+      chipCls: "is-green",
+      chipText: "BANDA VERDE · Aprobación instantánea (< 50 ms)",
+      noteTitle: "Cero fricción para el 96,1 % de compras buenas",
+      noteBody: "Todas las señales principales empujan el puntaje hacia la izquierda (negativo en log-odds): comercio cotidiano (Groceries), comercio ya conocido por el cliente y cero errores de CVV.",
+      humanMsg: "<strong>Experiencia del cliente:</strong> Pago aprobado al instante sin interrupciones, manteniendo la tarjeta como medio preferido en su billetera.",
+      bars: [
+        { name: "customer_age = 24", pct: 86, val: "-0.98", cls: "is-down" },
+        { name: "merchant_risk = 30.50", pct: 34, val: "-0.34", cls: "is-down" },
+        { name: "hours_since_last = 1.15", pct: 24, val: "-0.23", cls: "is-down" },
+        { name: "is_new_merchant = 0", pct: 21, val: "-0.20", cls: "is-down" },
+        { name: "cvv_retry_count = 0", pct: 20, val: "-0.19", cls: "is-down" },
+        { name: "merchant_cat = Groceries", pct: 19, val: "-0.18", cls: "is-down" }
+      ]
+    }
+  };
 
-  // 5. FULL 10-FIGURE SCIENTIFIC GALLERY + LIGHTBOX
-  const FIGURES = [
-    { src: "assets/figures/01_csv_vs_parquet_benchmark.png", cat: "tech", title: "01 · Benchmark CSV vs. Apache Parquet Optimizado", desc: "Ahorro de 85.6% en disco (train: 94.0 → 13.6 MB), 88.5% en RAM (273.5 → 31.4 MB) y lectura 24.2× más rápida (5.32 s → 0.22 s)." },
-    { src: "assets/figures/02_target_distribution_imbalance.png", cat: "tech", title: "02 · Desbalance de Clases y Trampa del Accuracy", desc: "688,271 legítimas (98.33%) frente a 11,689 fraudes (1.67%, razón 58.88:1). Predecir siempre 0 daría 98.33% de Accuracy con 0% de detección." },
-    { src: "assets/figures/03_outliers_fraud_signal.png", cat: "exec", title: "03 · Outliers como Señal de Fraude (Contraste IQR)", desc: "Valores fuera de rango IQR concentran hasta 10.6× más fraude (reintentos CVV, riesgo de comercio, velocidad), justificando conservar el 100%." },
-    { src: "assets/figures/04_correlation_and_univariate_auc.png", cat: "tech", title: "04 · Correlaciones y ROC-AUC Univariado", desc: "Poder discriminativo individual liderado por merchant_risk_score (0.7489), velocity_score (0.7108) y cvv_retry_count (0.7081)." },
-    { src: "assets/figures/05_fraud_distributions_numeric_and_categorical.png", cat: "exec", title: "05 · Anatomía Comparativa del Fraude", desc: "Patrón en U por monto, brecha de 12.9× por autenticación, rubros líquidos (Gift Cards 7.30%, Crypto 6.53%) y efecto multiplicativo de banderas." },
-    { src: "assets/figures/06_model_comparison_cv.png", cat: "exec", title: "06 · Evolución Experimental en 5-Fold CV", desc: "Progresión desde LogisticRegression (0.94139) y LightGBM default (0.94420) hasta el ensamble Log-Odds 40/40/20 (ROC-AUC 0.94783, PR-AUC 0.51570)." },
-    { src: "assets/figures/07_roc_pr_curves_and_calibration.png", cat: "tech", title: "07 · Curvas ROC, Precision-Recall y Calibración OOF", desc: "Superioridad consistente del ensamble 7A en curva PR y adherencia a la diagonal de calibración perfecta (Brier Score 0.01094)." },
-    { src: "assets/figures/08_threshold_business_analysis_and_confusion.png", cat: "exec", title: "08 · Umbrales Operativos y Matrices de Confusión", desc: "Contraste entre Óptimo F1 (t=0.253, Prec 55.8%, Rec 46.2%) y política Top 5% (t=0.057, Rec 71.9%, 74.4% USD, Lift 14.4×)." },
-    { src: "assets/figures/09_shap_interpretability.png", cat: "exec", title: "09 · Interpretabilidad Global y Local (SHAP)", desc: "Top 15 señales globales en log-odds (incluidas freq_customer_age y freq_hours_since_last_txn) y Reason Codes locales para TP y TN." },
-    { src: "assets/figures/10_submission_sanity_distribution.png", cat: "tech", title: "10 · Verificación OOF vs. Test (submission.csv)", desc: "Consistencia global y en cola de alto riesgo (p ≥ 0.05) entre OOF y las 299,984 predicciones finales (KS = 0.00330, media 0.016641)." },
+  const shapView = document.getElementById("shap-view");
+  function showShap(key) {
+    const c = SHAP_CASES[key];
+    if (!c) return;
+    document.querySelectorAll(".shap-pill").forEach((b) => b.classList.toggle("is-active", b.dataset.case === key));
+    const barsHtml = c.bars.map((b) => `
+      <div class="bar-row">
+        <span class="bar-name" title="${b.name}">${b.name}</span>
+        <div class="bar-track"><div class="bar-fill ${b.cls}" style="width:${b.pct}%"></div></div>
+        <span class="bar-val ${b.cls}">${b.val}</span>
+      </div>
+    `).join("");
+    shapView.innerHTML = `
+      <div class="shap-bars-card">
+        <h3>${c.heading}</h3>
+        ${barsHtml}
+      </div>
+      <div class="shap-note-card">
+        <span class="band-chip ${c.chipCls}">${c.chipText}</span>
+        <h3>${c.noteTitle}</h3>
+        <p>${c.noteBody}</p>
+        <div class="human-msg">${c.humanMsg}</div>
+      </div>
+    `;
+  }
+  document.querySelectorAll(".shap-pill").forEach((b) => b.addEventListener("click", () => showShap(b.dataset.case)));
+  showShap("fraud");
+
+  /* ------------------------------------------------------------------------
+     4. CAPÍTULO 4 — MINIJUEGO COMITÉ GDPR & SR 11-7 (BANCO DE 20 CASOS)
+     ------------------------------------------------------------------------ */
+  const COMITE_BANK = [
+    {
+      id: 1, fw: "GDPR · Art. 22", isSr: false,
+      title: "Explicar un bloqueo usando Reason Codes de SHAP",
+      desc: "Un cliente llama por un rechazo en Banda Roja. El asesor consulta los motivos SHAP (2 fallos de CVV + país IP inusual + sin autenticación) y puede revertir el bloqueo tras validar identidad.",
+      expected: "approve",
+      whyOk: "¡Correcto! Cumple de lleno el Art. 22: ofrece explicación significativa comprensible y garantiza intervención humana real sin revelar umbrales internos.",
+      whyErr: "Esta práctica SÍ se aprueba: es exactamente lo que exige el Art. 22 (transparencia comprensible + derecho a revisión humana)."
+    },
+    {
+      id: 2, fw: "GDPR · Art. 5", isSr: false,
+      title: "Reutilizar puntajes antifraude para encarecer seguros",
+      desc: "El área comercial propone usar las señales de used_vpn y el puntaje antifraude de los clientes para subir el precio de una póliza de seguros sin avisarles.",
+      expected: "reject",
+      whyOk: "¡Bien frenado! Viola el principio de limitación de finalidad (Art. 5.1.b): los datos recogidos para proteger contra fraude no pueden reciclarse a escondidas para otro fin comercial.",
+      whyErr: "Debe frenarse: el Art. 5.1.b prohíbe reciclar datos antifraude para fines comerciales distintos sin base legal ni transparencia."
+    },
+    {
+      id: 3, fw: "SR 11-7 · Pilar 2", isSr: true,
+      title: "El mismo científico que entrenó el modelo firma su aprobación final",
+      desc: "Para ahorrar dos semanas, el creador del ensamble 40/40/20 redacta y firma él mismo el dictamen de validación independiente para salir a producción.",
+      expected: "reject",
+      whyOk: "¡Exacto! Rompe la regla de oro de SR 11-7 (Effective Challenge): nadie puede corregirse su propio examen final; la validación exige un equipo independiente con autoridad.",
+      whyErr: "Debe frenarse: SR 11-7 exige Effective Challenge — validación independiente por un equipo distinto al desarrollador."
+    },
+    {
+      id: 4, fw: "SR 11-7 · Fase 3", isSr: true,
+      title: "Correr 100 % del tráfico en Shadow Mode antes de bloquear",
+      desc: "El ensamble compilado en ONNX puntúa todas las compras reales en silencio durante 4 semanas (< 50 ms) comparando sus alertas contra el motor actual sin bloquear clientes.",
+      expected: "approve",
+      whyOk: "¡Muy bien! Shadow Mode es la práctica ejemplar de SR 11-7 para medir latencia real, PSI y calibración en vivo sin arriesgar a ningún tarjetahabiente.",
+      whyErr: "Esta práctica SÍ se aprueba: Shadow Mode valida el modelo en condiciones reales con cero fricción para el cliente antes de encender bloqueos."
+    },
+    {
+      id: 5, fw: "GDPR · Art. 35 y Equidad", isSr: false,
+      title: "Bloquear automáticamente compras de mayores de 75 años por edad",
+      desc: "Como los mayores de 75 años tienen 7× más incidencia en el dataset, se configura una regla dura para enviar directamente a Banda Roja sus compras online.",
+      expected: "reject",
+      whyOk: "¡Bien detectado! Genera discriminación indirecta por edad (choca con el Art. 5.1.a y la DPIA). La edad solo podría inspirar medidas protectoras benignas o evaluarse con un retador sin edad.",
+      whyErr: "Debe frenarse: usar una variable demográfica sensible para bloqueos punitivos automáticos dispara riesgos legales de trato injusto/discriminación."
+    },
+    {
+      id: 6, fw: "GDPR · Art. 6 + Cons. 47", isSr: false,
+      title: "Analizar compras en tiempo real sin pedir clic de consentimiento cada vez",
+      desc: "El banco puntúa cada pago contra fraude amparado en ejecución de contrato (Art. 6.1.b), obligación PSD2 e interés legítimo antifraude (Considerando 47), informándolo en su política de privacidad.",
+      expected: "approve",
+      whyOk: "¡Correcto! El Considerando 47 reconoce explícitamente que prevenir fraude es un interés legítimo; pedir consentimiento a un defraudador sería inviable.",
+      whyErr: "Sí se aprueba: el consentimiento no es la única base legal; Art. 6 y el Considerando 47 respaldan el monitoreo antifraude proporcional."
+    },
+    {
+      id: 7, fw: "SR 11-7 · Pilar 1", isSr: true,
+      title: "Calcular el Frequency Encoding usando todo train + test juntos",
+      desc: "Para simplificar el script, se calculan las frecuencias relativas sobre las 999.944 filas combinadas antes de dividir en los 5 folds de validación.",
+      expected: "reject",
+      whyOk: "¡Atrapaste la fuga de datos (data leakage)! Bajo SR 11-7 Pilar 1, filtrar información del examen invalida la validación y produce un error fundamental de modelo.",
+      whyErr: "Debe frenarse: es un caso clásico de data leakage. Toda estadística debe ajustarse estrictamente dentro de los folds de entrenamiento."
+    },
+    {
+      id: 8, fw: "GDPR · Art. 5", isSr: false,
+      title: "Auditar 0 PII real y sellar los datos con SHA-256",
+      desc: "Antes de entrenar se verifica que no existen nombres, correos ni números de tarjeta (PAN) y se guarda un manifiesto SHA-256 para probar trazabilidad bit a bit.",
+      expected: "approve",
+      whyOk: "¡Excelente! Combina minimización de datos (Art. 5.1.c), integridad (Art. 5.1.f) y reproducibilidad auditable exigida también por SR 11-7.",
+      whyErr: "Sí se aprueba: eliminar PII innecesaria y verificar integridad criptográfica es un estándar ejemplar de GDPR y SR 11-7."
+    },
+    {
+      id: 9, fw: "SR 11-7 · Monitoreo", isSr: true,
+      title: "Ignorar un PSI de 0,32 porque el ROC-AUC de hace 6 meses era alto",
+      desc: "El tablero de producción marca PSI = 0,32 tras cambiar los patrones de ataque, pero el equipo decide no recalibrar hasta el próximo año.",
+      expected: "reject",
+      whyOk: "¡Bien frenado! Un PSI > 0,25 señala deriva severa que exige recalibración/reentrenamiento inmediato (incluyendo actualizar tablas de Frequency Encoding).",
+      whyErr: "Debe frenarse: confiar en métricas de hace 6 meses con PSI = 0,32 es el ejemplo clásico de riesgo de modelo caducado bajo SR 11-7."
+    },
+    {
+      id: 10, fw: "GDPR · Art. 22", isSr: false,
+      title: "Usar Banda Ámbar (reto biométrico/OTP) en vez de bloqueo duro",
+      desc: "Entre p̂ = 0,057 y 0,253 (3,62 % del tráfico), el sistema solicita confirmación biométrica en la app en lugar de rechazar automáticamente la tarjeta.",
+      expected: "approve",
+      whyOk: "¡Exacto! Devuelve el control al ser humano, rescata +3.007 fraudes adicionales y reduce drásticamente las decisiones adversas puramente automáticas.",
+      whyErr: "Sí se aprueba: el step-up en Banda Ámbar protege al cliente reduciendo bloqueos duros innecesarios y alineándose con el espíritu del Art. 22."
+    },
+    {
+      id: 11, fw: "SR 11-7 · Fase 4", isSr: true,
+      title: "Despliegue Canary progresivo (5 % → 25 % → 100 %)",
+      desc: "Tras superar Shadow Mode, el banco activa la Política de 3 Bandas primero en el 5 % del tráfico con prueba A/B y plan de reversión instantánea.",
+      expected: "approve",
+      whyOk: "¡Correcto! El despliegue Canary acota el radio de impacto si surge fricción inesperada y valida con evidencia real antes de escalar al 100 %.",
+      whyErr: "Sí se aprueba: pasar gradualmente de 5 % a 25 % y luego a 100 % con pruebas A/B es una salvaguarda estándar de SR 11-7."
+    },
+    {
+      id: 12, fw: "GDPR · Transparencia", isSr: false,
+      title: "Publicar en la app el umbral exacto (0,253) y las reglas de evasión",
+      desc: "Para cumplir la transparencia del Art. 22, alguien propone mostrar al usuario la fórmula exacta de log-odds y el umbral exacto a partir del cual se bloquea.",
+      expected: "reject",
+      whyOk: "¡Bien frenado! Explicar motivos comprensibles (Reason Codes) es obligatorio, pero publicar umbrales y reglas exactas entrega un manual de evasión a los atacantes.",
+      whyErr: "Debe frenarse: GDPR exige explicar la lógica de forma significativa, no revelar parámetros de seguridad que permitan a defraudadores burlar controles."
+    },
+    {
+      id: 13, fw: "SR 11-7 · Pilar 1", isSr: true,
+      title: "Documentar abiertamente las 5 limitaciones y lo que NO funcionó",
+      desc: "El reporte corporativo declara explícitamente la ausencia de card_id, los costos proxy de $15/FP y los experimentos descartados (SMOTE, árboles de 31 hojas).",
+      expected: "approve",
+      whyOk: "¡Muy bien! SR 11-7 premia la transparencia: declarar limitaciones y pruebas fallidas permite al comité evaluar con honestidad cuándo y dónde usar el modelo.",
+      whyErr: "Sí se aprueba: documentar limitaciones y descartes empíricos es un requisito central del Pilar 1 de SR 11-7."
+    },
+    {
+      id: 14, fw: "SR 11-7 · Calibración", isSr: true,
+      title: "Aplicar SMOTE 50/50 y luego multiplicar p̂ × monto en dólares",
+      desc: "Se equilibran los datos artificialmente al 50 % de fraude y se usan esas probabilidades infladas directamente en la fórmula de pérdida esperada sin recalibrar.",
+      expected: "reject",
+      whyOk: "¡Exacto! SMOTE distorsiona la tasa real (1,67 % → 50 %) y rompe la calibración; multiplicar probabilidades infladas por dólares destruye la toma de decisiones financieras.",
+      whyErr: "Debe frenarse: usar probabilidades descalibradas para decisiones monetarias es un error de uso de modelo bajo SR 11-7."
+    },
+    {
+      id: 15, fw: "GDPR · Art. 35", isSr: false,
+      title: "Completar una DPIA con el DPO antes de encender el motor",
+      desc: "Riesgos, Tecnología y el Delegado de Protección de Datos documentan riesgos sobre derechos de tarjetahabientes, plazos de retención y controles SHAP antes del lanzamiento.",
+      expected: "approve",
+      whyOk: "¡Correcto! Al tratarse de evaluación automatizada sistemática a gran escala, completar la DPIA antes de producción cumple exactamente el Art. 35.",
+      whyErr: "Sí se aprueba: realizar la DPIA junto al DPO previo al despliegue es el procedimiento correcto y obligatorio del Art. 35."
+    },
+    {
+      id: 16, fw: "SR 11-7 · RACI", isSr: true,
+      title: "Separar quién desarrolla (R) de quien aprueba umbrales y GDPR (A)",
+      desc: "Ciencia de Datos desarrolla el ensamble (R), pero Riesgo Antifraude aprueba los umbrales de 3 bandas (A) y Cumplimiento tiene veto sobre GDPR y uso de edad (A).",
+      expected: "approve",
+      whyOk: "¡Exacto! La separación de funciones en la matriz RACI es el núcleo del Pilar 3 de SR 11-7: evita conflictos de interés entre áreas.",
+      whyErr: "Sí se aprueba: asignar aprobadores independientes por frente (Riesgo, Cumplimiento, Ingeniería) es gobernanza bancaria de libro."
+    },
+    {
+      id: 17, fw: "GDPR · Art. 22", isSr: false,
+      title: "Eliminar el botón de revisión humana porque el modelo tiene 95 % AUC",
+      desc: "Dado que el ROC-AUC es 0,94783, se decide que los bloqueos en Banda Roja sean definitivos y automáticos sin posibilidad de apelar ante un analista.",
+      expected: "reject",
+      whyOk: "¡Bien frenado! Incluso con 0,94783 existen falsos positivos (4.275 en F1); eliminar el recurso humano viola directamente las salvaguardas del Art. 22.3.",
+      whyErr: "Debe frenarse: ningún ROC-AUC justifica suprimir el derecho del ciudadano a impugnar un bloqueo y pedir revisión humana (Art. 22.3)."
+    },
+    {
+      id: 18, fw: "SR 11-7 · Fase 2", isSr: true,
+      title: "Evaluar el modelo en un corte temporal futuro (Out-of-Time 3 meses)",
+      desc: "En Fase 2 se entrena con meses pasados y se valida sobre los 3 meses siguientes no vistos para comprobar cómo resiste el paso del tiempo real.",
+      expected: "approve",
+      whyOk: "¡Correcto! El backtest Out-of-Time (OOT) es esencial en SR 11-7 para detectar si el desempeño se sostiene cuando cambia el calendario real.",
+      whyErr: "Sí se aprueba: validar en meses futuros (OOT) simula fielmente la producción y supera la validación aleatoria."
+    },
+    {
+      id: 19, fw: "GDPR · Art. 5", isSr: false,
+      title: "Guardar indefinidamente las grabaciones de ubicación y IP «por si acaso»",
+      desc: "Aunque las disputas bancarias maduran en pocos meses, se guardan todos los registros detallados de IP y geolocalización de por vida sin política de borrado.",
+      expected: "reject",
+      whyOk: "¡Bien detectado! Viola la limitación del plazo de conservación (Art. 5.1.e): los datos personales deben retenerse solo durante el tiempo necesario y justificado.",
+      whyErr: "Debe frenarse: conservar datos personales para siempre «por si acaso» incumple el principio de limitación de conservación del Art. 5.1.e."
+    },
+    {
+      id: 20, fw: "SR 11-7 · Fase 5", isSr: true,
+      title: "Mantener un ciclo Champion-Challenger y auditoría anual",
+      desc: "El ensamble en producción (Champion) compite en sombra contra un modelo retador actualizado (Challenger) y pasa revisión independiente cada año.",
+      expected: "approve",
+      whyOk: "¡Excelente! El ciclo Champion-Challenger con validación periódica asegura que el banco siempre tenga listo un relevo auditado ante nuevas olas de fraude.",
+      whyErr: "Sí se aprueba: mantener un retador en sombra y validación anual es el estándar de oro del Pilar 2 y Pilar 3 de SR 11-7."
+    }
   ];
 
-  const galGrid = document.getElementById("gallery-grid");
-  let currentFilter = "all";
-  let lbIndex = 0;
+  const SET_SIZE = 5;
+  let setNumber = 1;
+  let currentSet = [];
+  let cIdx = 0;
+  let cScore = 0;
+  let cResults = new Array(SET_SIZE).fill(null);
 
-  function renderGallery(filter) {
-    currentFilter = filter;
-    if (!galGrid) return;
-    const subset = filter === "all" ? FIGURES : FIGURES.filter((f) => f.cat === filter);
-    galGrid.innerHTML = subset
-      .map((f) => {
-        const globalIdx = FIGURES.indexOf(f);
-        const tag = f.cat === "exec" ? '<span class="badge badge-purple">Reporte Ejecutivo</span>' : '<span class="badge badge-blue">Soporte Técnico</span>';
-        return `
-          <article class="gallery-card" data-open-lb="${globalIdx}" tabindex="0" role="button" aria-label="Ampliar ${f.title}">
-            <img src="${f.src}" alt="${f.title}" loading="lazy" />
-            <div class="gallery-body">
-              <div>${tag}</div>
-              <h4>${f.title}</h4>
-              <p>${f.desc}</p>
-            </div>
-          </article>`;
-      })
-      .join("");
-  }
+  const elStep = document.getElementById("c-step");
+  const elTotal = document.getElementById("c-total");
+  const elScore = document.getElementById("c-score");
+  const elDots = document.getElementById("c-dots");
+  const elFw = document.getElementById("c-framework");
+  const elSetBadge = document.getElementById("c-set-badge");
+  const elTitle = document.getElementById("c-title");
+  const elDesc = document.getElementById("c-desc");
+  const btnApprove = document.getElementById("btn-approve");
+  const btnReject = document.getElementById("btn-reject");
+  const btnReload = document.getElementById("btn-reload-comite");
+  const elFb = document.getElementById("c-feedback");
+  const elFbTitle = document.getElementById("c-fb-title");
+  const elFbBody = document.getElementById("c-fb-body");
+  const btnNext = document.getElementById("btn-c-next");
+  const elHint = document.getElementById("c-replay-hint");
 
-  document.querySelectorAll("[data-gal-filter]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-gal-filter]").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderGallery(btn.dataset.galFilter);
-    });
-  });
-  renderGallery("all");
+  elTotal.textContent = String(SET_SIZE);
 
-  // Lightbox logic (works for both gallery cards and embedded figures!)
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lb-img");
-  const lbTitle = document.getElementById("lb-title");
-  const lbCap = document.getElementById("lb-cap");
-
-  function openLightbox(idx) {
-    lbIndex = (idx + FIGURES.length) % FIGURES.length;
-    const f = FIGURES[lbIndex];
-    lbImg.src = f.src;
-    lbImg.alt = f.title;
-    lbTitle.textContent = `${f.title} (${lbIndex + 1} / ${FIGURES.length})`;
-    lbCap.textContent = f.desc;
-    lb.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-  function closeLightbox() {
-    lb.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-open-lb]");
-    if (trigger) {
-      openLightbox(parseInt(trigger.dataset.openLb, 10));
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
-  });
-  document.addEventListener("keydown", (e) => {
-    if (!lb.classList.contains("open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
-    if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
-  });
-  document.getElementById("lb-close")?.addEventListener("click", closeLightbox);
-  document.getElementById("lb-prev")?.addEventListener("click", () => openLightbox(lbIndex - 1));
-  document.getElementById("lb-next")?.addEventListener("click", () => openLightbox(lbIndex + 1));
-  lb?.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    return a;
+  }
 
-  // 6. COPY-TO-CLIPBOARD BUTTONS
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const code = btn.parentElement.querySelector("code")?.innerText || "";
-      navigator.clipboard?.writeText(code).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = "Copiado ✓";
-        setTimeout(() => (btn.textContent = prev), 1500);
-      });
-    });
+  function pickBalancedComiteSet(prevIds) {
+    const fresh = COMITE_BANK.filter((x) => !prevIds.has(x.id));
+    const pool = fresh.length >= SET_SIZE ? fresh : COMITE_BANK;
+    const okPool = shuffle(pool.filter((x) => x.expected === "approve"));
+    const stopPool = shuffle(pool.filter((x) => x.expected === "reject"));
+    const picked = [];
+    const okCount = Math.min(okPool.length, Math.random() < 0.5 ? 2 : 3);
+    picked.push(...okPool.slice(0, okCount));
+    picked.push(...stopPool.slice(0, SET_SIZE - picked.length));
+    if (picked.length < SET_SIZE) {
+      const used = new Set(picked.map((x) => x.id));
+      picked.push(...shuffle(COMITE_BANK.filter((x) => !used.has(x.id))).slice(0, SET_SIZE - picked.length));
+    }
+    return shuffle(picked);
+  }
+
+  function renderDots() {
+    elDots.innerHTML = currentSet.map((_, i) => {
+      let cls = "c-dot";
+      if (cResults[i] === true) cls += " is-ok";
+      else if (cResults[i] === false) cls += " is-err";
+      else if (i === cIdx) cls += " is-current";
+      return `<span class="${cls}"></span>`;
+    }).join("");
+  }
+
+  function loadComiteCase(idx) {
+    const item = currentSet[idx];
+    elStep.textContent = String(idx + 1);
+    elFw.textContent = item.fw;
+    elFw.className = "fw-pill" + (item.isSr ? " is-sr" : "");
+    elSetBadge.textContent = `Bloque #${setNumber} · 5 de ${COMITE_BANK.length}`;
+    elTitle.textContent = `Caso #${item.id} · ${item.title}`;
+    elDesc.textContent = item.desc;
+    btnApprove.disabled = false;
+    btnReject.disabled = false;
+    elFb.hidden = true;
+    elHint.hidden = true;
+    renderDots();
+  }
+
+  function resetComiteBlock() {
+    cIdx = 0;
+    cScore = 0;
+    cResults = new Array(SET_SIZE).fill(null);
+    elScore.textContent = "0";
+    loadComiteCase(0);
+  }
+
+  function loadComiteSet(isInitial) {
+    const prevIds = new Set(currentSet.map((x) => x.id));
+    if (isInitial) {
+      currentSet = COMITE_BANK.slice(0, SET_SIZE);
+      setNumber = 1;
+    } else {
+      currentSet = pickBalancedComiteSet(prevIds);
+      setNumber += 1;
+      btnReload.classList.remove("is-spin");
+      void btnReload.offsetWidth;
+      btnReload.classList.add("is-spin");
+    }
+    resetComiteBlock();
+  }
+
+  function vote(choice) {
+    const item = currentSet[cIdx];
+    const right = choice === item.expected;
+    cResults[cIdx] = right;
+    if (right) cScore += 1;
+    elScore.textContent = String(cScore);
+    btnApprove.disabled = true;
+    btnReject.disabled = true;
+
+    elFb.hidden = false;
+    elFb.className = "c-feedback " + (right ? "is-right" : "is-wrong");
+    elFbTitle.textContent = right
+      ? `¡Acertaste! · Criterio ${item.fw}`
+      : `Ojo aquí · Bajo ${item.fw} esta práctica ${item.expected === "approve" ? "sí se aprueba" : "se frena"}`;
+    elFbBody.textContent = right ? item.whyOk : item.whyErr;
+
+    const isLast = cIdx === SET_SIZE - 1;
+    btnNext.textContent = isLast ? `Volver a intentar este bloque (${cScore}/${SET_SIZE})` : "Siguiente caso";
+    elHint.hidden = !isLast;
+    renderDots();
+  }
+
+  btnApprove.addEventListener("click", () => vote("approve"));
+  btnReject.addEventListener("click", () => vote("reject"));
+  btnReload.addEventListener("click", () => loadComiteSet(false));
+  btnNext.addEventListener("click", () => {
+    if (cIdx < SET_SIZE - 1) { cIdx += 1; loadComiteCase(cIdx); }
+    else { resetComiteBlock(); }
   });
+  loadComiteSet(true);
 
-  // 7. MOBILE NAV & SCROLL SPY
-  const navToggle = document.getElementById("nav-toggle");
-  const navLinks = document.getElementById("nav-links");
-  navToggle?.addEventListener("click", () => navLinks.classList.toggle("open"));
-  navLinks?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
-
-  const sections = Array.from(document.querySelectorAll("section[id]"));
-  const linkMap = new Map(Array.from(document.querySelectorAll(".nav-links a")).map((a) => [a.getAttribute("href"), a]));
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          linkMap.forEach((l) => l.classList.remove("active"));
-          linkMap.get("#" + en.target.id)?.classList.add("active");
-        }
-      });
+  /* ------------------------------------------------------------------------
+     5. CAPÍTULO 5 — INTERACTIVE 5-STAGE SR 11-7 FLIGHT PLAN
+     ------------------------------------------------------------------------ */
+  const PHASES = [
+    {
+      title: "Fase 1 · PoC Validada (Completada)",
+      body: "Auditoría completa de 699.960 transacciones en Parquet, conservación de outliers, 5-Fold CV en 4 familias, ensamble Log-Odds 40/40/20, SHAP local y entrega verificada (KS = 0,0033).",
+      gate: "ROC-AUC 0,94783 · PR-AUC 0,51570 · 0 fugas · 100 % sanity checks.",
+      owner: "Ejecuta: Ciencia de Datos (R) · Aprueba: Riesgo Antifraude (A)"
     },
-    { rootMargin: "-25% 0px -65% 0px" }
-  );
-  sections.forEach((s) => obs.observe(s));
+    {
+      title: "Fase 2 · Calibración Económica y OOT (Semanas 1–4)",
+      body: "Conectar historial real por tarjeta (card_id en ventanas 1h/24h/30d), entrenar en GPU sumando CatBoost, sustituir el proxy $15/FP por costos contractuales y completar la DPIA sobre customer_age.",
+      gate: "Superar al Champion actual en PR-AUC y beneficio neto sobre 3 meses futuros (OOT) + dictamen favorable de Cumplimiento.",
+      owner: "Aprueban: Riesgo Antifraude (A) y Cumplimiento / Legal (A)"
+    },
+    {
+      title: "Fase 3 · Integración y Shadow Mode (Semanas 5–8)",
+      body: "Llevar el preprocesador a un Feature Store de baja latencia, compilar el ensamble (ONNX/Treelite) con Reason Codes SHAP y puntuar el 100 % del tráfico real en silencio, sin bloquear clientes.",
+      gate: "Latencia P99 < 50 ms · Error técnico < 0,01 % · PSI en vivo < 0,10.",
+      owner: "Ejecuta y aprueba infraestructura: Ingeniería / Pagos (A/R)"
+    },
+    {
+      title: "Fase 4 · Despliegue Canary en 3 Bandas (Semanas 9–12)",
+      body: "Encender la Política de 3 Bandas gradualmente (5 % → 25 % → 100 % del tráfico) con prueba A/B controlada y analistas capacitados para interpretar los códigos SHAP de Banda Roja.",
+      gate: "Reducción verificada de pérdidas en USD manteniendo los false declines bajo el techo aprobado por Medios de Pago.",
+      owner: "Aprueba: Riesgo Antifraude (A) · Opera alertas: Operaciones (R)"
+    },
+    {
+      title: "Fase 5 · Operación Continua y MRM (Permanente)",
+      body: "Monitoreo semanal de PSI, calibración (±15 %) y contracargos maduros (30–60 días), validación independiente anual (Effective Challenge) y relevo controlado mediante Champion-Challenger.",
+      gate: "SLAs cumplidos, auditoría de decisiones retenida y reentrenamiento automático al cruzar PSI > 0,25.",
+      owner: "Gobierno continuo: Riesgo (A) + Validación Independiente"
+    }
+  ];
+
+  const phaseDetail = document.getElementById("phase-detail");
+  function showPhase(idx) {
+    const p = PHASES[idx];
+    if (!p) return;
+    document.querySelectorAll(".phase-node").forEach((n) => n.classList.toggle("is-active", Number(n.dataset.phase) === idx));
+    phaseDetail.innerHTML = `
+      <div>
+        <h4>${p.title}</h4>
+        <p>${p.body}</p>
+      </div>
+      <div class="phase-meta-box">
+        <strong>CRITERIO GO / NO-GO</strong>
+        <div>${p.gate}</div>
+        <strong style="margin-top:10px;">GOBIERNO RACI</strong>
+        <div>${p.owner}</div>
+      </div>
+    `;
+  }
+  document.querySelectorAll(".phase-node").forEach((el) => {
+    const go = () => showPhase(Number(el.dataset.phase));
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  showPhase(0);
+
+  /* ------------------------------------------------------------------------
+     6. CAPÍTULO 6 — PSI DRIFT TELEMETRY SIMULATOR
+     ------------------------------------------------------------------------ */
+  const PSI_STATES = {
+    green: {
+      pct: 12, cls: "is-green",
+      html: "<strong>PSI = 0,04 · Población estable (&lt; 0,10):</strong> Los datos en vivo se parecen mucho a los de entrenamiento (igual que nuestra auditoría KS = 0,0033). Operación normal con seguimiento semanal de calibración."
+    },
+    amber: {
+      pct: 52, cls: "is-amber",
+      html: "<strong>PSI = 0,16 · Cambio moderado (0,10–0,25 — ej. Black Friday):</strong> Sube la velocidad y el ticket promedio en clientes legítimos. Se activa diagnóstico semanal por variable y revisión de la tasa de abandono en Banda Ámbar."
+    },
+    red: {
+      pct: 88, cls: "is-red",
+      html: "<strong>PSI = 0,31 · Deriva severa (&gt; 0,25 — nueva ola adversarial):</strong> Gatillo automático de SR 11-7: recalibrar probabilidades, refrescar las tablas de Frequency Encoding con ventana móvil y promover un Challenger validado."
+    }
+  };
+  const psiFill = document.getElementById("psi-fill");
+  const psiVerdict = document.getElementById("psi-verdict");
+  function showPsi(key) {
+    const s = PSI_STATES[key];
+    if (!s) return;
+    document.querySelectorAll(".psi-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.psi === key));
+    psiFill.style.width = `${s.pct}%`;
+    psiFill.className = `psi-fill ${s.cls}`;
+    psiVerdict.className = `psi-verdict ${s.cls}`;
+    psiVerdict.innerHTML = s.html;
+  }
+  document.querySelectorAll(".psi-btn").forEach((b) => b.addEventListener("click", () => showPsi(b.dataset.psi)));
+  showPsi("green");
 })();

@@ -1,6 +1,6 @@
 # Prevención Inteligente de Fraude en Tarjetas de Crédito (S6E11)
 
-[![Portfolio Web](https://img.shields.io/badge/GitHub%20Pages-Interactive%20Report-0284C7?style=flat-square)](https://seb-glz22.github.io/kaggle-s6e11-credit-card-fraud/)
+[![Portfolio Web](https://img.shields.io/badge/GitHub%20Pages-Gu%C3%ADa%20Interactiva%20Web-0284C7?style=flat-square&labelColor=0F1E36)](https://seb-glz22.github.io/kaggle-s6e11-credit-card-fraud/)
 [![Documentación Zero-Black-Box](https://img.shields.io/badge/Documentaci%C3%B3n%20(ES)-Zero--Black--Box-6D28D9?style=flat-square&labelColor=0F1E36)](papers/documentacion-zero-black-box.md)
 [![ROC-AUC 5-Fold](https://img.shields.io/badge/ROC--AUC%20CV-0.94783%20%C2%B1%200.00301-6D28D9?style=flat-square)](#resultados-validados-en-5-fold-cv)
 [![PR-AUC OOF](https://img.shields.io/badge/PR--AUC%20OOF-0.51570%20(30.9%C3%97)-047857?style=flat-square)](#resultados-validados-en-5-fold-cv)
@@ -9,7 +9,7 @@
 Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Bancario** sobre **699,960 transacciones de entrenamiento** y **299,984 de calificación** (Kaggle Playground Series S6E11). Abarca desde ingeniería columnar en Apache Parquet y validación estratificada sin fuga de datos (*zero leakage*) hasta un **ensamble calibrado en espacio *log-odds*** (`40% LightGBM + 40% XGBoost + 20% HistGradientBoosting`), una **política operativa escalonada de tres bandas**, explicabilidad **SHAP** alineada con auditoría bancaria (Art. 22 GDPR) y hoja de ruta a producción bajo gobierno **SR 11-7**.
 
 - **Documentación Zero-Black-Box (ES):** [`papers/documentacion-zero-black-box.md`](papers/documentacion-zero-black-box.md) *(guía pedagógica completa en 7 capítulos sin cajas negras: interiorización de la data, modelos y ensamble Log-Odds, métricas y 3 bandas, lectura de las 10 gráficas, GDPR, Fed SR 11-7 y glosario bilingüe)*.
-- **Web interactiva de portafolio (GitHub Pages):** [`docs/index.html`](docs/index.html) *(simulador interactivo de 3 bandas, explorador de patrones de fraude, comparativa de modelos, inspector SHAP y galería con zoom de las 10 figuras 300 DPI)*.
+- **Web interactiva Zero-Black-Box (GitHub Pages):** [`docs/index.html`](docs/index.html) *(resumen animado del ensamble ganador 40/40/20, mapa interactivo GDPR Art. 5/6/22/35, inspector ético SHAP y `customer_age`, comité GDPR/SR 11-7 de 20 casos, plan de vuelo SR 11-7 en 5 fases y simulador PSI; archivo histórico v1 en [`docs/v1/`](docs/v1/index.html))*.
 - **Reporte corporativo completo:** [`outputs/reporte_corporativo_fraude_s6e11.md`](outputs/reporte_corporativo_fraude_s6e11.md) · [`outputs/reporte_corporativo_fraude_s6e11.pdf`](outputs/reporte_corporativo_fraude_s6e11.pdf).
 - **Cuaderno técnico ejecutado (48 celdas, 0 errores):** [`s6e11_fraud_detection_pipeline.ipynb`](s6e11_fraud_detection_pipeline.ipynb).
 

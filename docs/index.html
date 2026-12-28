@@ -3,599 +3,550 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prevención Inteligente de Fraude en Tarjetas de Crédito · Portafolio Data Science</title>
-  <meta name="description" content="Motor predictivo de fraude transaccional sobre 699,960 operaciones (ROC-AUC 0.94783, PR-AUC 0.51570): ensamble Log-Odds LightGBM + XGBoost + HistGradientBoosting, política operativa en 3 bandas, SHAP y gobernanza bancaria." />
+  <title>Fraud Risk Intelligence · Guía Visual GDPR &amp; SR 11-7 (Zero-Black-Box)</title>
+  <meta name="description" content="Guía visual e interactiva Zero-Black-Box del motor antifraude S6E11: por qué ganó el ensamble Log-Odds 40/40/20 y cómo funcionan GDPR (Art. 5, 6, 22, 35) y Fed SR 11-7 en la banca real." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
 
-  <!-- Sticky Navigation -->
+  <!-- Top Sticky Banking Bar: "who made this?" at far left + Brand + Nav + Doc buttons -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#resumen">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Fraud Risk Intelligence · S6E11</span>
-      </a>
-      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Abrir menú">Menú ▾</button>
-      <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
-        <a href="#resumen" class="active">Resumen</a>
-        <a href="#anatomia">Anatomía</a>
-        <a href="#ingenieria">Ingeniería</a>
-        <a href="#modelos">Modelos CV</a>
-        <a href="#bandas">Política 3 Bandas</a>
-        <a href="#shap">SHAP</a>
-        <a href="#roadmap">Hoja de Ruta</a>
-        <a href="#galeria">10 Figuras</a>
-        <a href="#reproducibilidad">Datos &amp; Stack</a>
+      <div class="header-left">
+        <a class="who-made-btn" href="#creador" title="Ir al pie de página para conocer a los creadores">who made this?</a>
+        <a class="brand" href="#inicio">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Fraud Risk · S6E11</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Secciones de la guía">
+        <a href="#ganador">El ganador</a>
+        <a href="#gdpr">GDPR</a>
+        <a href="#art22">Art. 22 &amp; SHAP</a>
+        <a href="#comite">Comité (20 casos)</a>
+        <a href="#sr117">Fed SR 11-7</a>
+        <a href="#vigilancia">Deriva &amp; PSI</a>
       </nav>
+
+      <div class="header-docs" aria-label="Documentación del repositorio">
+        <a class="doc-btn is-primary" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">Zero-Black-Box (ES)</a>
+        <a class="doc-btn hide-sm" href="assets/reporte_corporativo_fraude_s6e11.pdf" target="_blank" rel="noopener">Reporte PDF</a>
+        <a class="doc-btn hide-sm" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud" target="_blank" rel="noopener">Repo</a>
+      </div>
     </div>
   </header>
 
-  <!-- Executive Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-kicker">Riesgo Antifraude · Banca Minorista &amp; Medios de Pago</div>
-      <h1>Prevención Inteligente de Fraude en Tarjetas de Crédito</h1>
-      <p class="hero-sub">
-        Caso de estudio integral sobre <strong>699,960 transacciones</strong> (Kaggle Playground Series S6E11):
-        ingeniería columnar en Apache Parquet, validación estratificada sin fuga de datos, ensamble calibrado
-        <em>Log-Odds</em> (<strong>LightGBM + XGBoost + HistGradientBoosting</strong>), política operativa de tres bandas,
-        explicabilidad SHAP auditable y hoja de ruta a producción bajo gobierno MRM.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#bandas">Explorar Simulador de 3 Bandas</a>
-        <a class="btn btn-ghost" href="assets/reporte_corporativo_fraude_s6e11.pdf" target="_blank" rel="noopener">Descargar Reporte PDF (8 págs.)</a>
-        <a class="btn btn-ghost" href="#galeria">Ver Galería Técnica (10 Figuras)</a>
-      </div>
-      <div class="hero-meta-grid">
-        <div class="hero-meta-item">
-          <div class="hero-meta-label">Solución Ganadora</div>
-          <div class="hero-meta-val">Log-Odds Blend (40/40/20)</div>
-        </div>
-        <div class="hero-meta-item">
-          <div class="hero-meta-label">Volumen Auditado</div>
-          <div class="hero-meta-val">699,960 Train · 299,984 Test</div>
-        </div>
-        <div class="hero-meta-item">
-          <div class="hero-meta-label">Desempeño 5-Fold CV</div>
-          <div class="hero-meta-val">ROC-AUC 0.94783 ± 0.00301</div>
-        </div>
-        <div class="hero-meta-item">
-          <div class="hero-meta-label">Trazabilidad</div>
-          <div class="hero-meta-val">48 Celdas · 0 Errores · 0 Fugas</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main id="contenido-principal">
 
-  <!-- 1. RESUMEN EJECUTIVO -->
-  <section id="resumen" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">01 · Resumen Ejecutivo</span>
-        <h2>Bloquear mejor, no bloquear más: impacto medible en riesgo y fricción</h2>
-        <p>
-          En una cartera donde solo <strong>11,689 operaciones (1.67%, razón 58.88:1)</strong> son fraudulentas pero concentran
-          <strong>$1,291,687.48</strong> en pérdida bruta (ticket medio fraudulento de <strong>$110.50</strong> frente a una mediana de $27.25),
-          la precisión sobre la clase minoritaria determina tanto la pérdida por contracargos como la retención del cliente bueno.
-        </p>
-      </div>
+    <!-- =================================================================== -->
+    <!-- CAPÍTULO 1: HERO + RESUMEN DEL GANADOR + FLUJO ANIMADO EN VIVO      -->
+    <!-- =================================================================== -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="hero-kicker">Guía Visual Zero-Black-Box · Banca, GDPR &amp; Fed SR 11-7</div>
+            <h1>Cómo decide un motor antifraude — y qué exigen GDPR y SR 11-7 antes de bloquear una tarjeta</h1>
+            <p class="hero-sub">
+              Sobre <strong>699.960 transacciones</strong> (donde solo el <strong>1,67 %</strong> es fraude, pero suma <strong>$1,29M</strong> en pérdidas), nuestro ensamble <strong>Log-Odds 40/40/20</strong> alcanzó <code>ROC-AUC 0,94783</code> y <code>PR-AUC 0,51570</code> (<strong>30,9×</strong> el azar).
+              Pero en banca un modelo brillante no basta: tiene que respetar derechos humanos (<strong>GDPR</strong>) y aprobar auditoría de riesgo (<strong>SR 11-7</strong>).
+            </p>
+            <p class="hero-companion">
+              Úsala como <strong>acompañamiento visual</strong> — <em>antes</em> para entender el mapa, <em>durante</em> para ver cada marco en acción o <em>después</em> como repaso — enlazada en cada tema a la
+              <a class="hero-link" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">Documentación Zero-Black-Box</a>.
+            </p>
+          </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card accent-purple">
-          <div class="kpi-label">Ordenamiento Global (ROC-AUC 5-Fold)</div>
-          <div class="kpi-value">0.94783</div>
-          <p class="kpi-sub">Desviación <code>± 0.00301</code> (OOF <code>0.94778</code>). Supera al baseline lineal (<code>0.94139</code>) y a LightGBM default (<code>0.94420</code>).</p>
+          <div class="hero-actions">
+            <button id="btn-sim-txn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><polygon points="5,3 17,10 5,17" fill="currentColor" /></svg>
+              <span>Simular compra en vivo</span>
+            </button>
+            <a class="btn btn-ghost" href="#gdpr">Ir directo a GDPR &amp; SR 11-7</a>
+          </div>
         </div>
-        <div class="kpi-card accent-blue">
-          <div class="kpi-label">Clase Minoritaria (PR-AUC OOF)</div>
-          <div class="kpi-value">0.51570</div>
-          <p class="kpi-sub">Multiplica por <strong>30.9×</strong> el azar (<code>0.0167</code>) y supera en <code>+0.0343</code> a un GBDT sin ajuste estructural.</p>
-        </div>
-        <div class="kpi-card accent-emerald">
-          <div class="kpi-label">Cobertura en Top 5% Riesgo (t = 0.057)</div>
-          <div class="kpi-value">74.4% USD</div>
-          <p class="kpi-sub">Captura <strong>71.9%</strong> de fraudes (<code>8,404</code> casos · <strong>Lift 14.4×</strong>) manteniendo sin fricción al <strong>96.1%</strong> de clientes buenos.</p>
-        </div>
-        <div class="kpi-card accent-crimson">
-          <div class="kpi-label">Fricción Mínima — Óptimo F1 (t = 0.253)</div>
-          <div class="kpi-value">55.8% Prec</div>
-          <p class="kpi-sub">Recall de <strong>46.2%</strong> alertando solo <code>1.38%</code> del tráfico; <strong>99.4%</strong> de compras legítimas pasan intactas.</p>
-        </div>
-        <div class="kpi-card accent-amber">
-          <div class="kpi-label">Beneficio Neto Simulado ($15 / FP)</div>
-          <div class="kpi-value">$637,937</div>
-          <p class="kpi-sub">Umbral <code>t = 0.109</code>: captura <strong>61.7%</strong> del fraude alertando <code>2.90%</code> del tráfico bajo costo operativo proxy declarado.</p>
-        </div>
-        <div class="kpi-card accent-navy">
-          <div class="kpi-label">Eficiencia Parquet + Downcasting</div>
-          <div class="kpi-value">-88.5% RAM</div>
-          <p class="kpi-sub">Lectura <strong>24.2×</strong> más rápida (<code>5.32 s → 0.22 s</code>) y <code>-85.6%</code> en disco (<code>train</code>: <code>94.0 → 13.6 MB</code>).</p>
+
+        <!-- Animated Interactive Fraud-to-Governance Flow Stage -->
+        <div id="ganador" class="flow-stage" aria-label="Flujo animado del motor antifraude ganador">
+          <div class="flow-hud">
+            <div class="hud-cell">
+              <span>Estado de simulación</span>
+              <strong id="hud-state">Listo para recorrer</strong>
+            </div>
+            <div class="hud-cell">
+              <span>Etapa activa</span>
+              <strong id="hud-stage">1 · 34 señales sin fuga</strong>
+            </div>
+            <div class="hud-cell">
+              <span>Modelo ganador</span>
+              <strong class="mono hud-accent">7A Log-Odds (40/40/20) · Brier 0.01094</strong>
+            </div>
+          </div>
+
+          <div class="svg-scroll">
+            <svg id="flow-svg" class="flow-svg" viewBox="0 0 1120 250" role="img" aria-labelledby="flow-svg-title">
+              <title id="flow-svg-title">Recorrido interactivo de una compra con tarjeta desde los datos hasta la decisión auditable</title>
+              <defs>
+                <pattern id="bank-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E2E4A" stroke-width="0.8" />
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="1120" height="250" fill="#071120" />
+              <rect x="0" y="0" width="1120" height="250" fill="url(#bank-grid)" />
+
+              <!-- Main rail -->
+              <line x1="90" y1="132" x2="1030" y2="132" stroke="#253C63" stroke-width="4" />
+              <line x1="90" y1="132" x2="1030" y2="132" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="8 6" opacity="0.7" />
+
+              <!-- 4 Clickable Stage Nodes -->
+              <g class="stage-node is-active" data-stage="0" tabindex="0" role="button" aria-label="Etapa 1: 34 señales limpias">
+                <rect class="st-box" x="40" y="42" width="228" height="148" rx="12" />
+                <circle class="st-badge" cx="72" cy="72" r="15" />
+                <text x="72" y="77" text-anchor="middle" class="st-num">01</text>
+                <text x="98" y="77" class="st-title">34 Señales Limpias</text>
+                <text x="58" y="108" class="st-body">24 base + 10 ganadoras</text>
+                <text x="58" y="126" class="st-body">100% outliers intactos</text>
+                <text x="58" y="156" class="st-mono">0 PII · Parquet (-88.5% RAM)</text>
+              </g>
+
+              <g class="stage-node" data-stage="1" tabindex="0" role="button" aria-label="Etapa 2: Comité 40/40/20">
+                <rect class="st-box" x="304" y="42" width="236" height="148" rx="12" />
+                <circle class="st-badge" cx="336" cy="72" r="15" />
+                <text x="336" y="77" text-anchor="middle" class="st-num">02</text>
+                <text x="362" y="77" class="st-title">Comité 40/40/20</text>
+                <text x="322" y="108" class="st-body">LGBM + XGB + HGB (d=2)</text>
+                <text x="322" y="126" class="st-body">Fusión en espacio Log-Odds</text>
+                <text x="322" y="156" class="st-mono">ROC 0.94783 · PR 0.51570</text>
+              </g>
+
+              <g class="stage-node" data-stage="2" tabindex="0" role="button" aria-label="Etapa 3: Política de 3 Bandas">
+                <rect class="st-box" x="576" y="42" width="236" height="148" rx="12" />
+                <circle class="st-badge" cx="608" cy="72" r="15" />
+                <text x="608" y="77" text-anchor="middle" class="st-num">03</text>
+                <text x="634" y="77" class="st-title">Política 3 Bandas</text>
+                <text x="594" y="108" class="st-body">Verde · Ámbar · Roja</text>
+                <text x="594" y="126" class="st-body">Sin SMOTE: p̂ calibrada</text>
+                <text x="594" y="156" class="st-mono">Top 5%: 74.4% USD capt.</text>
+              </g>
+
+              <g class="stage-node" data-stage="3" tabindex="0" role="button" aria-label="Etapa 4: GDPR y SR 11-7">
+                <rect class="st-box" x="848" y="42" width="232" height="148" rx="12" />
+                <circle class="st-badge" cx="880" cy="72" r="15" />
+                <text x="880" y="77" text-anchor="middle" class="st-num">04</text>
+                <text x="906" y="77" class="st-title">GDPR + SR 11-7</text>
+                <text x="866" y="108" class="st-body">SHAP Reason Codes</text>
+                <text x="866" y="126" class="st-body">Auditoría y vigilancia PSI</text>
+                <text x="866" y="156" class="st-mono">Art. 22 · Shadow → Canary</text>
+              </g>
+
+              <!-- Moving Transaction Packet -->
+              <g id="txn-packet" class="txn-packet" transform="translate(154, 212)" opacity="0">
+                <rect x="-34" y="-13" width="68" height="26" rx="13" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.8" />
+                <text x="0" y="4" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#071120">$110 TXN</text>
+              </g>
+
+              <text x="560" y="236" text-anchor="middle" class="svg-hint">Toca cualquier etapa para leer por qué ganó este diseño o pulsa «Simular compra en vivo»</text>
+            </svg>
+          </div>
+
+          <div id="sim-telemetry" class="sim-telemetry" aria-live="polite">
+            <span class="tel-badge">RESUMEN</span>
+            <span id="sim-telemetry-text">Por qué ganó el ensamble 40/40/20: árboles simples (d=2) que no memorizan ruido, 3 familias combinadas en Log-Odds y probabilidades reales listas para auditoría bancaria.</span>
+          </div>
+
+          <article id="stage-detail" class="stage-detail" aria-live="polite"></article>
         </div>
       </div>
+    </section>
 
-      <div class="callout">
-        <div class="callout-title">Decisión Recomendada para el Comité de Riesgos</div>
-        <p>
-          Aprobar el paso a <strong>Fase 2 (piloto controlado y calibración con costos reales)</strong> operando la probabilidad calibrada
-          del ensamble (<code>LogLoss = 0.04527</code>, <code>Brier = 0.01094</code>) bajo una <strong>política escalonada de tres bandas</strong>:
-          aprobación instantánea por debajo de <code>p = 0.057</code> (95% del tráfico), desafío biométrico/OTP (<em>step-up</em>) entre
-          <code>0.057</code> y <code>0.253</code> (3.62%), y bloqueo preventivo o revisión prioritaria desde <code>p ≥ 0.253</code> (1.38%).
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. ANATOMIA DEL FRAUDE -->
-  <section id="anatomia" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">02 · El Problema Bancario y Anatomía del Fraude</span>
-        <h2>Cinco patrones de ataque observados en 699,960 operaciones</h2>
-        <p>
-          Aprobar ciegamente el 100% del tráfico produciría un engañoso <strong>98.33% de Accuracy</strong> mientras el banco absorbe
-          $1.29M en pérdidas. El análisis exploratorio identificó las señales operativas que separan ataques reales de consumo habitual.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="pill-bar" role="tablist" aria-label="Selector de patrón de fraude">
-          <button class="pill-btn active" type="button" data-pattern="auth">Autenticación (12.9×)</button>
-          <button class="pill-btn" type="button" data-pattern="merchant">Rubro del Comercio</button>
-          <button class="pill-btn" type="button" data-pattern="flags">Cascada de Banderas (0→5)</button>
-          <button class="pill-btn" type="button" data-pattern="age_amount">Edad y Curva en U por Monto</button>
+    <!-- =================================================================== -->
+    <!-- CAPÍTULO 2: GDPR SIN JERGA JURÍDICA (ESQUEMA INTERACTIVO 4 PILARES) -->
+    <!-- =================================================================== -->
+    <section id="gdpr" class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <span class="section-num">Marco Legal Europeo · GDPR (UE 2016/679)</span>
+            <h2>Tus datos son tuyos: los 4 artículos del GDPR que gobiernan un motor antifraude</h2>
+            <p>
+              Muchas personas creen que el GDPR prohíbe usar inteligencia artificial en pagos. No es así: el propio reglamento reconoce la prevención del fraude como interés legítimo, pero exige <strong>proporcionalidad, minimización y explicabilidad humana</strong>.
+            </p>
+          </div>
+          <a class="deep-link" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#5-marco-legal-europeo-gdpr-aplicado-al-fraude-con-tarjetas" target="_blank" rel="noopener">
+            Leer Capítulo 5 completo →
+          </a>
         </div>
-        <div id="pattern-chart"></div>
-      </div>
 
-      <div class="fig-box">
-        <div class="fig-img-wrap" data-open-lb="4">
-          <img src="assets/figures/05_fraud_distributions_numeric_and_categorical.png" alt="Patrones comparativos de fraude frente a transacciones legítimas" loading="lazy" />
-          <span class="fig-zoom-badge">Clic para ampliar ↗</span>
-        </div>
-        <div class="fig-meta">
-          <div class="fig-meta-title">Figura 1 · Anatomía del fraude: distribuciones, patrón en U, canal de autenticación, comercio y efecto multiplicativo</div>
-          <div class="fig-insights">
-            <div class="fig-insight-block"><strong>Hallazgo empírico:</strong> <code>ip_country_mismatch</code> (16.50%, Lift 9.88×), <code>is_ai_generated_scam_attempt</code> (15.22%, 9.12×), <code>billing_shipping_mismatch</code> (12.99%, 7.78×) e <code>is_foreign_transaction</code> (12.57%, 7.53×) escalan hasta 100% al coincidir 5 banderas.</div>
-            <div class="fig-insight-block"><strong>Implicación operativa:</strong> las reglas rígidas univariadas disparan falsos rechazos; un modelo aditivo + interacciones de segundo orden captura el efecto multiplicativo sin penalizar a buenos titulares.</div>
+        <div class="editorial-grid">
+          <div class="prose-col">
+            <p class="lead-p">
+              Cuando pagas con tarjeta, la información de tu compra —monto, comercio, hora, ciudad— <strong>sigue perteneciéndote</strong>. El banco solo tiene un permiso temporal y estrictamente acotado para protegerte del fraude.
+            </p>
+            <p>
+              En este proyecto, cada artículo clave del GDPR dejó de ser un párrafo legal abstracto para convertirse en una <strong>decisión concreta de diseño</strong>:
+            </p>
+            <ul class="clean-list">
+              <li><strong>Minimización (<code>Art. 5</code>):</strong> auditamos <code>0</code> datos personales reales (<code>PII</code>) y podamos cualquier variable que no demostrara ganancia en validación.</li>
+              <li><strong>Base legal sin fricción (<code>Art. 6 + Cons. 47</code>):</strong> el Considerando 47 reconoce explícitamente que prevenir fraude es un interés legítimo —no exige un clic de consentimiento en cada compra, pero sí prohíbe reciclar los puntajes para marketing.</li>
+              <li><strong>Derecho a no ser juzgado a ciegas (<code>Art. 22</code>):</strong> ningún bloqueo importante puede carecer de explicación comprensible ni de intervención humana real.</li>
+              <li><strong>Estudio previo de impacto (<code>Art. 35 · DPIA</code>):</strong> antes de salir a producción, Riesgos, Tecnología y Legal documentan riesgos sobre derechos humanos y cómo mitigarlos.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive GDPR Visual Map -->
+          <div class="visual-card">
+            <div class="visual-card-head">
+              <strong>Mapa interactivo: de la ley a la arquitectura S6E11</strong>
+              <span>Haz clic en cada artículo</span>
+            </div>
+
+            <div class="gdpr-tabs" role="tablist" aria-label="Artículos del GDPR aplicados al proyecto">
+              <button class="gdpr-tab is-active" type="button" role="tab" aria-selected="true" data-gdpr="art5">Art. 5 · Minimización</button>
+              <button class="gdpr-tab" type="button" role="tab" aria-selected="false" data-gdpr="art6">Art. 6 · Base Legal</button>
+              <button class="gdpr-tab" type="button" role="tab" aria-selected="false" data-gdpr="art22">Art. 22 · Automatización ★</button>
+              <button class="gdpr-tab" type="button" role="tab" aria-selected="false" data-gdpr="art35">Art. 35 · DPIA y Edad</button>
+            </div>
+
+            <div id="gdpr-visual-panel" class="gdpr-visual-panel" aria-live="polite"></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="fig-box">
-        <div class="fig-img-wrap" data-open-lb="2">
-          <img src="assets/figures/03_outliers_fraud_signal.png" alt="Evidencia empírica de outliers como señal de fraude" loading="lazy" />
-          <span class="fig-zoom-badge">Clic para ampliar ↗</span>
+    <!-- =================================================================== -->
+    <!-- CAPÍTULO 3: ARTÍCULO 22 EN ACCIÓN — SHAP Y EL DILEMA customer_age   -->
+    <!-- =================================================================== -->
+    <section id="art22" class="section section-alt">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <span class="section-num">Artículo 22 + Ética Algorítmica · SHAP en vivo</span>
+            <h2>Por qué «el algoritmo dijo 99 %» no sirve — y el dilema real de <code>customer_age</code></h2>
+            <p>
+              Gracias a <strong>SHAP</strong>, cada decisión se descompone en motivos legibles (<em>Reason Codes</em>). Y al abrir esa caja negra descubrimos algo valioso: la edad ocupa el <strong>puesto #6</strong> porque los adultos mayores sufren casi <strong>7× más estafas</strong>. Usar ese dato para <em>bloquearles</em> la tarjeta sería discriminatorio; usarlo solo para <em>protegerlos</em> es ética aplicada.
+            </p>
+          </div>
+          <a class="deep-link" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#55-art%C3%ADculo-35-dpia-y-el-dilema-%C3%A9tico-legal-real-de-customer_age" target="_blank" rel="noopener">
+            Leer dilema de edad · Cap. 5.5 →
+          </a>
         </div>
-        <div class="fig-meta">
-          <div class="fig-meta-title">Figura 2 · Por qué recortar outliers habría destruido la señal más rentable</div>
-          <div class="fig-insights">
-            <div class="fig-insight-block"><strong>Hallazgo empírico:</strong> los valores fuera de rango IQR concentran entre 1.5× y <strong>10.6×</strong> más fraude (<code>cvv_retry_count ≥ 1</code>: 9.85%; <code>merchant_risk_score</code> extremo: 10.00%; <code>velocity_score</code> extremo: 9.24%).</div>
-            <div class="fig-insight-block"><strong>Implicación para ETL:</strong> se conservó el 100% de las colas pesadas sin <em>clipping</em>, delegando la partición óptima a árboles regularizados con profundidad controlada.</div>
+
+        <!-- Visual Reason-Code Explorer (3 Real Audited Cases) -->
+        <div class="shap-explorer">
+          <div class="shap-toolbar">
+            <span class="shap-kicker">Inspecciona 3 decisiones reales traducidas a lenguaje humano (Art. 22)</span>
+            <div class="shap-pills" role="group" aria-label="Elegir transacción auditada">
+              <button class="shap-pill is-active" type="button" data-case="fraud">1. Fraude auditado (Banda Roja)</button>
+              <button class="shap-pill" type="button" data-case="senior">2. Adulto mayor en riesgo (Banda Ámbar ética)</button>
+              <button class="shap-pill" type="button" data-case="legit">3. Compra legítima (Banda Verde)</button>
+            </div>
+          </div>
+
+          <div id="shap-view" class="shap-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CAPÍTULO 4: MINIJUEGO — COMITÉ GDPR & SR 11-7 (BANCO DE 20 CASOS)   -->
+    <!-- =================================================================== -->
+    <section id="comite" class="section section-dark">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header head-dark">
+            <span class="section-num is-dark-tag">Práctica interactiva · Banco de 20 casos reales</span>
+            <h2>Siéntate en el Comité de Riesgo y Cumplimiento: ¿apruebas o frenas esta práctica?</h2>
+            <p>
+              Decide como un comité real evaluando casos concretos de <strong>GDPR</strong> y <strong>Fed SR 11-7</strong>. Cada bloque bloquea <strong>5 casos estáticos</strong> para que puedas reintentar el mismo bloque si fallas alguno, y puedes cargar un bloque distinto del banco de 20 pulsando <strong>«Nuevo set»</strong>.
+            </p>
+          </div>
+          <a class="deep-link is-dark" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#5-marco-legal-europeo-gdpr-aplicado-al-fraude-con-tarjetas" target="_blank" rel="noopener">
+            Consultar Cap. 5 y Cap. 6 →
+          </a>
+        </div>
+
+        <div class="comite-spread">
+          <!-- Left: Compact Visual Cheat-Sheet -->
+          <aside class="comite-guide">
+            <h3>Tu brújula rápida de comité</h3>
+            <p>Antes de decidir cada caso, cruza dos filtros sencillos:</p>
+            <div class="compass-box is-gdpr">
+              <strong>Filtro GDPR (Derechos de la persona)</strong>
+              <ul>
+                <li>¿Usa solo los datos mínimos necesarios (<code>Art. 5</code>)?</li>
+                <li>¿Respeta la finalidad exclusiva antifraude (<code>Art. 6</code>)?</li>
+                <li>¿Ofrece explicación real + revisión humana (<code>Art. 22</code>) sin discriminar por edad (<code>Art. 35</code>)?</li>
+              </ul>
+            </div>
+            <div class="compass-box is-sr">
+              <strong>Filtro Fed SR 11-7 (Riesgo del modelo)</strong>
+              <ul>
+                <li>¿Hay trazabilidad sin fuga (<code>SEED=42</code>, <code>SHA-256</code>)?</li>
+                <li>¿Lo validó un equipo independiente (<em>Effective Challenge</em>)?</li>
+                <li>¿Avanza gradualmente (<em>Shadow → Canary</em>) y vigila <code>PSI</code>?</li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Right: 20-Case Static-Block Compliance Game -->
+          <div class="game-box">
+            <div class="game-top">
+              <div>
+                <span class="game-kicker">Comité GDPR &amp; SR 11-7 · Banco de 20 escenarios</span>
+                <div class="game-prog">
+                  <span>Caso <strong id="c-step">1</strong> de <strong id="c-total">5</strong></span>
+                  <div class="c-dots" id="c-dots" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="game-right">
+                <div class="score-pill">Aciertos: <strong id="c-score">0</strong></div>
+                <button id="btn-reload-comite" class="btn-reload" type="button" title="Cargar un nuevo bloque de 5 casos del banco de 20">
+                  <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                    <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.5 3.5v3.5h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Nuevo set</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="case-card">
+              <div class="case-meta">
+                <span id="c-framework" class="fw-pill">GDPR · Art. 22</span>
+                <span id="c-set-badge" class="set-pill">Bloque #1 · 5 de 20</span>
+              </div>
+              <h4 id="c-title"></h4>
+              <p id="c-desc"></p>
+            </div>
+
+            <div class="vote-row">
+              <button id="btn-approve" class="btn-vote is-ok" type="button">
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><polyline points="4,10 8.5,14.5 16,5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Aprobar práctica</span>
+              </button>
+              <button id="btn-reject" class="btn-vote is-stop" type="button">
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><line x1="5" y1="5" x2="15" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /><line x1="15" y1="5" x2="5" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+                <span>Frenar por riesgo</span>
+              </button>
+            </div>
+
+            <div id="c-feedback" class="c-feedback" aria-live="polite" hidden>
+              <strong id="c-fb-title"></strong>
+              <p id="c-fb-body"></p>
+              <div class="fb-foot">
+                <button id="btn-c-next" class="btn btn-primary btn-sm" type="button">Siguiente caso</button>
+                <span id="c-replay-hint" class="fb-hint" hidden>Pulsa «Nuevo set» arriba para sacar 5 escenarios diferentes.</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3. INGENIERIA Y DECISIONES -->
-  <section id="ingenieria" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">03 · Ingeniería de Datos y Decisiones Estructurales</span>
-        <h2>Seis decisiones técnicas traducidas a confiabilidad, velocidad y negocio</h2>
-        <p>
-          Cada paso del pipeline <code>s6e11_fraud_detection_pipeline.ipynb</code> priorizó tamaño de efecto frente a ruido estadístico
-          (en ~700k filas, variables casi inocuas como <code>card_type</code> o <code>channel</code> dan <code>p &lt; 0.001</code> con V de Cramér <code>0.005–0.006</code>, frente a <code>ip_country_mismatch</code> con <code>V = 0.1482</code>).
-        </p>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Decisión Técnica Ejecutada</th>
-              <th>Evidencia que la Motivó</th>
-              <th>Impacto Directo en Negocio y Riesgo</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. Apache Parquet + <em>downcasting</em></strong></td>
-              <td>CSV originales consumían <code>141.1 MB</code> en disco y <code>393.0 MB</code> en RAM sin contrato estricto de tipos.</td>
-              <td><strong>-85.6%</strong> en disco, <strong>-88.5%</strong> en RAM (<code>train</code>: <code>273.5 → 31.4 MB</code>) y lectura <strong>24.2×</strong> más rápida (<code>5.32 s → 0.22 s</code>).</td>
-            </tr>
-            <tr>
-              <td><strong>2. Auditoría de integridad, deriva y privacidad</strong></td>
-              <td><code>0</code> nulos, <code>0</code> duplicados, <code>0</code> negativos, <code>0</code> solapamiento de IDs train/test y <code>0</code> PII real.</td>
-              <td>Deriva nula train/test (<code>|Δμ|/σ ≤ 0.0052</code>); se integró imputación defensiva por fold para futuros lotes productivos.</td>
-            </tr>
-            <tr>
-              <td><strong>3. Conservación del 100% de <em>outliers</em></strong></td>
-              <td>Puntos fuera de IQR multiplican la incidencia de fraude entre <code>1.5×</code> y <code>10.6×</code>.</td>
-              <td>Preserva intactos los ataques extremos de CVV, velocidad y riesgo comercial donde se concentra la mayor pérdida en USD.</td>
-            </tr>
-            <tr>
-              <td><strong>4. Profundidad <code>max_depth=2</code> + L1/L2</strong></td>
-              <td>LightGBM por defecto (<code>num_leaves=31</code>) memorizó ruido y bajó PR-AUC (<code>0.4814</code>) bajo la Regresión Logística (<code>0.4862</code>).</td>
-              <td>Al alinear a interacciones de 2 vías, <strong>ROC-AUC subió +0.00322</strong> y <strong>PR-AUC saltó +0.03278</strong> en 5 folds con menor varianza.</td>
-            </tr>
-            <tr>
-              <td><strong>5. <em>Feature Engineering</em> selectivo sin fuga</strong></td>
-              <td>Ablaciones mostraron que ratios colineales diluían splits en <code>d=2</code>, mientras densidad empírica y centavos añadían señal.</td>
-              <td>Solo ingresaron <strong>10 features ganadoras</strong> (8 frecuencias ajustadas estrictamente dentro de cada fold + <code>amount_cents</code> e <code>is_round_dollar</code>): <strong>0 data leakage</strong>.</td>
-            </tr>
-            <tr>
-              <td><strong>6. Ensamble <em>Log-Odds</em> de 3 familias GBDT</strong></td>
-              <td><code>LightGBM</code>, <code>XGBoost</code> y <code>HistGradientBoosting</code> difieren en binning y regularización (correlación logit <code>0.9923–0.9924</code>).</td>
-              <td>El blend <code>40/40/20</code> supera a todos los modelos individuales en ROC-AUC, PR-AUC, LogLoss y Brier sin distorsionar la tasa real (<code>1.67%</code>) con SMOTE.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. MODELOS Y VALIDACION CRUZADA -->
-  <section id="modelos" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">04 · Validación Cruzada Estratificada (5 Folds)</span>
-        <h2>Comparativa homogénea de cuatro familias y dos estrategias de ensamble</h2>
-        <p>
-          Todos los experimentos compartieron exactamente las mismas 5 particiones estratificadas (<code>139,992</code> filas y
-          <code>2,337–2,338</code> fraudes por fold de validación) con semilla fija <code>SEED = 42</code>.
-        </p>
-      </div>
-
-      <div class="card" style="margin-bottom:22px;">
-        <div class="pill-bar" role="tablist" aria-label="Selector de métrica de validación">
-          <button class="pill-btn active" type="button" data-metric="roc">ROC-AUC CV</button>
-          <button class="pill-btn" type="button" data-metric="pr">PR-AUC (OOF)</button>
-          <button class="pill-btn" type="button" data-metric="logloss">LogLoss (OOF)</button>
-          <button class="pill-btn" type="button" data-metric="brier">Brier Score (OOF)</button>
+    <!-- =================================================================== -->
+    <!-- CAPÍTULO 5: FED SR 11-7 — PLAN DE VUELO EN 5 FASES + RACI           -->
+    <!-- =================================================================== -->
+    <section id="sr117" class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <span class="section-num">Marco Regulatorio Bancario · Fed SR 11-7</span>
+            <h2>El manual de vuelo bancario: 3 pilares y 5 etapas antes de operar con dinero real</h2>
+            <p>
+              Nacida tras la crisis de 2008, <strong>SR 11-7</strong> exige tratar un modelo bancario como una aerolínea trata un avión: diseño documentado, <strong>validación independiente (<em>Effective Challenge</em>)</strong> donde nadie se corrige su propio examen, despegue progresivo y separación clara de responsables (<strong>RACI</strong>).
+            </p>
+          </div>
+          <a class="deep-link" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#6-marco-regulatorio-bancario-fed-sr-11-7-model-risk-management" target="_blank" rel="noopener">
+            Leer Capítulo 6 completo →
+          </a>
         </div>
-        <div id="model-metric-chart"></div>
-      </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Experimento</th>
-              <th>Familia</th>
-              <th class="num">Vars</th>
-              <th class="num">ROC-AUC CV (Media ± Std)</th>
-              <th class="num">ROC-AUC OOF</th>
-              <th class="num">PR-AUC OOF</th>
-              <th class="num">LogLoss OOF</th>
-              <th class="num">Brier OOF</th>
-              <th class="num">CPU</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>1. LogisticRegression (Baseline)</td><td>Lineal (GLM)</td><td class="num">24</td><td class="num">0.94139 ± 0.00348</td><td class="num">0.94136</td><td class="num">0.48623</td><td class="num">0.04725</td><td class="num">0.01134</td><td class="num">79.8 s</td></tr>
-            <tr><td>2. LightGBM Default (Raw)</td><td>LightGBM</td><td class="num">24</td><td class="num">0.94420 ± 0.00360</td><td class="num">0.94413</td><td class="num">0.48145</td><td class="num">0.04708</td><td class="num">0.01140</td><td class="num">157.5 s</td></tr>
-            <tr><td>3. LightGBM Tuned d=2 (Raw)</td><td>LightGBM</td><td class="num">24</td><td class="num">0.94742 ± 0.00291</td><td class="num">0.94738</td><td class="num">0.51423</td><td class="num">0.04537</td><td class="num">0.01096</td><td class="num">523.6 s</td></tr>
-            <tr><td>4. LightGBM Tuned + FE</td><td>LightGBM</td><td class="num">34</td><td class="num">0.94755 ± 0.00276</td><td class="num">0.94741</td><td class="num">0.51366</td><td class="num">0.04540</td><td class="num">0.01097</td><td class="num">415.6 s</td></tr>
-            <tr><td>5. XGBoost Tuned + FE</td><td>XGBoost</td><td class="num">34</td><td class="num">0.94765 ± 0.00317</td><td class="num">0.94765</td><td class="num">0.51489</td><td class="num">0.04531</td><td class="num">0.01095</td><td class="num">626.9 s</td></tr>
-            <tr><td>6. HistGradientBoosting + FE</td><td>Sklearn HGB</td><td class="num">34</td><td class="num">0.94728 ± 0.00301</td><td class="num">0.94725</td><td class="num">0.51240</td><td class="num">0.04550</td><td class="num">0.01099</td><td class="num">603.9 s</td></tr>
-            <tr class="row-winner"><td>7A. Log-Odds Blend (40/40/20) ★ Ganador</td><td>Ensamble</td><td class="num">34</td><td class="num">0.94783 ± 0.00301</td><td class="num">0.94778</td><td class="num">0.51570</td><td class="num">0.04527</td><td class="num">0.01094</td><td class="num">0.1 s</td></tr>
-            <tr><td>7B. Meta-Stacking Log-Odds (OOF)</td><td>Ensamble</td><td class="num">34</td><td class="num">0.94777 ± 0.00302</td><td class="num">0.94770</td><td class="num">0.51529</td><td class="num">0.04528</td><td class="num">0.01095</td><td class="num">7.7 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="fig-box">
-        <div class="fig-img-wrap" data-open-lb="5">
-          <img src="assets/figures/06_model_comparison_cv.png" alt="Evolución experimental en validación cruzada 5 folds" loading="lazy" />
-          <span class="fig-zoom-badge">Clic para ampliar ↗</span>
+        <!-- 3 Pillars Strip -->
+        <div class="pillars-row">
+          <article class="pillar-card p-blue">
+            <span class="p-tag">Pilar 1</span>
+            <h3>Desarrollo sólido</h3>
+            <p>Datos auditados sin fuga, <code>SEED=42</code>, sello <code>SHA-256</code>, ablación honesta y 5 limitaciones declaradas sin maquillaje.</p>
+          </article>
+          <article class="pillar-card p-purple">
+            <span class="p-tag">Pilar 2 · Clave</span>
+            <h3>Validación independiente</h3>
+            <p><em>Effective Challenge</em>: otro equipo con autoridad cuestiona supuestos (<code>d=2</code>, edad), valida en meses futuros (OOT) y mide resultados reales.</p>
+          </article>
+          <article class="pillar-card p-emerald">
+            <span class="p-tag">Pilar 3</span>
+            <h3>Gobernanza y control</h3>
+            <p>Inventario oficial de modelos, puertas <em>Go / No-Go</em>, matriz RACI (ningún área se aprueba a sí misma) y monitoreo continuo.</p>
+          </article>
         </div>
-        <div class="fig-meta">
-          <div class="fig-meta-title">Figura 3 · Evolución experimental en 5 folds: ROC-AUC, PR-AUC y LogLoss</div>
-          <div class="fig-insights">
-            <div class="fig-insight-block"><strong>Hallazgo empírico:</strong> la combinación fija 40/40/20 (<code>7A</code>) superó incluso al meta-stacking logístico (<code>7B</code>, pesos 0.306/0.506/0.188), generalizando con menor varianza sin parámetros adicionales.</div>
-            <div class="fig-insight-block"><strong>Implicación operativa:</strong> las probabilidades calibradas habilitan decisiones directas de pérdida esperada (<code>p̂ × monto</code>) y estabilidad frente a particiones de cartera.</div>
+
+        <!-- Interactive 5-Stage Flight Plan SVG -->
+        <div class="flight-box">
+          <div class="visual-card-head">
+            <strong>Plan de vuelo Stage-Gate: toca cada fase para ver su puerta Go / No-Go</strong>
+            <span>De PoC a producción controlada</span>
+          </div>
+
+          <div class="svg-scroll">
+            <svg class="flight-svg" viewBox="0 0 1100 156" role="img" aria-labelledby="flight-svg-title">
+              <title id="flight-svg-title">Mapa interactivo de las 5 fases Stage-Gate bajo Fed SR 11-7</title>
+              <rect x="0" y="0" width="1100" height="156" rx="10" fill="#0F1E36" />
+              <line x1="120" y1="78" x2="980" y2="78" stroke="#334E7A" stroke-width="3" stroke-dasharray="6 4" />
+
+              <g class="phase-node is-active" data-phase="0" tabindex="0" role="button" aria-label="Fase 1: PoC Validada">
+                <rect class="ph-box" x="24" y="24" width="194" height="108" rx="10" />
+                <text x="40" y="50" class="ph-tag">FASE 1 · HECHA ✓</text>
+                <text x="40" y="76" class="ph-title">PoC Validada</text>
+                <text x="40" y="98" class="ph-sub">5-Fold CV · 7A Blend</text>
+                <text x="40" y="116" class="ph-mono">ROC 0.94783</text>
+              </g>
+
+              <g class="phase-node" data-phase="1" tabindex="0" role="button" aria-label="Fase 2: Calibración Real">
+                <rect class="ph-box" x="238" y="24" width="194" height="108" rx="10" />
+                <text x="254" y="50" class="ph-tag">FASE 2 · SEM 1–4</text>
+                <text x="254" y="76" class="ph-title">Calibración OOT</text>
+                <text x="254" y="98" class="ph-sub">card_id + CatBoost</text>
+                <text x="254" y="116" class="ph-mono">Costos reales + DPIA</text>
+              </g>
+
+              <g class="phase-node" data-phase="2" tabindex="0" role="button" aria-label="Fase 3: Shadow Mode">
+                <rect class="ph-box" x="452" y="24" width="194" height="108" rx="10" />
+                <text x="468" y="50" class="ph-tag">FASE 3 · SEM 5–8</text>
+                <text x="468" y="76" class="ph-title">Shadow Mode</text>
+                <text x="468" y="98" class="ph-sub">100% en sombra</text>
+                <text x="468" y="116" class="ph-mono">P99 &lt; 50ms · 0 bloq.</text>
+              </g>
+
+              <g class="phase-node" data-phase="3" tabindex="0" role="button" aria-label="Fase 4: Canary">
+                <rect class="ph-box" x="666" y="24" width="194" height="108" rx="10" />
+                <text x="682" y="50" class="ph-tag">FASE 4 · SEM 9–12</text>
+                <text x="682" y="76" class="ph-title">Canary 3 Bandas</text>
+                <text x="682" y="98" class="ph-sub">5% → 25% → 100%</text>
+                <text x="682" y="116" class="ph-mono">Prueba A/B en vivo</text>
+              </g>
+
+              <g class="phase-node" data-phase="4" tabindex="0" role="button" aria-label="Fase 5: MRM Continuo">
+                <rect class="ph-box" x="880" y="24" width="196" height="108" rx="10" />
+                <text x="896" y="50" class="ph-tag">FASE 5 · CONTINUA</text>
+                <text x="896" y="76" class="ph-title">MRM Permanente</text>
+                <text x="896" y="98" class="ph-sub">Champion-Challenger</text>
+                <text x="896" y="116" class="ph-mono">Auditoría anual + PSI</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="phase-detail" class="phase-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CAPÍTULO 6: VIGILANCIA EN EL AIRE (PSI) + PUERTAS AL REPOSITORIO    -->
+    <!-- =================================================================== -->
+    <section id="vigilancia" class="section section-alt">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-header">
+            <span class="section-num">Operación Continua · Deriva y PSI</span>
+            <h2>Por qué un modelo envejece — y cómo el termómetro PSI avisa antes de perder dinero</h2>
+            <p>
+              El fraude es un juego del gato y el ratón: cambian los hábitos de compra (<strong>Data Drift</strong>, como Black Friday) y cambian las tácticas de ataque (<strong>Concept Drift</strong>). El <strong>PSI (<em>Population Stability Index</em>)</strong> mide mes a mes si la realidad se alejó de lo que aprendió el modelo.
+            </p>
+          </div>
+          <a class="deep-link" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#65-vigilar-al-modelo-en-el-aire-data-drift-concept-drift-y-las-5-alertas-vivas" target="_blank" rel="noopener">
+            Ver 5 alertas vivas · Cap. 6.5 →
+          </a>
+        </div>
+
+        <!-- Clean 3-State PSI Visual Telemetry Card -->
+        <div class="psi-card">
+          <div class="psi-head">
+            <strong>Simulador del termómetro PSI en producción</strong>
+            <div class="psi-btns" role="group" aria-label="Elegir estado de estabilidad PSI">
+              <button class="psi-btn is-active" type="button" data-psi="green">PSI = 0,04 · Estable</button>
+              <button class="psi-btn" type="button" data-psi="amber">PSI = 0,16 · Temporada alta</button>
+              <button class="psi-btn" type="button" data-psi="red">PSI = 0,31 · Ataque nuevo</button>
+            </div>
+          </div>
+
+          <div class="psi-meter">
+            <div class="psi-zones">
+              <span>0,00 · Normal (&lt; 0,10)</span>
+              <span>0,10 – 0,25 · Vigilar</span>
+              <span>&gt; 0,25 · Reentrenar</span>
+            </div>
+            <div class="psi-track">
+              <div id="psi-fill" class="psi-fill is-green" style="width: 12%;"></div>
+            </div>
+          </div>
+
+          <div id="psi-verdict" class="psi-verdict is-green" aria-live="polite"></div>
+        </div>
+
+        <!-- Doorway Cards to Go Deeper -->
+        <div class="doorways">
+          <h3>¿Quieres profundizar en las 10 gráficas, el glosario o los modelos?</h3>
+          <div class="door-grid">
+            <a class="door-card is-hero-door" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">
+              <span class="d-tag">Guía completa (7 Capítulos)</span>
+              <strong>Documentación Zero-Black-Box</strong>
+              <p>Interiorización de las 34 variables, modelos y ensambles, guía eje por eje de las 10 gráficas (Cap. 4), GDPR, SR 11-7 y glosario de 38 términos.</p>
+            </a>
+            <a class="door-card" href="assets/reporte_corporativo_fraude_s6e11.pdf" target="_blank" rel="noopener">
+              <span class="d-tag">Ejecutivo (8 páginas)</span>
+              <strong>Reporte Corporativo PDF</strong>
+              <p>Resumen de comité bancario con cifras auditadas de 5-Fold CV, tablas operativas, matriz RACI y hoja de ruta.</p>
+            </a>
+            <a class="door-card" href="./v1/">
+              <span class="d-tag">Archivo histórico (v1)</span>
+              <strong>Reporte Interactivo Original (v1)</strong>
+              <p>Accede a la primera versión con la galería con zoom de las 10 figuras 300 DPI y el simulador numérico original de 3 bandas.</p>
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- 5. POLITICA OPERATIVA DE TRES BANDAS -->
-  <section id="bandas" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">05 · Estrategia Operativa y Simulador de Umbrales</span>
-        <h2>Política escalonada en tres bandas: Verde, Ámbar y Roja</h2>
-        <p>
-          En todas las bandas Top-K auditadas, el <strong>Recall sobre monto en USD supera al Recall de casos</strong> (74.37% del dinero vs.
-          71.90% de fraudes en Top 5%), confirmando que el ensamble prioriza los ataques de ticket elevado.
-        </p>
-      </div>
-
-      <div class="band-strip" aria-label="Distribución de tráfico por banda operativa">
-        <div class="band-green">Banda Verde · 95.0% (p &lt; 0.057) · Aprobación</div>
-        <div class="band-amber">Ámbar · 3.62%</div>
-        <div class="band-red">Roja · 1.38%</div>
-      </div>
-
-      <div class="grid-3" style="margin-bottom:22px;">
-        <div class="card" style="border-top:4px solid #047857;">
-          <h3>Banda Verde (<code>p &lt; 0.057</code>)</h3>
-          <p style="margin:0;font-size:0.88rem;"><strong>95.0% del tráfico.</strong> Aprobación instantánea sin fricción. Protege la experiencia del <strong>96.1%</strong> de las compras legítimas.</p>
-        </div>
-        <div class="card" style="border-top:4px solid #D97706;">
-          <h3>Banda Ámbar (<code>0.057 ≤ p &lt; 0.253</code>)</h3>
-          <p style="margin:0;font-size:0.88rem;"><strong>3.62% del tráfico.</strong> Reto biométrico, <em>push</em> en app o 3D Secure. Rescata <strong>3,007 fraudes extra (+25.7 pp recall)</strong> sin bloqueos duros.</p>
-        </div>
-        <div class="card" style="border-top:4px solid #C53030;">
-          <h3>Banda Roja (<code>p ≥ 0.253</code>)</h3>
-          <p style="margin:0;font-size:0.88rem;"><strong>1.38% del tráfico.</strong> Bloqueo preventivo o revisión prioritaria. Precisión de <strong>55.8%</strong> (<code>65.2%</code> desde <code>0.353</code>), tocando solo <code>0.6%</code> de compras buenas.</p>
-        </div>
-      </div>
-
-      <div class="sim-panel">
-        <div style="font-weight:800;color:#0F172A;margin-bottom:10px;font-size:0.95rem;">
-          Inspector interactivo de escenarios auditados (699,960 transacciones · $1,291,687.48 en fraude)
-        </div>
-        <div id="sim-pills" class="pill-bar"></div>
-        <div id="sim-output"></div>
-      </div>
-
-      <div class="fig-box">
-        <div class="fig-img-wrap" data-open-lb="7">
-          <img src="assets/figures/08_threshold_business_analysis_and_confusion.png" alt="Análisis de umbral de decisión y matrices de confusión" loading="lazy" />
-          <span class="fig-zoom-badge">Clic para ampliar ↗</span>
-        </div>
-        <div class="fig-meta">
-          <div class="fig-meta-title">Figura 4 · Curvas Precision/Recall/F1 y matrices de confusión en Óptimo F1 y Top 5%</div>
-          <div class="fig-insights">
-            <div class="fig-insight-block"><strong>Hallazgo empírico:</strong> en <code>t = 0.253</code> se aprueban <code>683,996</code> compras legítimas con solo <code>4,275</code> falsos positivos; bajar a <code>t = 0.057</code> eleva fraudes capturados de <code>5,397</code> a <code>8,404</code>.</div>
-            <div class="fig-insight-block"><strong>Implicación operativa:</strong> separar ambos umbrales en bandas Ámbar (reto) y Roja (bloqueo) obtiene la cobertura del 74.4% en USD sin trasladar el costo de un bloqueo duro al 3.62% intermedio.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. EXPLICABILIDAD SHAP -->
-  <section id="shap" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">06 · Explicabilidad y Auditoría Regulatoria (SHAP)</span>
-        <h2>Trazabilidad global y <em>Reason Codes</em> por transacción (Art. 22 GDPR)</h2>
-        <p>
-          Evaluado con <code>shap.TreeExplainer</code> sobre una muestra estratificada de <code>5,000</code> transacciones de validación
-          (<code>0.84 s</code> en CPU). Nota metodológica: los valores SHAP describen el comportamiento del modelo y no prueban causalidad.
-        </p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Importancia Global SHAP (Top Señales + FE)</h3>
-          <div id="shap-global-bars"></div>
-        </div>
-        <div class="card">
-          <h3>Inspector Local de <em>Reason Codes</em> (Log-Odds)</h3>
-          <div class="pill-bar">
-            <button class="pill-btn active" type="button" data-shap-local="tp">Fraude Detectado (Prob 1.000)</button>
-            <button class="pill-btn" type="button" data-shap-local="tn">Compra Legítima (Prob 0.0003)</button>
-          </div>
-          <div id="shap-local-box"></div>
-        </div>
-      </div>
-
-      <div class="fig-box">
-        <div class="fig-img-wrap" data-open-lb="8">
-          <img src="assets/figures/09_shap_interpretability.png" alt="Interpretabilidad global y local mediante SHAP" loading="lazy" />
-          <span class="fig-zoom-badge">Clic para ampliar ↗</span>
-        </div>
-        <div class="fig-meta">
-          <div class="fig-meta-title">Figura 5 · Descomposición SHAP global (Top 15) y explicaciones locales auditadas</div>
-          <div class="fig-insights">
-            <div class="fig-insight-block"><strong>Hallazgo empírico:</strong> <code>merchant_risk_score</code> (0.836), <code>velocity_score</code> (0.733) y <code>cvv_retry_count</code> (0.519) dominan el modelo; dos features derivadas de densidad ingresan al Top 15.</div>
-            <div class="fig-insight-block"><strong>Implicación regulatoria:</strong> cada rechazo en Banda Roja puede exponer en milisegundos los códigos de motivo concretos para analistas, clientes y auditoría de riesgo de modelos.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. RIESGOS, LIMITACIONES Y HOJA DE RUTA -->
-  <section id="roadmap" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">07 · Limitaciones Honestas, Gobernanza y Hoja de Ruta</span>
-        <h2>Cinco riesgos a vigilar y plan de paso a producción por <em>stage-gates</em></h2>
-        <p>
-          La inferencia final (<code>299,984</code> predicciones en <code>submission.csv</code>) aprobó todos los <em>sanity checks</em>
-          (media <code>0.016641</code> vs. <code>0.016700</code> en train, <code>KS = 0.00330</code>), pero escalar a banca real exige resolver cinco brechas explícitas.
-        </p>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:28px;">
-        <div class="risk-card">
-          <h4>1. Ausencia de <code>card_id</code> y origen sintético</h4>
-          <p>En banca real, el historial individual por tarjeta (desviación frente a consumo propio en 1h/24h/30d y secuencias de comercios) aporta gran parte del poder predictivo adicional.</p>
-        </div>
-        <div class="risk-card">
-          <h4>2. Matriz de costos financieros ilustrativa</h4>
-          <p>Se utilizó <code>$15 USD</code> por FP como proxy y 100% de pérdida por FN; en Fase 2 deben conectarse tasa de recuperación de contracargos, <em>churn</em> real y margen de intercambio por segmento.</p>
-        </div>
-        <div class="risk-card">
-          <h4>3. Riesgo regulatorio y equidad en <code>customer_age</code></h4>
-          <p>Ocupa el puesto #6 en SHAP (<code>0.409</code>). Debe validarse con Cumplimiento para no discriminar en bloqueos automáticos, priorizando su uso en alertas protectoras <em>step-up</em> y probando un modelo retador sin variables demográficas.</p>
-        </div>
-        <div class="risk-card">
-          <h4>4. Sin prueba de latencia en tiempo real ni GPU</h4>
-          <p>Entrenado en lote sobre 2 vCPUs (41.7 min) sin GPU ni CatBoost. Una pasarela de autorización exige responder en <code>&lt; 50–100 ms</code> (P99), requiriendo exportación compilada (ONNX/Treelite) y pruebas de estrés previas.</p>
-        </div>
-        <div class="risk-card" style="grid-column: 1 / -1;">
-          <h4>5. Deriva adversarial (<em>Concept Drift</em>)</h4>
-          <p>Aunque este dataset presenta deriva nula (<code>&lt; 0.006σ</code>), en banca real los defraudadores adaptan tácticas en semanas; las tablas de <em>frequency encoding</em> deben recalcularse con ventanas móviles controladas bajo monitoreo PSI continuo.</p>
-        </div>
-      </div>
-
-      <h3 style="margin:0 0 8px;color:#0F172A;">Hoja de Ruta por Fases y Criterios <em>Go / No-Go</em> (SR 11-7)</h3>
-      <div class="timeline">
-        <div class="phase-card done">
-          <span class="phase-tag">FASE 1 · CERRADA ✓</span>
-          <h4>PoC Validada</h4>
-          <p>EDA, ETL Parquet sin fuga, 5-Fold CV en 4 familias, ensamble Log-Odds, SHAP y submission verificado.</p>
-          <div class="phase-gate"><strong>Gate cumplido:</strong> ROC-AUC 0.94783, PR-AUC 0.51570, 0 fugas.</div>
-        </div>
-        <div class="phase-card">
-          <span class="phase-tag">FASE 2 · SEM 1–4</span>
-          <h4>Calibración Real</h4>
-          <p>Conectar <code>card_id</code> histórico (1h/24h/30d), entrenar GPU + CatBoost, costos contractuales y equidad de edad.</p>
-          <div class="phase-gate"><strong>Go/No-Go:</strong> Batir <em>champion</em> en corte OOT 3 meses + visto bueno Legal.</div>
-        </div>
-        <div class="phase-card">
-          <span class="phase-tag">FASE 3 · SEM 5–8</span>
-          <h4>Shadow Mode</h4>
-          <p>Feature Store baja latencia, compilación ONNX/Treelite, Reason Codes SHAP y scoring 100% en sombra.</p>
-          <div class="phase-gate"><strong>Go/No-Go:</strong> P99 &lt; 50 ms, error &lt; 0.01%, PSI &lt; 0.10.</div>
-        </div>
-        <div class="phase-card">
-          <span class="phase-tag">FASE 4 · SEM 9–12</span>
-          <h4>Despliegue Canary</h4>
-          <p>Activación gradual (5% → 25% → 100%) de bandas Verde/Ámbar/Roja con A/B frente a reglas actuales.</p>
-          <div class="phase-gate"><strong>Go/No-Go:</strong> Menor pérdida USD dentro del techo de <em>false declines</em>.</div>
-        </div>
-        <div class="phase-card">
-          <span class="phase-tag">FASE 5 · PERMANENTE</span>
-          <h4>Operación &amp; MRM</h4>
-          <p>Monitoreo semanal PSI/Brier, recalibración periódica, auditoría anual y ciclo <em>champion-challenger</em>.</p>
-          <div class="phase-gate"><strong>Gatillos:</strong> PSI &gt; 0.25 o desvío calibración &gt; ±15% dispara reentrenamiento.</div>
-        </div>
-      </div>
-
-      <h3 style="margin:26px 0 12px;color:#0F172A;">Matriz de Gobierno RACI Simplificada</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Frente de Trabajo</th>
-              <th>Ciencia de Datos</th>
-              <th>Riesgo Antifraude</th>
-              <th>Ingeniería / Pagos</th>
-              <th>Cumplimiento / Legal</th>
-              <th>Operaciones / Call Center</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Diseño de features, entrenamiento y calibración</td><td><strong>R</strong></td><td><strong>A</strong></td><td>C</td><td>I</td><td>I</td></tr>
-            <tr><td>Definición de umbrales de 3 bandas y apetito de fricción</td><td>C</td><td><strong>A / R</strong></td><td>I</td><td>C</td><td>C</td></tr>
-            <tr><td>Revisión regulatoria (privacidad, Art. 22, uso de edad)</td><td>C</td><td>C</td><td>I</td><td><strong>A / R</strong></td><td>I</td></tr>
-            <tr><td>Latencia &lt; 50 ms, Feature Store y despliegue Canary</td><td>C</td><td>I</td><td><strong>A / R</strong></td><td>I</td><td>I</td></tr>
-            <tr><td>Gestión de alertas Banda Roja y etiquetas confirmadas</td><td>I</td><td><strong>A</strong></td><td>I</td><td>I</td><td><strong>R</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. GALERIA COMPLETA DE 10 FIGURAS -->
-  <section id="galeria" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">08 · Biblioteca Visual (300 DPI)</span>
-        <h2>Galería técnica completa: las 10 figuras auditadas del pipeline</h2>
-        <p>
-          Incluye las 5 figuras centrales del reporte ejecutivo y las 5 visualizaciones de soporte de ingeniería, diagnóstico y calibración.
-          Haz clic en cualquier figura para abrir el visor ampliado (navegación con teclas <code>←</code>, <code>→</code> y <code>Esc</code>).
-        </p>
-      </div>
-
-      <div class="pill-bar">
-        <button class="pill-btn active" type="button" data-gal-filter="all">Todas (10)</button>
-        <button class="pill-btn" type="button" data-gal-filter="exec">Reporte Ejecutivo (5)</button>
-        <button class="pill-btn" type="button" data-gal-filter="tech">Ingeniería y Diagnóstico (5)</button>
-      </div>
-
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </div>
-  </section>
-
-  <!-- 9. REPRODUCIBILIDAD, COMPRESION Y STACK TECNICO -->
-  <section id="reproducibilidad" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-num">09 · Reproducibilidad, Empaquetado Sin Pérdida y Stack Técnico</span>
-        <h2>Verificación criptográfica SHA-256 y arquitectura ligera para GitHub</h2>
-        <p>
-          Los datos originales (<code>raw/</code> + <code>data_optimized/</code>, <code>162.54 MiB</code> en 6 archivos) se excluyen del historial
-          Git mediante <code>.gitignore</code> y se preservan en un archivo único de máxima densidad verificado con SHA-256 sin pérdida.
-        </p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Empaquetado Único Sin Pérdida Verificado</h3>
-          <p style="font-size:0.88rem;margin:0 0 10px;">
-            Archivo seleccionado: <code>data.tar.xz</code> (<strong>35.23 MiB</strong> · ratio <strong>4.61× (-78.3%)</strong>).<br />
-            Tiempos auditados: <strong>93.1 s compresión · 2.0 s verificación</strong>.<br />
-            SHA-256 del paquete: <code style="word-break:break-all;font-size:0.76rem;">d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0</code>
-          </p>
-          <div class="code-block">
-            <button class="copy-btn" type="button">Copiar</button>
-            <pre><code># 1. Extraer raw/ y data_optimized/ desde el archivo de máxima densidad
-tar -J -xf data.tar.xz -C .
-
-# 2. Verificar integridad exacta SHA-256 de los 6 archivos
-sha256sum -c outputs/data_sha256_manifest.sha256</code></pre>
-          </div>
-          <p style="font-size:0.83rem;color:#64748B;margin:6px 0 0;">
-            Manifiesto público verificable: <a href="assets/data_sha256_manifest.sha256" target="_blank" rel="noopener"><code>data_sha256_manifest.sha256</code></a> ·
-            Reporte completo en PDF: <a href="assets/reporte_corporativo_fraude_s6e11.pdf" target="_blank" rel="noopener"><code>reporte_corporativo_fraude_s6e11.pdf</code></a>.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Stack Técnico y Estándares de Ingeniería</h3>
-          <p style="font-size:0.88rem;margin:0 0 10px;">
-            Arquitectura reproducible diseñada con herramientas estándar de ingeniería de datos y machine learning tabular:
-          </p>
-          <ul style="margin:0;padding-left:18px;font-size:0.84rem;line-height:1.62;">
-            <li><strong>Ingeniería de datos:</strong> Python 3.13, Pandas, Apache Parquet (Snappy) con <em>downcasting</em> estricto y empaquetado sólido XZ/LZMA2 validado con SHA-256.</li>
-            <li><strong>Modelado y validación:</strong> Scikit-Learn (<code>StratifiedKFold</code>, <code>HistGradientBoosting</code>, GLM baseline), LightGBM, XGBoost y ensamble calibrado en espacio <em>log-odds</em> (<code>SEED = 42</code>).</li>
-            <li><strong>Explicabilidad y gobierno:</strong> <code>shap.TreeExplainer</code> (<em>Reason Codes</em> auditables Art. 22 GDPR), monitoreo de estabilidad PSI y marco MRM bancario (SR 11-7).</li>
-            <li><strong>Publicación estática:</strong> HTML5, CSS3 y JavaScript modular sin dependencias externas de CDN para despliegue directo en GitHub Pages (<code>/docs</code>).</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
+  <!-- Creator Footer (Target of far-left "who made this?" header link) -->
+  <footer id="creador" class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <strong>Prevención Inteligente de Fraude en Tarjetas de Crédito (S6E11)</strong><br />
-        Fuente auditada: <code>s6e11_fraud_detection_pipeline.ipynb</code> &amp; <code>reporte_corporativo_fraude_s6e11.md</code> · Diciembre 2026
+      <div class="footer-about">
+        <span class="footer-eyebrow">WHO MADE THIS?</span>
+        <p class="made-with">
+          Made with <span class="heart" aria-label="amor">♥</span> by
+          <a class="agy-link" href="https://antigravity.google/docs/cli/reference.md" target="_blank" rel="noopener" title="Documentación oficial de Google Antigravity CLI">agy</a>
+          &amp; <strong>Sebastian</strong>
+        </p>
+        <p class="footer-note">
+          Creado bajo la metodología <strong>Documentación Zero-Black-Box</strong>: empatía humana para que cualquier persona pueda entender ciencia de datos, GDPR y gobierno bancario sin cajas negras.
+        </p>
       </div>
-      <div>
-        Sitio estático optimizado para <strong>GitHub Pages (<code>/docs</code>)</strong> · Sin dependencias externas de ejecución
+
+      <div class="footer-right">
+        <div class="social-kit" aria-label="Perfiles profesionales de Sebastian">
+          <a class="social-btn" href="https://www.linkedin.com/in/sebastianjago/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7.5 0h3.8v2h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.45c0-1.78-.03-4.07-2.48-4.07-2.48 0-2.86 1.94-2.86 3.94V23h-4V8.5z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-btn" href="https://github.com/seb-glz22" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="social-btn" href="https://t.me/seb_93i" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            <span>Telegram</span>
+          </a>
+        </div>
+        <div class="footer-sublinks">
+          <a href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#4-c%C3%B3mo-leer-e-interpretar-las-10-gr%C3%A1ficas-del-proyecto-sin-paralizarse" target="_blank" rel="noopener">Guía 10 gráficas</a>
+          <a href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#73-glosario-biling%C3%BCe-completo-negocio-y-legal--ciencia-de-datos-y-riesgo" target="_blank" rel="noopener">Glosario</a>
+          <a href="./v1/">Archivo histórico (v1)</a>
+        </div>
       </div>
     </div>
   </footer>
-
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de figura">
-    <div class="lightbox-inner">
-      <div class="lightbox-top">
-        <span id="lb-title">Figura</span>
-        <div class="lb-controls">
-          <button id="lb-prev" class="lb-btn" type="button" aria-label="Anterior">← Anterior</button>
-          <button id="lb-next" class="lb-btn" type="button" aria-label="Siguiente">Siguiente →</button>
-          <button id="lb-close" class="lb-btn" type="button" aria-label="Cerrar">Cerrar ✕</button>
-        </div>
-      </div>
-      <div class="lightbox-img-box"><img id="lb-img" src="" alt="" /></div>
-      <div id="lb-cap" class="lightbox-caption"></div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>
