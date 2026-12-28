@@ -4,7 +4,7 @@
 [![Documentación Zero-Black-Box](https://img.shields.io/badge/Documentaci%C3%B3n%20(ES)-Zero--Black--Box-6D28D9?style=flat-square&labelColor=0F1E36)](papers/documentacion-zero-black-box.md)
 [![ROC-AUC 5-Fold](https://img.shields.io/badge/ROC--AUC%20CV-0.94783%20%C2%B1%200.00301-6D28D9?style=flat-square)](#resultados-validados-en-5-fold-cv)
 [![PR-AUC OOF](https://img.shields.io/badge/PR--AUC%20OOF-0.51570%20(30.9%C3%97)-047857?style=flat-square)](#resultados-validados-en-5-fold-cv)
-[![Descargar Data Archive](https://img.shields.io/badge/Data%20Archive-Descargar%20data.tar.xz%2035.23%20MiB%20%7C%20SHA--256-0F1E36?style=flat-square)](https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/raw/main/outputs/data.tar.xz)
+[![Descargar data.tar.xz](https://img.shields.io/badge/Descargar-data.tar.xz%2035.23%20MiB%20%7C%20SHA--256-0F1E36?style=flat-square)](https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/raw/main/outputs/data.tar.xz)
 
 Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Bancario** sobre **699,960 transacciones de entrenamiento** y **299,984 de calificación** (Kaggle Playground Series S6E11). Abarca desde ingeniería columnar en Apache Parquet y validación estratificada sin fuga de datos (*zero leakage*) hasta un **ensamble calibrado en espacio *log-odds*** (`40% LightGBM + 40% XGBoost + 20% HistGradientBoosting`), una **política operativa escalonada de tres bandas**, explicabilidad **SHAP** alineada con auditoría bancaria (Art. 22 GDPR) y hoja de ruta a producción bajo gobierno **SR 11-7**.
 
