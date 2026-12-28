@@ -456,18 +456,21 @@ Para cerrar el mapa de indicadores, conviene conocer tres medidas que casi nadie
 
 ## 4. Piedra Rosetta: cómo traducir los 10 jeroglíficos estadísticos del proyecto al español
 
-Cuando una persona que no vive rodeada de fórmulas abre un reporte de ciencia de datos, casi nunca se detiene por el texto: **se paraliza frente a los primeros «jeroglíficos estadísticos»** —gráficas llenas de curvas ROC, ejes en `log10`, cajas IQR, matrices 2×2 y barras de *log-odds* que a primera vista parecen grabadas en la pared de un templo egipcio.
+Cuando una persona que no vive rodeada de fórmulas abre un reporte de ciencia de datos, casi nunca se detiene por el texto: **se paraliza frente a los primeros «jeroglíficos estadísticos»** —gráficas llenas de curvas ROC, ejes en `log10`, barras de *outliers*, mapas de calor, matrices 2×2 y barras de *log-odds* que a primera vista parecen grabadas en la pared de un templo egipcio.
 
-Lo que permitió a la humanidad descifrar los jeroglíficos antiguos fue la **Piedra Rosetta**: una guía bilingüe que traducía símbolos crípticos, línea por línea, a un idioma cotidiano. Este capítulo funciona exactamente como tu **Piedra Rosetta estadística**: vamos a traducir al español las **10 gráficas reales** generadas por el cuaderno (de la `01` a la `10`), símbolo por símbolo, eje por eje y trampa por trampa, para que la próxima vez que abras cualquier paper de riesgo bancario o *Machine Learning* leas cada figura en segundos.
+Y existe una segunda trampa igual de frustrante: a veces alguien te explica cada eje por separado —entendiste qué dice el Eje X, qué dice el Eje Y y qué color es cada barra—, pero cuando vuelves a mirar la gráfica completa sigues pensando: ***«Entiendo las piezas sueltas, pero… ¿y esto de qué me sirve? ¿Qué me está diciendo el dibujo entero?»***. En pedagogía llamamos a eso **ver el árbol, pero no el bosque**.
 
-### 4.1 Tu traductor portátil: el método Rosetta de 4 pasos (en 15 segundos)
+Lo que permitió a la humanidad descifrar los jeroglíficos antiguos fue la **Piedra Rosetta**: una guía que traducía símbolos crípticos al idioma cotidiano con contexto completo. Este capítulo funciona exactamente como tu **Piedra Rosetta estadística**, construida con nuestro método **«Del Árbol al Bosque»**: antes de hablar de ejes o colores, primero verás **qué pregunta real responde cada gráfica usando una analogía cotidiana**, luego traduciremos **un número exacto del dibujo palabra por palabra al español**, uniremos **la suma de sus partes** y cerraremos con una **brújula transferible** para que sepas qué decidir si ves una gráfica parecida (o totalmente al revés) en cualquier otro proyecto.
 
-Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con el 95 % de los jeroglíficos estadísticos que encontrarás en cualquier proyecto:
+### 4.1 Tu traductor portátil: el método Rosetta «Del Árbol al Bosque»
 
-1. **Lee el título y cuenta los paneles:** muchos gráficos técnicos combinan 2 o 3 paneles lado a lado para contar una historia comparada. Léelos siempre de izquierda a derecha.
-2. **Mira el Eje X (abajo) y el Eje Y (izquierda) antes de mirar las curvas:** pregúntate *«¿qué variable está abajo?, ¿qué mide la altura?, ¿la escala sube de forma pareja (lineal) o multiplicándose por 10 (logarítmica)?»*.
-3. **Ubica la línea de referencia y la leyenda de colores:** casi toda buena gráfica incluye una línea punteada (la tasa promedio, el azar `0,50` o la calibración perfecta `y = x`). Esa línea es tu punto de comparación inmediata.
-4. **Haz la pregunta de cierre:** *«Si solo tuviera 10 segundos frente a un comité, ¿qué decisión práctica respalda este dibujo?»*.
+Antes de descifrar las 10 figuras (de la `01` a la `10`), guarda estas 5 preguntas en este orden exacto — funcionan con el 95 % de los jeroglíficos estadísticos que encontrarás en cualquier informe:
+
+1. **Primero el bosque (¿Para qué dibujaron esto?):** antes de mirar ejes, lee el título y pregúntate *«¿qué duda de negocio o ingeniería intenta resolver esta imagen?»*.
+2. **Traduce un solo número en voz alta:** elige una barra o una casilla concreta y dila en español cotidiano (por ejemplo: *«de cada 100 compras con este valor extremo, 10 fueron fraude»*). Si logras traducir un punto con exactitud, ya tienes la llave de todo el gráfico.
+3. **Suma las partes entre paneles:** cuando una figura tiene 2 o 3 paneles lado a lado, casi nunca son adornos independientes; el panel derecho suele confirmar, corregir o completar lo que mostró el panel izquierdo.
+4. **Revisa las referencias y las escalas:** busca siempre la línea punteada (el promedio global, el azar `0,50` o la diagonal `y = x`) y comprueba si el eje sube parejo (lineal) o multiplicándose por 10 (logarítmico).
+5. **Pregunta de transferencia (*¿y si saliera al revés?*):** entiende qué decisión tomarías si la gráfica mostrara lo contrario; ahí es cuando dejas de memorizar y empiezas a tener criterio propio.
 
 #### Clave rápida Rosetta · 4 símbolos que aparecen en casi todo paper de datos
 
@@ -486,13 +489,17 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 01 — Beneficio de Ingeniería de Datos: CSV vs. Apache Parquet Optimizado](../outputs/figures/01_csv_vs_parquet_benchmark.png)
 
-- **De qué se compone:** Tres gráficos de barras verticales agrupadas comparando el formato original (**barra gris oscuro = CSV**) frente al optimizado (**barra de color = Parquet**) para los tres archivos del proyecto (`train`, `test` y `sample_submission` en el Eje X).
-  - *Panel izquierdo:* Eje Y en **Megabytes en disco** (verde = Parquet Snappy).
-  - *Panel central:* Eje Y en **Megabytes en memoria RAM** (azul = tipos optimizados).
-  - *Panel derecho:* Eje Y en **Segundos de lectura** (morado = Parquet).
-- **Dónde mirar en los primeros 5 segundos:** Mira la diferencia de altura entre la primera pareja de barras (`train`) en los tres paneles: en todos se desploma alrededor de un 85–95 % (`94,0 → 13,6 MB` en disco, `273,5 → 31,4 MB` en RAM y `5,32 → 0,22 s` de lectura).
-- **Trampa visual a evitar:** Cada panel tiene su propia escala en el Eje Y (MB de disco, MB de RAM y segundos). No compares alturas entre paneles distintos; compara siempre cada barra de color contra su vecina gris.
-- **Decisión práctica:** Justifica estandarizar el almacén en **Apache Parquet** antes de entrenar múltiples modelos para evitar cuellos de botella de memoria y reducir costos en la nube.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  Antes de entrenar un solo algoritmo, un equipo de datos enfrenta una duda práctica: *«¿De verdad vale la pena perder diez minutos convirtiendo mis archivos CSV a Apache Parquet, o es puro perfeccionismo técnico?»*.
+  - *Analogía (Una mudanza de oficina):* Guardar datos en **CSV** es como mudar una biblioteca llevando todas las hojas sueltas en carretillas de papel: ocupan muchísimo espacio, pesan una tonelada y tardas una eternidad en buscar un dato. **Apache Parquet + *downcasting*** es empacar esos mismos libros ordenados por tema en cajas selladas al vacío: **no se pierde ni una sola coma del contenido**, pero todo cabe en una sola furgoneta y se descarga en segundos.
+- **Cómo se lee un número concreto en español:**
+  Mira las dos primeras barras del panel central (*Uso de Memoria RAM*): `train` baja de **`273,5 MB` (gris)** a **`31,4 MB` (azul)**. Traducido al día a día: **en la misma memoria donde antes apenas cabía una copia de tus datos, ahora caben casi nueve copias trabajando a la vez** sin que el computador se congele.
+- **La suma de las partes (cómo se conectan los 3 paneles):**
+  No ahorras solo espacio en disco (panel izquierdo: `94,0 → 13,6 MB`); al mismo tiempo liberas memoria RAM para entrenar varios modelos en paralelo (panel central: `-88,5 %`) y aceleras la lectura `24,2×` (panel derecho: `5,32 s → 0,22 s`). Los tres ahorros multiplican la velocidad de experimentación y bajan la factura en la nube.
+- **Brújula para cualquier otro proyecto:**
+  Si trabajas con un Excel pequeño de `2 MB` y `5.000` filas, puedes quedarte en CSV sin culpa. En cuanto tu proyecto supera cientos de miles de filas, se lee muchas veces al día o corre en servidores donde pagas por RAM y segundos de cómputo, esta gráfica te recuerda por qué Parquet es un estándar profesional.
+- **Trampa visual a evitar:** cada panel tiene su propia unidad en el Eje Y (MB de disco, MB de RAM y segundos). No compares alturas entre paneles distintos; compara siempre cada barra de color contra su vecina gris.
+- **Decisión concreta en S6E11:** Estandarizar el almacenamiento interno en Apache Parquet optimizado antes de correr la validación cruzada en 5 folds.
 
 ---
 
@@ -500,12 +507,18 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 02 — Distribución de la Variable Objetivo (is_fraud) en train.csv](../outputs/figures/02_target_distribution_imbalance.png)
 
-- **De qué se compone:** Dos gráficos que muestran **exactamente los mismos dos números** (`688.271` compras legítimas en azul frente a `11.689` fraudes en rojo), pero con dos reglas de medición diferentes en el Eje Y:
-  - *Panel izquierdo (Escala Lineal):* cada salto de la cuadrícula suma **`100.000`** transacciones.
-  - *Panel derecho (Escala Logarítmica):* cada salto de la cuadrícula **multiplica por 10** (`10³ = 1.000`, `10⁴ = 10.000`, `10⁵ = 100.000`, `10⁶ = 1.000.000`).
-- **Dónde mirar en los primeros 5 segundos:** En la izquierda, la barra roja del fraude es tan bajita que parece un subrayado en el suelo: esa es la sensación real del desbalance `58,88 : 1`. En la derecha, la escala logarítmica "estira" los números pequeños para que ambas barras sean legibles junto al recuadro rojo que advierte sobre la **Trampa del *Accuracy***.
-- **Trampa visual a evitar:** Al ver la gráfica de la derecha, un ojo distraído podría pensar que el fraude es «casi la mitad» de las compras buenas porque la barra roja mide más de la mitad de la barra azul. **¡Nunca olvides leer el Eje Y cuando veas potencias (`10⁴`, `10⁵`, `10⁶`)!** En escala logarítmica, bajar un solo escalón significa dividir por diez.
-- **Decisión práctica:** Descarta el *Accuracy* de inmediato y obliga a usar validación cruzada estratificada y métricas como ROC-AUC y PR-AUC.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  Lo primero que necesitas saber en cualquier problema de clasificación es **qué tan escaso es el fenómeno que buscas**.
+  - *Analogía (Un rascacielos junto a una casita):* Si tomas una foto normal de un edificio de `59` pisos (compras legítimas) al lado de una casa de `1` piso (fraudes), la casita casi desaparece pegada al suelo (panel izquierdo). Eso te hace **sentir** el problema real del desbalance. Pero si además quieres poder leer el tamaño de la casita con claridad dentro de la misma foto, cambias a un lente especial donde cada escalón multiplica por 10 (panel derecho, escala logarítmica).
+- **Cómo se lee un número concreto en español:**
+  Ambos paneles muestran **exactamente los mismos dos conteos**: **`688.271` compras buenas (`98,33 %`)** frente a **`11.689` fraudes (`1,67 %`)**. En la derecha, la barra roja llega apenas encima de **`10⁴`** (`10.000`) porque `11.689` es un poco más de diez mil, mientras la azul se acerca a **`10⁶`** (`1.000.000`).
+- **La suma de las partes:**
+  El panel izquierdo te golpea con la realidad visual (*el fraude parece invisible* → de ahí nace la **Trampa del *Accuracy***: decir siempre «no es fraude» acierta el `98,33 %` sin atrapar a un solo delincuente). El panel derecho demuestra que ese «casi nada» en realidad son **`11.689` delitos reales** que suman **`$1,29` millones** en pérdidas.
+- **Brújula para cualquier otro proyecto:**
+  - Si al graficar tu variable objetivo las dos barras salen **parejas** (`50 % / 50 %` o `60 % / 40 %`), el *Accuracy* sí es una métrica honesta y el entrenamiento estándar funciona bien.
+  - Si una barra aplasta a la otra (`> 90 %` vs. `< 10 %`, como fraude, cáncer, fuga de clientes o fallas de maquinaria), **descarta el *Accuracy* de inmediato** y activa validación estratificada + `PR-AUC` + calibración.
+- **Trampa visual a evitar:** en el panel derecho, un ojo distraído podría creer que el fraude es «más de la mitad» de las compras buenas por el tamaño visual de la barra roja. **Cada vez que veas potencias (`10⁴`, `10⁵`, `10⁶`) en un eje, recuerda que bajar un solo escalón divide el número entre diez.**
+- **Decisión concreta en S6E11:** Prohibir el *Accuracy* como criterio de selección y estructurar toda la evaluación alrededor de `ROC-AUC`, `PR-AUC` y `LogLoss` en 5 folds estratificados.
 
 ---
 
@@ -513,12 +526,39 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 03 — Evidencia Empírica: Los Outliers en S6E11 son Señal de Fraude, NO Errores](../outputs/figures/03_outliers_fraud_signal.png)
 
-- **De qué se compone:** Dos gráficos de barras horizontales ordenados de mayor a menor:
-  - *Panel izquierdo (Tasa de Fraude: Normal vs. Outlier):* el Eje Y lista las variables numéricas y el Eje X mide la **Tasa de Fraude (%)**. Cada variable tiene dos barras pegadas: **azul** = observaciones dentro del rango normal (IQR) y **roja** = observaciones fuera del rango normal (*outliers*). La línea vertical punteada negra marca la tasa promedio global (`1,67 %`).
-  - *Panel derecho (Coeficiente de Asimetría o Skewness):* mide qué tan "estirada" está la cola derecha de cada variable. Las **barras doradas** superan el umbral rojo punteado (`|Skew| > 1`), indicando colas pesadas (pocos valores altísimos frente a la mayoría).
-- **Dónde mirar en los primeros 5 segundos:** En la izquierda, fíjate en las tres barras rojas gigantes de arriba (`merchant_risk_score 10,00 %`, `cvv_retry_count 9,85 %` = `10,6×`, `velocity_score 9,24 %` = `5,7×`): sobresalen dramáticamente a la derecha de la línea punteada `1,67 %`. En la derecha, `account_balance_usd` (~`14,4`) y `amount_usd` (~`7,0`) tienen las colas más largas.
-- **Trampa visual a evitar:** Fíjate en las dos últimas filas de la izquierda (`hours_since_last_txn` y `card_age_months`): ahí la barra roja es ligeramente más corta que la azul (`0,8×`), porque valores muy altos de horas desde la última compra significan calma, no ataque. No todos los extremos suben el riesgo; hay que leer cada variable con sentido de negocio.
-- **Decisión práctica:** Prohíbe borrar o recortar *outliers* en la limpieza de datos y favorece árboles de decisión (que toleran asimetrías de `14,4` sin inmutarse).
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  En casi todos los cursos introductorios de ciencia de datos se repite un reflejo automático: *«busca los valores extremos (outliers) con la regla IQR y bórralos o recórtalos para limpiar la tabla»*. **Esta gráfica es un juicio con pruebas antes de borrar un solo dato:** le preguntamos a la realidad si los valores "raros" de cada variable son **basura que ensucia el modelo** o **la alarma de incendio exacta que queremos escuchar**.
+  - *Analogía (Dos salas de urgencias en un hospital):* Imagina que separas a todos los pacientes que llegan a una clínica en dos salas según su temperatura corporal:
+    - **Sala Azul (Normal / dentro del rango IQR):** pacientes con temperatura habitual (`36 °C – 37,5 °C`).
+    - **Sala Roja (Outlier / fuera del rango IQR):** pacientes con temperatura anormalmente extrema (`> 38,5 °C`).
+    - Después haces una sola pregunta decisiva: ***«¿En qué sala hay mayor porcentaje de infecciones graves?»***. Si en la Sala Azul el `1,5 %` tiene infección y en la Sala Roja el **`10,0 %`** tiene infección, esa fiebre NO es un error de escritura del enfermero: ¡es el síntoma exacto que salva vidas! Borrar la Sala Roja sería la peor decisión médica posible.
+
+- **Cómo se lee UN número concreto en español (la aclaración más importante de esta figura):**
+  Fíjate en la barra roja más larga arriba a la izquierda: **`merchant_risk_score → 10.00% (6.6x)`**.
+  > [!IMPORTANT]
+  > **Cuidado con esta lectura — aquí suele nacer la confusión más común:** ese **`10,00 %` NO significa** que *"el 10 % de las transacciones del archivo sean outliers o irregulares"*. Mira el nombre del Eje X abajo: **`Tasa de Fraude (%)`**.
+  >
+  > Lo que la barra roja realmente dice en español es: ***«Si meto en una sala aparte SOLO las compras cuyo `merchant_risk_score` cayó fuera de lo normal (outliers), 10 de cada 100 de esas compras resultaron ser fraude»***. En cambio, en la barra azul (*compras con `merchant_risk_score` normal*), solo **`~1,5` de cada 100** fueron fraude (muy cerca de la línea punteada global de `1,67 %`). Por eso la etiqueta dice **`(6.6x)`**: caer en ese extremo multiplica por **6,6 veces** la probabilidad de fraude frente a una compra normal.
+
+  Lo mismo ocurre con las siguientes dos barras rojas:
+  - En **`cvv_retry_count` (`9,85 % · 10.6x`)**: entre las compras donde el cliente falló el código CVV (fuera de lo normal, porque lo normal es `0` fallos), **casi 10 de cada 100 son fraude** — **10,6 veces más** que cuando el CVV acierta a la primera (barra azul `< 1 %`).
+  - En **`velocity_score` (`9,24 % · 5.7x`)**: entre las compras con velocidad anormalmente alta, **9,24 de cada 100 son fraude** (`5,7×` frente a la barra azul).
+
+- **La suma de las partes (qué nos dicen las demás barras y por qué existe el panel derecho):**
+  1. **Las filas de arriba (`merchant_risk_score`, `cvv_retry_count`, `velocity_score`, `txn_count_last_24h`, `amount_usd`, `prior_disputes`):** sus barras rojas se disparan muy por encima de la línea punteada (`1,67 %`) y de la barra azul. Aquí los *outliers* son **oro puro para detectar ataques**.
+  2. **Las filas pegadas a la línea punteada (`account_balance_usd 1,1×` y `distance_from_home_km 1,0×`):** aquí la barra roja y la azul miden prácticamente lo mismo (`~1,7 %`). ¿Qué significa? Que tener un saldo altísimo o comprar muy lejos de casa, *por sí solo*, casi no cambia la probabilidad de fraude frente al promedio global.
+  3. **Las dos filas de abajo (`hours_since_last_txn 0,8×` y `card_age_months 0,8×`):** la barra roja es incluso **más corta** que la azul (`1,40 %` y `1,33 %`). Tiene todo el sentido humano: un valor extremo alto de «horas desde la última compra» significa una tarjeta tranquila que llevaba mucho sin usarse, y una tarjeta muy antigua suele pertenecer a un cliente fiel. ¡Son extremos **protectores**, no sospechosos!
+  4. **¿Y por qué pusimos el panel derecho (*Asimetría / Skewness*) pegado al izquierdo?** Porque si acabamos de decidir **NO borrar** los *outliers*, surge una pregunta técnica inmediata: *«¿y esas colas gigantes no van a marear a mi modelo?»*. Las **barras doradas** (`|Skew| > 1`, encabezadas por `account_balance_usd = 14,4` y `amount_usd = 7,0`) significan que hay unas pocas cuentas/compras descomunales frente a la mayoría —como meter a un multimillonario en la misma habitación que cien trabajadores—. Un modelo lineal clásico (como una Regresión Logística sin transformar) se desequilibra con esa asimetría, pero los **árboles de decisión (`LightGBM`, `XGBoost`, `HGB`)** solo hacen preguntas de corte (*«¿mayor que X?»*) y toleran `Skew = 14,4` sin inmutarse.
+
+- **Brújula transferible a cualquier otro proyecto (respondiendo tus preguntas clave):**
+  - **¿Es «óptimo» que los *outliers* queden cerca de la línea punteada global?** **No existe un «óptimo» universal; depende de tu objetivo.** Si la barra roja se aleja *muy por arriba* de la línea punteada, celebras: acabas de encontrar un imán potentísimo para predecir el evento. Si queda *pegada* a la línea punteada (`1,0×`), simplemente te informa de que los extremos de esa columna no aportan señal extra por sí solos.
+  - **En cualquier otro estudio, ¿cuándo SÍ debo eliminar o imputar *outliers* y cuándo NO?** Usa esta regla de 3 pasos antes de tocar tus datos:
+    1. **Primero pregunta por el origen físico:** ¿es un **error imposible de captura** (una persona de `999` años, una temperatura de `410 °C`, un precio de `-$500`) o un **hecho real del negocio** (una compra de `$6.800` o `3` fallos de CVV)? Si es un error imposible, **corrige, imputa o elimina siempre**.
+    2. **Si es un hecho real, haz esta misma prueba (Normal vs. Outlier):** si la barra roja se despega de la azul (como `6,6×` o `10,6×` aquí), **PROHIBIDO borrar o recortar** — da igual cuán grande sea el porcentaje, estás mirando el corazón del problema.
+    3. **Solo si es un valor real que NO concentra señal (`~1,0×`) Y además usas un modelo sensible a escalas** (Regresión Lineal, KNN, K-Means o red neuronal sin normalizar): en lugar de borrar filas (que destruye datos), aplica una transformación matemática suave (`log1p`) o un recorte moderado (*winsorizing*). Con árboles GBDT, casi nunca necesitas recortar valores reales.
+
+- **Trampa visual a evitar:** no confundir el Eje X (*qué porcentaje de los outliers son fraude*) con *qué porcentaje de la tabla es outlier*. Una variable puede tener pocos *outliers*, pero si el `10 %` de ellos son fraude, eliminarlos te cuesta cientos de miles de dólares.
+- **Decisión concreta en S6E11:** Conservar intacto el **100 %** de las colas extremas sin recortes ni imputaciones artificiales, y apostar por modelos basados en árboles GBDT que digieren la asimetría (`14,4`) de forma nativa.
 
 ---
 
@@ -526,12 +566,33 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 04 — Correlaciones y Fuerza Discriminativa Univariada frente al Fraude](../outputs/figures/04_correlation_and_univariate_auc.png)
 
-- **De qué se compone:** Dos gráficos que suelen intimidar al principio, pero cuya mecánica es facilísima:
-  - *Panel izquierdo (Mapa de Correlación de Pearson `r`):* es una cuadrícula donde las mismas variables aparecen tanto en las filas (izquierda) como en las columnas (abajo). Cada casilla cruza dos variables y muestra un número entre **`-1`** y **`+1`** pintado según la barra de color central: **rojo oscuro** = suben juntas (`+`), **blanco/crema** = independientes (`0`), **azul** = cuando una sube, la otra baja (`-`). Solo se dibuja el triángulo inferior porque el triángulo superior sería exactamente un espejo repetido, y la diagonal siempre vale `1,00` (cada variable consigo misma).
-  - *Panel derecho (ROC-AUC Univariado):* mide cuánto separa el fraude cada variable numérica **trabajando completamente sola**. La línea punteada vertical en **`0,50`** representa azar puro. Los colores jerarquizan la fuerza: **rojo** (`> 0,70`, líderes), **dorado** (`0,56–0,63`, intermedias) y **gris** (`~0,50`, aporte aislado mínimo). El signo **`(+)`** indica que a mayor valor hay más fraude; el signo **`(-)`** indica relación inversa (menos horas desde la última compra = más fraude).
-- **Dónde mirar en los primeros 5 segundos:** En el mapa izquierdo busca las casillas de color intenso fuera de la diagonal: `txn_count_last_24h` con `velocity_score` (`+0,62`, rojo), `hours_since_last_txn` con `velocity_score` (`-0,34`, azul) e `is_foreign_transaction` con `ip_country_mismatch` (`+0,29`, salmón). En el panel derecho mira el podio rojo superior: `merchant_risk_score` (`0,7489`), `velocity_score` (`0,7108`) y `cvv_retry_count` (`0,7081`).
-- **Trampa visual a evitar:** Ver un `0,02` de correlación lineal de Pearson entre `amount_usd` e `is_fraud` en la primera columna del mapa podría hacerte creer que el monto no importa. **¡Falso!** Pearson solo detecta líneas rectas; como el monto tiene forma de **«U»**, su correlación lineal se cancela casi a cero. Por eso siempre miramos distribuciones no lineales en la Figura 05.
-- **Decisión práctica:** Explica qué variables lideran la detección y advierte que hay redundancia natural entre velocidad y conteo en 24h (colinealidad `0,62`), clave para regularizar modelos.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  Imagina que estás armando un **equipo de 14 detectives** (tus variables) para resolver robos bancarios. Antes de mandarlos a trabajar juntos, haces dos preguntas de jefe de equipo:
+  1. **Panel izquierdo (*Mapa de Correlación de Pearson*):** *«¿Hay dos detectives que estén entrevistando al mismo testigo y trayéndome exactamente la misma declaración fotocopiada —o peor aún, contradiciéndose por un error de registro?»*.
+  2. **Panel derecho (*ROC-AUC Univariado*):** *«Si dejo a cada detective investigar completamente solo, sin ayuda de los demás, ¿quién acierta más y quién prácticamente está lanzando una moneda al aire?»*.
+
+- **Cómo se lee UN número concreto en español (el famoso `0,62` y el `-0,34`):**
+  Busca la casilla rojo ladrillo en la fila `txn_count_last_24h` y la columna `velocity_score`: marca **`0,62`** (y justo debajo, `hours_since_last_txn` con `velocity_score` marca **`-0,34`** en azul).
+  - **¿Qué significa ese `+0,62` en la vida real?** La correlación de Pearson (`r`) va de **`-1`** (opuestos exactos) pasando por **`0`** (no tienen nada que ver) hasta **`+1`** (gemelos idénticos). Un **`+0,62`** quiere decir: *«cuando sube el número de compras en las últimas 24 horas, el puntaje de velocidad tiende a subir en la misma dirección, pero NO son fotocopias exactas»*. ¿Por qué no llegan a `1,00`? Porque un cliente puede hacer `4` compras tranquilas espaciadas durante todo el día (muchas compras en 24h, velocidad moderada), mientras un ladrón hace `4` compras en noventa segundos (velocidad disparada). **Ambas variables comparten familia, pero cada una todavía aporta matices propios.**
+  - **¿Qué significa el `-0,34` azul justo debajo?** Relación inversa con total lógica física: cuando pasan **muy pocas horas** desde la última compra (`hours_since_last_txn` baja), la velocidad (`velocity_score`) **sube**.
+
+- **La suma de las partes (el bosque entero — para qué te sirve mirar el mapa completo):**
+  Cuando miras el triángulo izquierdo como un todo y lo cruzas con el ranking derecho, descubres **cuatro conclusiones de oro que nunca verías mirando variables una por una**:
+  1. **¡El triunfo del color blanco!** A primera vista alguien pensaría que un mapa casi todo blanco (`0,00`–`0,03`) es «aburrido». **Al contrario: en ciencia de datos es una noticia fantástica.** Significa que casi todas tus columnas son **testigos independientes** que no están repitiendo la misma información. No hay pares duplicados tóxicos (`> 0,85`).
+  2. **Chequeo de sanidad física (auditoría anti-bugs):** las únicas tres parejas con color visible (`txn_count_last_24h ↔ velocity_score = +0,62`, `hours_since_last_txn ↔ velocity_score = -0,34` e `is_foreign_transaction ↔ ip_country_mismatch = +0,29`) coinciden con la lógica real de una tarjeta de crédito. Si apareciera una correlación absurda (por ejemplo, `day_of_week` correlacionado `0,90` con `customer_age`), sabrías de inmediato que el archivo vino corrupto.
+  3. **El podio de detectives solitarios (panel derecho):** la línea punteada vertical en **`0,50`** equivale a lanzar una moneda al aire. De un vistazo ves tres ligas clarísimas:
+     - **Liga estrella (rojo, `> 0,70`):** `merchant_risk_score` (`0,7489`), `velocity_score` (`0,7108`) y `cvv_retry_count` (`0,7081`) separan muchísimo fraude incluso trabajando solos.
+     - **Liga de apoyo (dorado, `0,56–0,63`):** `customer_age` (`0,6247`), `txn_count_last_24h` (`0,6203`) y `hours_since_last_txn` (`0,5682 (-)` — el signo `(-)` avisa que *menos* horas = *más* fraude).
+     - **Liga de complemento (gris, `~0,50–0,54`):** solas parecen casi azar (`time_of_day_hour 0,5002`, `card_age_months 0,5019`), pero ojo: algunas —como `amount_usd` (`0,5448`)— esconden formas no lineales o solo brillan cuando se combinan con otra variable.
+  4. **El cruce mágico entre ambos paneles:** fíjate en la primera columna del mapa izquierdo (`is_fraud`): `merchant_risk_score` apenas marca `0,13` y `amount_usd` marca `0,02`. ¿Cómo puede `merchant_risk_score` parecer tan tibio en Pearson (`0,13`) y ser el **#1 absoluto en el panel derecho (`0,7489`)**? Porque **Pearson solo detecta líneas rectas** (y sufre cuando `is_fraud` es `0` o `1` ultra desbalanceado), mientras **ROC-AUC** evalúa si ordenar de menor a mayor separa el fraude sin importar si la curva hace escalones o dobleces. Ese contraste ya te anuncia que **los modelos no lineales (árboles) van a aplastar a una línea recta**.
+
+- **Brújula transferible a cualquier otro proyecto (¿por qué SIEMPRE revisamos la correlación?):**
+  - **Si ves varias casillas rojo/azul oscurísimo (`|r| > 0,85–0,95`) entre dos variables predictoras:** tienes **multicolinealidad** (detectives con declaraciones fotocopiadas). En modelos lineales (Regresión Lineal/Logística) eso desestabiliza los coeficientes y vuelve incomprensible qué variable pesa de verdad; debes eliminar una de las dos o aplicar regularización (Ridge/Lasso). En árboles GBDT afecta menos a la predicción final, pero reparte la importancia entre las dos gemelas y te hace perder velocidad y claridad.
+  - **Si ves una variable predictora con `|r| > 0,90` contra tu objetivo (`is_fraud`):** ¡no celebres todavía! Casi siempre es una **alarma roja de fuga de datos (*data leakage*)** —una columna que en realidad solo se conoce *después* del fraude (como `chargeback_status` o `account_closed_by_fraud`).
+  - **Si ves una correlación moderada (`0,50–0,70`, como nuestro `0,62`):** no es un error; te avisa que ambas columnas pertenecen al mismo fenómeno (velocidad de gasto), te explica por qué **no conviene inventar ratios redundantes** entre ellas (como probamos en nuestra ablación del Capítulo 2) y te recuerda regularizar (`L1/L2`) al entrenar.
+
+- **Trampa visual a evitar:** creer que `r = 0,02` (Pearson entre `amount_usd` e `is_fraud`) significa «el monto no sirve». Una curva en **«U»** (riesgo alto en compras muy baratas *y* en muy caras, bajo en el medio) tiene correlación lineal cercana a cero porque las dos mitades se cancelan entre sí — justo lo que destaparemos en la siguiente figura.
+- **Decisión concreta en S6E11:** Confirmar que no existe fuga ni redundancia tóxica, priorizar modelos no lineales alrededor del podio líder y descartar ratios colineales sobre velocidad/conteo.
 
 ---
 
@@ -539,14 +600,26 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 05 — Patrones Comparativos: Transacciones Fraudulentas vs. Legítimas](../outputs/figures/05_fraud_distributions_numeric_and_categorical.png)
 
-- **De qué se compone:** Un panel de **6 gráficas (2 filas × 3 columnas)** que retratan la anatomía del fraude desde seis ángulos complementarios:
-  - *Arriba izquierda y centro (Curvas de Densidad KDE):* Eje X = valor de `merchant_risk_score` (`0–100`) y `velocity_score`; Eje Y = **Densidad** (*Density*). Cada montaña —**azul** para legítimas, **roja** para fraudes— tiene la misma área total (`1,0`) para que puedas comparar la **forma** de ambos grupos sin que las 688.271 compras buenas aplasten a los 11.689 fraudes.
-  - *Arriba derecha (Curva en U por Deciles de `amount_usd`):* divide todas las compras en **10 grupos de igual tamaño (`D1` a `D10`)** ordenados de más barato (`$1–$9`) a más caro (`$90–$6.873`). Eje Y = tasa de fraude (%). Línea punteada = promedio global (`1,67 %`).
-  - *Abajo izquierda y centro:* tasas de fraude por **método de autenticación** y por los **12 rubros de comercio** (barras rojas muy por encima del promedio punteado, doradas moderadas, azules por debajo).
-  - *Abajo derecha (Efecto Multiplicativo de Banderas):* Eje X = cuántas banderas rojas están encendidas a la vez (`0` a `5`); Eje Y = tasa de fraude (`0 %` a `100 %`), acompañada del tamaño real de muestra **`n`** encima de cada barra.
-- **Dónde mirar en los primeros 5 segundos:** En las montañas KDE, observa cómo la curva roja se corre claramente hacia la derecha respecto a la azul. En la curva en U, mira el salto de `D6` (`1,20 %`) hacia ambos extremos (`D1` y `D10`). En la esquina inferior derecha, observa la escalera vertical de `0,7 % → 3,6 % → 18,2 % → 51,9 % → 83,9 % → 100 %`.
-- **Trampa visual a evitar:** Mira siempre la etiqueta **`n = ...`** en las barras de porcentajes extremos: la barra de 5 banderas dice `100,0 %`, pero ocurre solo en **`n = 4`** transacciones de casi 700.000; en cambio, 2 banderas (`18,2 %` sobre `n = 11.455`) y 3 banderas (`51,9 %` sobre `n = 1.268`) son patrones masivos con altísimo impacto operativo.
-- **Decisión práctica:** Revela las reglas no lineales que justifican árboles de decisión y muestra palancas inmediatas de negocio (exigir biometría/OTP en `Gift Cards`, `Crypto` y `Gaming` cuando se encienden 2 o más banderas).
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  En la Figura 04 supimos *quiénes* son los mejores detectives; ahora queremos ver **cómo se comporta el fraude en la calle** para entender qué reglas de negocio existen y por qué un árbol de decisión es superior a una lista rígida de reglas «Si pasa X, bloquea».
+  - *Analogía (Seis cámaras de seguridad en un centro comercial):* Cada panel enfoca el mismo delito desde un ángulo distinto: las dos montañas de arriba miran cómo se distribuye el comportamiento normal frente al ladrón; la esquina superior derecha sigue el rastro del dinero; las dos de abajo revisan qué puertas de entrada están sin cerrojo; y la esquina inferior derecha cuenta qué pasa cuando saltan varias alarmas al mismo tiempo.
+
+- **Cómo se lee UN número concreto en español:**
+  - En las **montañas KDE (arriba izquierda y centro)**, la montaña azul (legítimas) y la roja (fraudes) están escaladas para tener **la misma superficie total (`1,0`)** —como si pusieras una lupa proporcional sobre el `1,67 %` de fraude para comparar su *silueta* sin que el `98,33 %` lo aplaste—. En `merchant_risk_score`, el pico azul se sienta alrededor de `30`, mientras la silueta roja se desplaza a la derecha y saca una «joroba» clara entre `60` y `85`: ahí vive el fraude.
+  - En la **esquina inferior derecha (*Banderas Booleanas*)**, la barra `3` dice **`51.9% (n=1,268)`**: significa que de las `1.268` compras donde se encendieron exactamente 3 banderas rojas al mismo tiempo, **más de la mitad (`51,9 %`) fueron fraude real**.
+
+- **La suma de las partes (el bosque entero de los 6 paneles):**
+  Si miras los 6 paneles como una sola historia, descubres **por qué las reglas humanas simples fracasan y los árboles `d=2` triunfan**:
+  - Mirando abajo-izquierda y abajo-centro, **`No Authentication` (`6,44 %`)** y **`Gift Cards` (`7,30 %`)** multiplican el riesgo, pero ¡cuidado!: aun en `Gift Cards`, **`92,7 %` de las compras siguen siendo clientes buenos** comprando un regalo. Bloquear por una sola regla castigaría a 9 inocentes de cada 10.
+  - Mirando arriba-derecha (*curva en U por deciles de `amount_usd`*), confirmas el truco de dos actos que Pearson no vio: riesgo elevado en **`D1` (`$1–$9`: `1,63 %`, *card testing*)**, caída en el consumo cotidiano (**`D6` `$27–$32`: `1,20 %`**) y salto en **`D10` (`>$90`: `2,92 %`, liquidación del cupo)**.
+  - Y al llegar abajo-derecha (*cascada de banderas*), todo cobra sentido: con `0` banderas el fraude es `0,7 %`, con `1` sube a `3,6 %`, con `2` salta a `18,2 %`, con `3` a `51,9 %` y con `4` a `83,9 %`. **El fraude no suma en línea recta: se multiplica cuando coinciden señales.**
+
+- **Brújula transferible a cualquier otro proyecto:**
+  - En cualquier par de curvas KDE (azul vs. roja): si ambas montañas caen exactamente una encima de la otra, esa variable no separa tus clases; cuanto más separadas estén sus cimas o colas, mayor poder predictivo tiene.
+  - Ante cualquier porcentaje extremo (`83,9 %` o `100 %`), acostúmbrate a buscar siempre el tamaño de muestra **`n`**: un `100 %` sobre `n = 4` es una anécdota estadística; un `18,2 %` sobre `n = 11.455` es una palanca enorme de negocio.
+
+- **Trampa visual a evitar:** no leer el Eje Y de las curvas KDE (*Density*) como «porcentaje directo»; su valor existe solo para comparar la **forma y separación** entre la montaña azul y la roja.
+- **Decisión concreta en S6E11:** Adoptar modelos de árboles con interacciones (`max_depth = 2`) y diseñar controles *step-up* (biometría/OTP) dirigidos a rubros líquidos (`Gift Cards`, `Crypto`, `Gaming`) cuando se activan múltiples banderas.
 
 ---
 
@@ -556,13 +629,25 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 06 — Evolución Experimental en Validación Cruzada Estratificada (5 Folds)](../outputs/figures/06_model_comparison_cv.png)
 
-- **De qué se compone:** Tres gráficos de barras horizontales compartiendo la misma lista de los **8 experimentos** en el Eje Y (gris = baseline lineal, azul = modelos GBDT individuales, **morado = ganador `7A`**, verde = `7B Meta-Stacking`):
-  - *Panel izquierdo (`ROC-AUC`):* la barra marca el promedio de los 5 folds y la **rayita negra horizontal con topes** (barra de error) representa la desviación estándar (`± std`), es decir, cuánto osciló la nota entre los 5 exámenes.
-  - *Panel central (`PR-AUC`):* más largo hacia la derecha = mejor precisión sobre el fraude.
-  - *Panel derecho (`LogLoss`):* **atención al subtítulo** — aquí **más corto hacia la izquierda = mejor calibración**.
-- **Dónde mirar en los primeros 5 segundos:** Busca el escalón brusco entre la fila 2 (`LightGBM Default`) y la fila 3 (`LightGBM Tuned d=2`): en PR-AUC la barra pega un brinco enorme (`0,4814 → 0,5142`) y en LogLoss se encoge de golpe (`0,04708 → 0,04537`). Luego verifica que la barra morada (`7A`) es la más larga en ROC-AUC y PR-AUC y la más corta en LogLoss.
-- **Trampa visual a evitar:** Dos clásicos errores de lectura: (1) pensar que el panel derecho lo ganó la barra más larga (`LogisticRegression`), cuando en LogLoss **menos error es mejor**; y (2) olvidar que los ejes X están "con zoom" (por ejemplo, ROC-AUC arranca en `0,940`, no en `0`), lo que ayuda a distinguir mejoras finas pero conviene tener presente para no sobredimensionar visualmente la diferencia.
-- **Decisión práctica:** Demuestra en una sola imagen por qué el ensamble `7A` domina en las tres dimensiones y por qué `max_depth = 2` fue el verdadero punto de inflexión.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  Cuando un equipo prueba 8 modelos distintos, elegir ganador mirando solo una cifra aislada es arriesgado: un modelo podría ordenar bien el ranking pero mentir sobre las probabilidades, o haber ganado solo por buena suerte en una partición. Esta figura es el **medallero completo** que cuenta qué experimento valió la pena de verdad y quién ganó en las tres dimensiones a la vez.
+  - *Analogía (Un triatlón con 5 rondas eliminatorias):* Cada fila del Eje Y es un atleta (experimento) evaluado en **3 disciplinas** (los 3 paneles):
+    - En **ROC-AUC** (izquierda) y **PR-AUC** (centro) gana quien salte más lejos → **barra más larga hacia la derecha = mejor**.
+    - En **LogLoss** (derecha, que mide el error de las probabilidades) es como correr los 100 metros planos → **gana el número más pequeño (barra más corta hacia la izquierda = mejor)**.
+    - Y la **rayita negra con topes (`± std`)** en el primer panel mide cuánto varió el atleta entre las 5 rondas: cuanto más corta, más constante y fiable es.
+
+- **Cómo se lee UN número concreto en español:**
+  Compara las filas 2 y 3 en el panel central (`PR-AUC`): `2. LightGBM Default (Raw)` da **`0,4814`** (¡incluso peor que la sencilla Regresión Logística de `0,4862`!) y al pasar a `3. LightGBM Tuned d=2 (Raw)` pega un salto brusco a **`0,5142`**, mientras en el panel derecho su error `LogLoss` se encoge de **`0,04708`** a **`0,04537`**. Traducido: **ponerle un límite de profundidad (`max_depth = 2`) para que dejara de memorizar ruido produjo el 90 % de toda la ganancia del proyecto.**
+
+- **La suma de las partes (la historia completa de arriba abajo):**
+  Leída de arriba abajo, la gráfica cuenta una película en 4 actos: (1) el *baseline* lineal fija el piso, (2) un LightGBM sin calibrar sobreajusta y empeora en alertas limpias, (3) regularizar a `d=2` + sumar 10 variables limpias hace saltar a las tres familias (`LightGBM`, `XGBoost`, `HGB`), y (4) la barra morada (**`7A. Log-Odds Blend 40/40/20`**) corona simultáneamente la barra **más larga** en ROC-AUC (`0,94783`) y PR-AUC (`0,5157`) y la barra **más corta** en LogLoss (`0,04527`), empatando o superando incluso al `7B Meta-Stacking` con menos complejidad.
+
+- **Brújula transferible a cualquier otro proyecto:**
+  - Si un modelo complejo apenas supera a otro simple por `0,0001` pero sus rayitas `± std` son enormes y se cruzan de lleno, **no hay un ganador real** — elige el modelo más sencillo, rápido y auditable (principio de parsimonia).
+  - Mira siempre si la mejora se repite en **todas las métricas clave** (ordenamiento + precisión en minoría + calibración), no solo en una.
+
+- **Trampa visual a evitar:** dos clásicos engaños de lectura: (1) creer que en `LogLoss` (panel derecho) ganó la barra más larga (`LogisticRegression`), cuando **menor error es mejor**; y (2) recordar que los ejes X tienen **zoom** (ROC-AUC arranca en `0,940`, no en `0`), necesario para distinguir diferencias finas pero importante para no exagerar visualmente la brecha.
+- **Decisión concreta en S6E11:** Coronar oficialmente el ensamble **`7A. Log-Odds Blend (40/40/20)`** como modelo campeón de Fase 1.
 
 ---
 
@@ -570,21 +655,25 @@ Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con 
 
 ![Figura 07 — Evaluación Multimétrica del Mejor Modelo frente a Referencias (Out-of-Fold)](../outputs/figures/07_roc_pr_curves_and_calibration.png)
 
-Esta es la figura que más suele abrumar en artículos científicos. Si dominas sus 3 paneles, ya sabes leer la evaluación de prácticamente cualquier clasificador binario del mundo:
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  La Figura 06 resumía cada modelo en un número promedio. La Figura 07 abre el telón para ver **cómo se comporta el campeón frente a sus rivales a lo largo de TODOS los posibles niveles de exigencia** —desde aprobar casi todo hasta bloquear con mano dura— respondiendo las **tres preguntas que exige un comité bancario antes de firmar el cheque**:
+  - *Analogía de los 3 instrumentos de cabina:*
+    1. **Panel 1 — Curva ROC (El radar panorámico):** muestra qué tan rápido atrapas casi todos los fraudes (subir en el Eje Y) antes de empezar a molestar a clientes buenos (avanzar a la derecha en el Eje X). La diagonal punteada es un radar apagado (adivinar al azar, `0,50`); el paraíso es la **esquina superior izquierda** (`100 %` fraudes atrapados, `0 %` clientes molestados).
+    2. **Panel 2 — Curva Precision-Recall (La lupa exigente sobre el 1,67 %):** cuando el fraude es tan raro, las curvas ROC suelen verse «muy parecidas» (mira cuán pegadas están las tres líneas en el Panel 1). En Precision-Recall se caen las máscaras: el azar cae casi al suelo (`0,0167`), el paraíso es la **esquina superior derecha** (atrapar muchos fraudes con alertas muy limpias) y ahí ves con nitidez cómo la curva morada (`7A`) abre un margen real sobre la línea gris y la dorada justo entre Recall `0,30` y `0,70`, donde opera el banco día a día.
+    3. **Panel 3 — Diagrama de Calibración (La prueba de honestidad del meteorólogo):** si un meteorólogo anuncia «`70 %` de probabilidad de lluvia», ¿llueve de verdad 7 de cada 10 veces? La diagonal punteada `y = x` es honestidad perfecta.
 
-- **Panel 1 — Curva ROC (Izquierda):**
-  - *Ejes:* Eje X = **Tasa de Falsos Positivos (`FPR`)** (clientes buenos molestados, de `0` a `1`); Eje Y = **Tasa de Verdaderos Positivos (`TPR / Recall`)** (fraudes atrapados, de `0` a `1`).
-  - *Referencia:* la **diagonal punteada gris** es adivinar al azar (`AUC = 0,50`).
-  - *Dónde mirar:* hacia la **esquina superior izquierda** (`0` clientes molestados, `100 %` fraudes capturados). La curva morada (`7A`) se pega más arriba y a la izquierda que la línea discontinua gris (Regresión Logística) y la dorada (`LightGBM Default`).
-- **Panel 2 — Curva Precision-Recall (Centro):**
-  - *Ejes:* Eje X = **Recall** (proporción de fraudes atrapados); Eje Y = **Precisión** (pureza de las alertas disparadas).
-  - *Referencia:* la **línea punteada horizontal casi pegada al suelo (`0,0167`)** es el azar.
-  - *Dónde mirar:* hacia la **esquina superior derecha** (muchos fraudes atrapados con alertas limpias). Observa cómo entre Recall `0,30` y `0,70` la curva morada (`7A`) abre un margen clarísimo sobre las otras dos: allí es donde opera el banco día a día.
-- **Panel 3 — Diagrama de Calibración / Confiabilidad (Derecha):**
-  - *Ejes:* Eje X = **Probabilidad media que predijo el modelo** (`0` a `1`); Eje Y = **Fracción real de fraude que ocurrió** (`0` a `1`).
-  - *Referencia:* la **diagonal punteada `y = x`** es honestidad perfecta.
-  - *Dónde mirar:* qué tan pegados están los puntos morados a la diagonal. Si una curva cae por debajo de la diagonal (como la dorada de `LightGBM Default` entre `0,5` y `0,8`), significa que el modelo **exagera el riesgo** (dice `70 %` cuando en realidad ocurre `~60 %`). La curva morada de `7A` abraza la diagonal con un `Brier = 0,01094`.
-- **Decisión práctica:** Confirma visualmente que `7A` no solo ordena mejor los riesgos (ROC y PR), sino que sus probabilidades son confiables para decisiones financieras de pérdida esperada.
+- **Cómo se lee UN punto concreto en español (Panel 3, calibración):**
+  Mira el punto de la curva dorada (`LightGBM Default`) cuando el Eje X marca **`0,70`** (*el modelo predijo 70 % de probabilidad de fraude*): el punto dorado cae por debajo de la diagonal, alrededor de **`0,64`** en el Eje Y. Traducido: **ese modelo es un meteorólogo alarmista que grita «70 % de fraude» cuando en realidad solo ocurre un 64 %**. En cambio, los puntos morados de **`7A`** caminan abrazados a la diagonal (`Brier = 0,01094`): cuando dice `70 %`, ocurre prácticamente `70 %`.
+
+- **La suma de las partes:**
+  Si solo miraras el Panel 1 (ROC), pensarías *«qué poca diferencia hay entre los tres modelos»*. Al sumar el Panel 2 (Precision-Recall) y el Panel 3 (Calibración) ves el bosque entero: **`7A` no solo ordena mejor, sino que dispara alertas mucho más limpias en el rango operativo real y entrega probabilidades honestas para calcular pérdidas en dólares (`p̂ × monto`)**.
+
+- **Brújula transferible a cualquier otro proyecto:**
+  - En problemas muy desbalanceados, **desconfía de quien solo te muestre la curva ROC**: pide siempre la curva **Precision-Recall** y el **Diagrama de Calibración**.
+  - Si en el Panel 3 tu curva cuelga sistemáticamente *debajo* de la diagonal, el modelo sobreestima el riesgo; si sube *por encima*, lo subestima — en ambos casos conviene calibrar (Platt / Isotónica) antes de tomar decisiones económicas.
+
+- **Trampa visual a evitar:** olvidar que las esquinas «ideales» cambian de panel en panel: en **ROC** buscas arriba-izquierda, en **Precision-Recall** buscas arriba-derecha y en **Calibración** buscas pegarte a la diagonal central.
+- **Decisión concreta en S6E11:** Validar que las probabilidades de `7A` son directamente aptas para la política financiera de 3 bandas sin necesidad de recalibración artificial adicional.
 
 ---
 
@@ -592,17 +681,26 @@ Esta es la figura que más suele abrumar en artículos científicos. Si dominas 
 
 ![Figura 08 — Análisis de Umbral de Decisión y Escenarios Operativos Antifraude](../outputs/figures/08_threshold_business_analysis_and_confusion.png)
 
-- **De qué se compone:** Un gráfico de curvas de compromiso (izquierda) y **dos Matrices de Confusión 2×2** comparando dos políticas distintas (centro y derecha):
-  - *Panel izquierdo:* Eje X = **Umbral de probabilidad `t`** (`0` a `0,75`); Eje Y = puntaje (`0` a `1`). Al moverte a la derecha (exigir más certeza para alertar), la **línea azul (Precisión)** sube y la **línea roja (Recall)** baja. La **curva morada (F1)** marca su cima en `t = 0,25` (línea punteada morada), mientras la línea punteada verde marca el óptimo de costo (`t = 0,11`).
-  - *Paneles central y derecho (Matrices de Confusión):*
-    - **Filas = La realidad** (arriba: `Real: Legítima (0)`; abajo: `Real: Fraude (1)`).
-    - **Columnas = Lo que decidió el modelo** (izquierda: `Pred: Legítima (0)`; derecha: `Pred: Fraude (1)`).
-    - Por tanto, las **dos esquinas de la diagonal principal** (arriba-izquierda y abajo-derecha) son los **aciertos**, y las otras dos esquinas son los **errores** (arriba-derecha = *Falsos Positivos* / clientes buenos molestados; abajo-izquierda = *Falsos Negativos* / fraudes escapados).
-- **Dónde mirar en los primeros 5 segundos:** Compara la casilla inferior derecha (*fraudes capturados*) y la superior derecha (*falsos positivos*) entre las dos matrices:
-  - En **Óptimo F1 (`t = 0,253`)**: captura `5.397` fraudes (`46,2 %`) molestando solo a `4.275` clientes buenos (`0,6 %`), pero se escapan `6.292` fraudes (`53,8 %`).
-  - En **Política Top 5 % (`t = 0,057`)**: captura **`8.404` fraudes (`71,9 %`)** y reduce los escapados casi a la mitad (`3.285`), pero genera **`26.594` alertas** sobre clientes legítimos (`3,9 %`).
-- **Trampa visual a evitar:** El color azul oscuro en la matriz depende del **porcentaje de cada fila** (por eso `99,4 %` es azul marino intenso), no necesariamente de la cantidad absoluta de dinero en juego.
-- **Decisión práctica:** Esta comparación visual es exactamente la razón de ser de la **Política de 3 Bandas**: usamos `t = 0,253` para bloqueo duro (solo `4.275` FP) y la franja entre `0,057` y `0,253` para reto biométrico/OTP, rescatando esos `3.007` fraudes extra sin bloquear injustamente a `22.319` clientes buenos.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  El modelo ya nos dio probabilidades honestas entre `0` y `1`, pero un banco no puede responderle a un datáfono «`0,18`»: tiene que decidir **en qué número exacto `t` (umbral) dispara una acción**. Esta figura demuestra visualmente por qué usar un único interruptor binario («Aprobar o Bloquear») te obliga siempre a elegir entre dos dolores —y cómo resolverlo.
+  - *Analogía (La perilla de sensibilidad de una alarma de casa):*
+    - El **panel izquierdo** muestra qué ocurre al girar la perilla (`Umbral t`) de izquierda a derecha: si la pones muy sensible a la izquierda (`t = 0,057`), atrapas a la mayoría de ladrones (**línea roja / Recall alta**), pero suena cada vez que pasa un gato (**línea azul / Precisión baja**). Si la giras a la derecha para exigir mucha certeza (`t = 0,253`), casi nunca molesta a los vecinos (**Precisión sube**), pero se te cuelan más ladrones (**Recall cae**).
+    - Los **paneles central y derecho (Matrices de Confusión 2×2)** son la **fotografía exacta del resultado en dos posiciones concretas de esa perilla**: las **filas** dicen lo que pasó *en la realidad* (arriba legítima, abajo fraude) y las **columnas** dicen lo que *decidió el modelo* (izquierda aprobar, derecha alertar). Por eso la diagonal principal (arriba-izquierda y abajo-derecha) son los **aciertos**, y las otras dos esquinas son los **errores** (arriba-derecha = clientes buenos molestados `FP`; abajo-izquierda = fraudes escapados `FN`).
+
+- **Cómo se lee UNA casilla concreta en español:**
+  En la matriz derecha (*Política Top 5 %*, `t = 0,057`), mira la casilla inferior derecha: **`8,404 (71.9%)`**, y justo encima la casilla superior derecha: **`26,594 (3.9%)`**. Traducido a una reunión de directorio: ***«Si alertamos desde `p = 0,057`, atrapamos `8.404` de los `11.689` fraudes (`71,9 %`), pero al mismo tiempo levantamos una alerta sobre `26.594` compras buenas (`3,9 %` de los clientes legítimos)»***.
+
+- **La suma de las partes (el momento «¡Ajá!» donde nace la Política de 3 Bandas):**
+  Pon las dos matrices lado a lado y verás la jugada maestra del proyecto:
+  - La **matriz central (`t = 0,253`)** es súper educada con los clientes buenos (solo `4.275` falsas alarmas = `0,6 %`), pero deja escapar **`6.292` fraudes (`53,8 %`)**.
+  - La **matriz derecha (`t = 0,057`)** rescata **`+3.007` fraudes adicionales** (`5.397 → 8.404`), a cambio de tocar `22.319` compras legítimas adicionales (`4.275 → 26.594`).
+  - **La solución brillante:** no tienes que renunciar a ninguna de las dos. Usas `t = 0,253` como puerta de **Banda Roja** (bloqueo preventivo duro, solo `4.275` FP) y conviertes la franja intermedia entre `0,057` y `0,253` en **Banda Ámbar** (verificación biométrica/OTP en el celular), rescatando esos `+3.007` fraudes **sin bloquearle la tarjeta** a los `22.319` clientes buenos.
+
+- **Brújula transferible a cualquier otro proyecto:**
+  En cualquier problema real (fraude, diagnóstico médico, mantenimiento predictivo, cobros), **nunca aceptes el umbral por defecto `0,50` sin mirar estas curvas**. Pregunta siempre cuánto cuesta un Falso Positivo frente a un Falso Negativo; si el costo es muy asimétrico, una política escalonada (2 umbrales / 3 bandas) casi siempre supera a un corte binario rígido.
+
+- **Trampa visual a evitar:** el azul marino intenso de cada casilla se pinta según el **porcentaje de su fila**, no según la cantidad de dinero perdida. Un `53,8 %` celeste abajo-izquierda (`6.292` fraudes escapados) puede representar mucho más daño económico que un número grande en otra casilla.
+- **Decisión concreta en S6E11:** Fijar oficialmente los dos umbrales operativos `t₁ = 0,057` (Verde → Ámbar) y `t₂ = 0,253` (Ámbar → Roja).
 
 ---
 
@@ -612,15 +710,27 @@ Esta es la figura que más suele abrumar en artículos científicos. Si dominas 
 
 ![Figura 09 — Interpretabilidad SHAP: Señales Globales e Impacto Local por Transacción](../outputs/figures/09_shap_interpretability.png)
 
-Esta es la figura puente entre la ciencia de datos y la regulación bancaria (**Art. 22 GDPR**, Capítulo 5): demuestra cómo el modelo justifica sus decisiones.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  Un modelo que solo escupe «`99 %` de fraude» sin decir por qué es una caja negra que ningún cliente tolera y que el **Artículo 22 del GDPR** (Capítulo 5) prohíbe usar a ciegas. Esta figura demuestra que abrimos la caja negra en dos niveles distintos: **qué pistas pesan más en todo el año (izquierda)** y **por qué motivo exacto el modelo alertó o aprobó UNA compra puntual (centro y derecha)**.
+  - *Analogía (Estadísticas anuales de tránsito vs. el acta individual de una multa):*
+    - El **panel izquierdo (Importancia Global)** es el informe anual de la policía de tránsito: dice *«en toda la ciudad, el exceso de velocidad y saltarse semáforos explican la mayoría de accidentes»* — te dice **cuánto pesa** cada pista en promedio, pero todavía no te dice si en un caso concreto empujó hacia fraude o hacia legítima.
+    - Los **paneles central y derecho (Explicación Local)** son la **boleta individual** de dos compras reales: la línea vertical negra en **`0`** es el punto neutro de la balanza; las **barras rojas hacia la derecha (`+`)** son testigos que acusan fraude y las **barras azules hacia la izquierda (`-`)** son testigos que defienden al cliente.
 
-- **De qué se compone:** Tres gráficos horizontales que responden preguntas distintas:
-  - *Panel izquierdo (Importancia Global Top 15):* el Eje X mide el **impacto medio absoluto `|SHAP|`** (en *log-odds*). Las barras azules son variables originales y las **barras púrpuras** resaltan dos de nuestras variables derivadas (`freq_customer_age` `#11` y `freq_hours_since_last_txn` `#15`). Ojo: aquí solo sabemos **cuánto pesa** cada variable en promedio, no hacia qué lado empuja.
-  - *Panel central (Explicación Local — Fraude real, `Prob = 1,000`):* abre la caja negra de **una sola compra fraudulenta**. La línea vertical negra en **`0`** es el punto neutro. Las **barras rojas hacia la derecha (`+`)** empujan la compra hacia fraude; las **azules hacia la izquierda (`-`)** la calman hacia legítima. Aquí el modelo expone los motivos exactos: `cvv_retry_count = 2` (`+3,83`), `billing_shipping_mismatch = 1` (`+2,25`), `ip_country_mismatch = 1` (`+2,13`), `No Authentication` (`+1,49`), `used_vpn = 1` (`+1,36`), `merchant_risk_score = 56,80` (`+1,28`), `velocity_score = 29,30` (`+0,78`) y `customer_age = 71` (`+0,63`).
-  - *Panel derecho (Explicación Local — Compra legítima, `Prob = 0,0003`):* muestra por qué el modelo aprobó con calma esta compra: `customer_age = 24` (`-0,98`), `merchant_risk_score = 30,50` (`-0,34`), `hours_since_last_txn = 1,15` (`-0,23`), `is_new_merchant = 0` (`-0,20`), `cvv_retry_count = 0` (`-0,19`) y `Groceries` (`-0,18`).
-- **Dónde mirar en los primeros 5 segundos:** En el panel central y derecho, fíjate en el **color dominante** y en el **valor concreto de la variable a la izquierda** (`cvv_retry_count = 2`, `auth_method = No Authentication`). En 3 segundos un analista de call center entiende por qué saltó la alerta.
-- **Trampa visual a evitar:** Dos precauciones profesionales con SHAP: (1) el Eje X de los paneles locales está en **escala *log-odds***, no en porcentajes directos (`+3,83` es una fuerza enorme en escala de convicción, no `3,83 %`); y (2) SHAP explica **cómo el modelo asoció las pistas**, no prueba causalidad física (por ejemplo, cumplir 71 años no "causa" que alguien sea delincuente; refleja mayor exposición a ser víctima de estafas).
-- **Decisión práctica:** Genera los ***Reason Codes*** auditables para explicar rechazos a analistas y reguladores y, al mismo tiempo, enciende una alerta ética sobre el peso `#6` de `customer_age` que abordaremos en el Capítulo 5.
+- **Cómo se lee UN número concreto en español:**
+  En el panel central (*Fraude real auditado, `Prob = 1,000`*), la primera barra dice **`cvv_retry_count = 2 → +3.83`**.
+  - **Traducción directa:** en esta compra concreta el usuario falló el CVV `2` veces, y ese solo hecho sumó **`+3,83` puntos de convicción (en escala *log-odds*)** hacia fraude — no significa «`+3,83 %`», sino un empujón descomunal hacia la zona roja, reforzado enseguida por discrepancia de dirección (`+2,25`), país de IP distinto (`+2,13`), sin autenticación (`+1,49`) y uso de VPN (`+1,36`).
+  - Ahora mira el panel derecho (*Compra legítima, `Prob = 0,0003`*): casi todas las barras son **azules hacia la izquierda** (`customer_age = 24` `-0,98`, `merchant_risk_score = 30,50` `-0,34`, `hours_since_last_txn = 1,15` `-0,23`, `is_new_merchant = 0` `-0,20`, `cvv_retry_count = 0` `-0,19`, `Groceries` `-0,18`). Todos los testigos calman la balanza y la compra pasa al instante.
+
+- **La suma de las partes (dos hallazgos invisibles en cualquier otra gráfica):**
+  1. **Comprobación del *Feature Engineering*:** las dos **barras púrpuras** en el panel izquierdo (`freq_customer_age` `#11` y `freq_hours_since_last_txn` `#15`) confirman visualmente que las pistas derivadas que diseñamos en el Capítulo 1 sí se ganaron un lugar en el Top 15 real del modelo.
+  2. **Alerta ética y legal inesperada:** el panel izquierdo revela que **`customer_age` ocupa el puesto `#6`** (`0,409`). Si no hubiéramos mirado SHAP, nunca habríamos detectado a tiempo que el modelo se apoya fuertemente en la edad — un hallazgo que obliga a abrir la auditoría de equidad y DPIA del Capítulo 5 antes de pasar a producción.
+
+- **Brújula transferible a cualquier otro proyecto:**
+  - Cada vez que un modelo tome decisiones que afecten a personas (crédito, fraude, seguros, contratación, salud), exige siempre **dos vistas de SHAP**: la **global** (para auditar si se coló una variable sesgada o una fuga) y la **local** (para generar motivos legibles ante un reclamo humano).
+  - Si en la vista local ves que una variable irrelevante o un identificador técnico (`id`, fecha de carga) lidera las barras rojas, detén el modelo: está aprendiendo atajos espurios.
+
+- **Trampa visual a evitar:** dos errores clásicos: (1) leer `+3,83` como porcentaje (`3,83 %`) cuando está en **escala *log-odds***; y (2) confundir **asociación predictiva** con **causalidad física** (cumplir 71 años no convierte a nadie en defraudador; refleja que las bandas de estafa eligen con más frecuencia a adultos mayores como víctimas).
+- **Decisión concreta en S6E11:** Adoptar `shap.TreeExplainer` como motor oficial de *Reason Codes* para el *call center* (Art. 22 GDPR) y abrir dictamen de Cumplimiento sobre `customer_age` en Fase 2.
 
 ---
 
@@ -628,22 +738,34 @@ Esta es la figura puente entre la ciencia de datos y la regulación bancaria (**
 
 ![Figura 10 — Verificación de Calidad y Calibración de outputs/submission.csv](../outputs/figures/10_submission_sanity_distribution.png)
 
-- **De qué se compone:** Dos histogramas superpuestos comparando las predicciones que generó nuestro ensamble en entrenamiento (**barras azules rellenas = OOF**) contra las predicciones nuevas sobre las `299.984` compras de prueba (**contorno rojo = Test / Submission**):
-  - *Panel izquierdo (Consistencia Global):* el Eje X está en **`log10(Probabilidad)`**. ¿Cómo se lee ese eje sin marearse? Muy sencillo: **`0`** = `100 %` (`1,0`), **`-1`** = `10 %` (`0,1`), **`-2`** = `1 %` (`0,01`), **`-3`** = `0,1 %` (`0,001`), **`-4`** = `0,01 %` (`0,0001`). La línea vertical punteada negra marca la tasa real de fraude (`1,67 %`, cerca de `-1,78`).
-  - *Panel derecho (Zoom en Cola de Alto Riesgo `p ≥ 0,05`):* abandona la escala logarítmica y hace un acercamiento lineal exactamente sobre la zona de `5 %` a `100 %`, donde operan nuestras Bandas Ámbar y Roja.
-- **Dónde mirar en los primeros 5 segundos:** Comprueba si el **contorno rojo calca casi milimétricamente el relleno azul** en ambos paneles. Si hubiera un error de columnas desordenadas o de *data leakage*, la silueta roja se desplazaría visiblemente hacia la izquierda o hacia la derecha. Aquí el estadístico **`KS = 0,0033`** confirma una coincidencia casi exacta.
-- **Trampa visual a evitar:** No te asustes viendo números negativos (`-5`, `-4`, `-3`) en el Eje X izquierdo: no son probabilidades negativas (eso es imposible), sino el exponente de potencias de 10 usado para poder ver con claridad tanto a los clientes de riesgo `0,001 %` como a los de `90 %` en un mismo gráfico.
-- **Decisión práctica:** Es el chequeo final de "luz verde" antes de entregar predicciones a calificación o pasar un modelo a modo sombra (*Shadow Mode*) en producción.
+- **El bosque (¿Para qué existe esta gráfica?) + Analogía cotidiana:**
+  Llegamos al último paso del laboratorio: el modelo ya calificó las `299.984` compras nuevas de `test.csv`, donde **no tenemos las etiquetas reales** para saber si acertamos. Antes de entregar ese archivo (o antes de encender un modelo en producción), hacemos una última auditoría vital: *«¿Se rompió algo silenciosamente en el camino —una columna desordenada, una unidad cambiada o un bug en el preprocesador—?»*.
+  - *Analogía (Superponer dos radiografías a contraluz):* Tomas la silueta completa de cómo puntuó el modelo durante sus exámenes validados (**relleno azul = OOF**) y colocas encima el contorno de cómo puntuó las compras nuevas (**contorno rojo = Test / Submission**). Si ambas poblaciones provienen del mismo universo y el código no tiene bugs, **el trazo rojo debe calcar casi milimétricamente la silueta azul**.
+
+- **Cómo se lee UN número concreto en español:**
+  Mira el Eje X del panel izquierdo en **`-2`**, muy cerca de la línea punteada negra (*Prior real train `1.67%`*):
+  - **`0`** = `100 %` (`1,0`), **`-1`** = `10 %` (`0,1`), **`-2`** = **`1 %` (`0,01`)**, **`-3`** = `0,1 %` (`0,001`), **`-4`** = `0,01 %`. La tasa global de fraude (`1,67 %`) cae exactamente alrededor de **`-1,78`**.
+  - Y mira el título superior: **`KS = 0.0033`**. Significa que la mayor distancia vertical entre las dos distribuciones acumuladas (azul y roja) es de apenas **`0,33` puntos porcentuales** — prácticamente indistinguibles.
+
+- **La suma de las partes (por qué necesitamos DOS paneles aquí):**
+  - El **panel izquierdo (`log10`)** revisa el bosque entero de punta a punta, desde las compras ultra seguras (`0,001 %`) hasta las de máximo riesgo (`100 %`).
+  - El **panel derecho (`p ≥ 0,05`)** abandona la escala logarítmica y pone una lupa lineal exactamente sobre la **zona crítica donde el banco actúa** (Bandas Ámbar y Roja, del `5 %` al `100 %`). Que el contorno rojo vuelva a calcar cada escalón azul incluso bajo esa lupa confirma que el porcentaje de alertas en vivo será idéntico al que simulamos.
+
+- **Brújula transferible a cualquier otro proyecto:**
+  Si al hacer este mismo chequeo en otro proyecto ves el **contorno rojo corrido a la derecha o a la izquierda** del azul, o ves un pico gigante pegado a `0` o `1`, **detén la entrega de inmediato**: casi siempre revela un bug de ingeniería (orden de columnas distinto, faltó escalar una variable, unidades mezcladas como centavos vs. dólares) o un cambio brusco de población en producción (*Data Drift*, que luego vigilarás mes a mes con el **PSI** del Capítulo 6).
+
+- **Trampa visual a evitar:** no alarmarte por los números negativos (`-5`, `-4`, `-3`, `-2`, `-1`) en el Eje X izquierdo: no existen probabilidades negativas; son simplemente los exponentes de potencias de 10 para poder ver todas las magnitudes en un solo vistazo.
+- **Decisión concreta en S6E11:** Dar luz verde oficial al archivo `outputs/submission.csv` (`299.984` filas, `0` nulos, media `0,016641` frente al `0,016700` real) y establecer esta misma superposición como protocolo obligatorio antes de *Shadow Mode*.
 
 ---
 
 > [!NOTE]
 > ### `UNBOXED` · Key Takeaways — Capítulo 4: Jeroglíficos Estadísticos Traducidos al Español
 >
-> 1. **Regla Rosetta de los 15 segundos:** título y paneles → Eje X / Eje Y (revisa siempre si es lineal o logarítmica) → línea de referencia y colores → decisión práctica.
-> 2. **Tres trampas visuales que ya no te engañan:** en escala logarítmica (`Fig. 02` y `Fig. 10`) cada paso multiplica por 10; en **LogLoss** (`Fig. 06`) más corto es mejor; y en porcentajes extremos (`Fig. 05`) siempre revisa el tamaño de muestra `n`.
-> 3. **Las tres curvas reina (`Fig. 07`):** en **ROC** buscas la esquina superior izquierda, en **Precision-Recall** la esquina superior derecha y en **Calibración** abrazar la diagonal `y = x`.
-> 4. **De la matriz a la explicación (`Fig. 08` y `Fig. 09`):** la Matriz de Confusión muestra el equilibrio real entre fraudes atrapados y clientes molestados, mientras los paneles locales de **SHAP** traducen cada alerta a *Reason Codes* legibles para negocio, auditoría y GDPR.
+> 1. **Primero el bosque, luego el árbol:** antes de leer ejes, pregúntate *qué duda real resuelve la gráfica* y traduce en voz alta un solo número concreto (como `10,00 %` en la Fig. 03 = *10 de cada 100 outliers son fraude*, nunca «el 10 % del archivo es outlier»).
+> 2. **La suma de las partes revela lo que un panel solo esconde:** en la Fig. 03 los *outliers* + la asimetría justifican usar árboles sin borrar datos; en la Fig. 04 un mapa casi blanco confirma independencia y contrastarlo con ROC-AUC destapa la no linealidad; en la Fig. 07 *Precision-Recall* y *Calibración* muestran diferencias invisibles en ROC.
+> 3. **Criterio transferible a cualquier otro proyecto:** ya sabes cuándo conservar vs. recortar *outliers*, cómo leer una correlación (`0,62` = misma familia con matices propios; `> 0,90` = alerta de redundancia o fuga) y cómo detectar bugs de entrega superponiendo OOF vs. Test (`Fig. 10`).
+> 4. **De la matriz a la explicación (`Fig. 08` y `Fig. 09`):** comparar dos Matrices de Confusión da origen visual a la **Política de 3 Bandas**, mientras los paneles locales de **SHAP** traducen cada alerta a *Reason Codes* legibles para negocio, auditoría y GDPR.
 
 ---
 
