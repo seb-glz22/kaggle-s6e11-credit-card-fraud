@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fraud Risk Intelligence · Guía Visual GDPR &amp; SR 11-7 (Zero-Black-Box)</title>
   <meta name="description" content="Guía visual e interactiva Zero-Black-Box del motor antifraude S6E11: por qué ganó el ensamble Log-Odds 40/40/20 y cómo funcionan GDPR (Art. 5, 6, 22, 35) y Fed SR 11-7 en la banca real." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2.4" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
@@ -482,14 +482,36 @@
           <div id="psi-verdict" class="psi-verdict is-green" aria-live="polite"></div>
         </div>
 
+        <!-- Piedra Rosetta Exprés: Translate 4 Statistical Hieroglyphs to Plain Spanish -->
+        <div id="rosetta" class="rosetta-card" aria-label="Piedra Rosetta Exprés de jeroglíficos estadísticos">
+          <div class="rosetta-head">
+            <div>
+              <span class="rosetta-kicker">PIEDRA ROSETTA EXPRÉS · DE JEROGLÍFICO ESTADÍSTICO A ESPAÑOL</span>
+              <h3>¿Te paralizan las gráficas de un paper? Toca un símbolo y tradúcelo al instante</h3>
+            </div>
+            <a class="deep-link" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#4-piedra-rosetta-c%C3%B3mo-traducir-los-10-jerogl%C3%ADficos-estad%C3%ADsticos-del-proyecto-al-espa%C3%B1ol" target="_blank" rel="noopener">
+              Traducir los 10 jeroglíficos (Cap. 4) →
+            </a>
+          </div>
+
+          <div class="rosetta-pills" role="tablist" aria-label="Elegir jeroglífico estadístico para traducir">
+            <button class="rosetta-pill is-active" type="button" role="tab" aria-selected="true" data-glyph="log10">log10(p) = -2</button>
+            <button class="rosetta-pill" type="button" role="tab" aria-selected="false" data-glyph="rocpr">ROC vs. PR-AUC</button>
+            <button class="rosetta-pill" type="button" role="tab" aria-selected="false" data-glyph="matrix">Matriz 2×2 · FP/FN</button>
+            <button class="rosetta-pill" type="button" role="tab" aria-selected="false" data-glyph="shap">SHAP +3.83 (log-odds)</button>
+          </div>
+
+          <div id="rosetta-out" class="rosetta-out" aria-live="polite"></div>
+        </div>
+
         <!-- Doorway Cards to Go Deeper -->
         <div class="doorways">
-          <h3>¿Quieres profundizar en las 10 gráficas, el glosario o los modelos?</h3>
+          <h3>¿Listo para descifrar los 10 jeroglíficos estadísticos, el glosario o el archivo v1?</h3>
           <div class="door-grid">
             <a class="door-card is-hero-door" href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md" target="_blank" rel="noopener">
               <span class="d-tag">Guía completa (7 Capítulos)</span>
               <strong>Documentación Zero-Black-Box</strong>
-              <p>Interiorización de las 34 variables, modelos y ensambles, guía eje por eje de las 10 gráficas (Cap. 4), GDPR, SR 11-7 y glosario de 38 términos.</p>
+              <p>Interiorización de las 34 variables, modelos y ensambles, Piedra Rosetta de los 10 jeroglíficos estadísticos (Cap. 4), GDPR, SR 11-7 y glosario de 38 términos.</p>
             </a>
             <a class="door-card" href="assets/reporte_corporativo_fraude_s6e11.pdf" target="_blank" rel="noopener">
               <span class="d-tag">Ejecutivo (8 páginas)</span>
@@ -538,7 +560,7 @@
           </a>
         </div>
         <div class="footer-sublinks">
-          <a href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#4-c%C3%B3mo-leer-e-interpretar-las-10-gr%C3%A1ficas-del-proyecto-sin-paralizarse" target="_blank" rel="noopener">Guía 10 gráficas</a>
+          <a href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#4-piedra-rosetta-c%C3%B3mo-traducir-los-10-jerogl%C3%ADficos-estad%C3%ADsticos-del-proyecto-al-espa%C3%B1ol" target="_blank" rel="noopener" title="Capítulo 4: Piedra Rosetta para traducir las 10 gráficas estadísticas al español">Jeroglíficos estadísticos → ES</a>
           <a href="https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/blob/main/papers/documentacion-zero-black-box.md#73-glosario-biling%C3%BCe-completo-negocio-y-legal--ciencia-de-datos-y-riesgo" target="_blank" rel="noopener">Glosario</a>
           <a href="./v1/">Archivo histórico (v1)</a>
         </div>
@@ -546,6 +568,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2.4"></script>
 </body>
 </html>

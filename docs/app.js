@@ -664,4 +664,70 @@
   }
   document.querySelectorAll(".psi-btn").forEach((b) => b.addEventListener("click", () => showPsi(b.dataset.psi)));
   showPsi("green");
+
+  /* ------------------------------------------------------------------------
+     7. PIEDRA ROSETTA EXPRÉS — TRANSLATE STATISTICAL HIEROGLYPHS TO SPANISH
+     ------------------------------------------------------------------------ */
+  const ROSETTA = {
+    log10: {
+      glyphTitle: "Eje X con números negativos: -4, -3, -2, -1, 0",
+      glyphDesc: "Suele asustar en histogramas de riesgo (Fig. 10) porque parece mostrar «probabilidades negativas», algo imposible.",
+      esTitle: "Son potencias de 10 para ver lo diminuto y lo gigante en un solo mapa",
+      esDesc: "0 es 100 %, -1 es 10 %, -2 es 1 % y -3 es 0,1 %. Así comprobamos si las 299.984 predicciones nuevas calcan a las de entrenamiento (KS = 0,0033).",
+      anchor: "#411-figura-10--auditor%C3%ADa-de-submissioncsv-superposici%C3%B3n-en-log10-y-cola-de-alto-riesgo",
+      linkText: "Ver traducción completa de la Fig. 10 →"
+    },
+    rocpr: {
+      glyphTitle: "Dos curvas pegadas a esquinas opuestas + diagonal punteada",
+      glyphDesc: "La figura clásica que paraliza en papers de ML (Fig. 07): ROC sube a la izquierda, Precision-Recall busca la derecha y Calibración abraza y = x.",
+      esTitle: "Tres preguntas humanas: ¿ordena bien?, ¿las alertas son limpias? y ¿dice la verdad?",
+      esDesc: "ROC (0,94783) mide orden global; PR-AUC (0,51570 · 30,9× azar) exige pureza sobre el 1,67 % de fraude; Calibración (Brier 0,01094) confirma si el «30 %» ocurre 3 de cada 10 veces.",
+      anchor: "#48-figura-07--el-tr%C3%ADptico-cl%C3%A1sico-de-machine-learning-roc-precision-recall-y-calibraci%C3%B3n",
+      linkText: "Ver traducción completa de la Fig. 07 →"
+    },
+    matrix: {
+      glyphTitle: "Cuadrícula 2×2 con siglas TN, FP, FN, TP y colores azules",
+      glyphDesc: "Aparece al fijar un umbral de decisión (Fig. 08): dos esquinas son aciertos y las otras dos esconden el costo real de equivocarse.",
+      esTitle: "Filas = lo que pasó de verdad · Columnas = lo que decidió el motor",
+      esDesc: "FP (arriba-derecha) son clientes buenos molestados; FN (abajo-izquierda) son fraudes escapados. Comparar dos matrices explica al instante por qué inventamos la Banda Ámbar.",
+      anchor: "#49-figura-08--an%C3%A1lisis-de-umbral-y-lectura-de-las-matrices-de-confusi%C3%B3n-22",
+      linkText: "Ver traducción completa de la Fig. 08 →"
+    },
+    shap: {
+      glyphTitle: "Barras rojas hacia la derecha (+) y azules a la izquierda (-) en log-odds",
+      glyphDesc: "Gráfica local de SHAP (Fig. 09) para auditar una compra puntual bajo el Artículo 22 del GDPR.",
+      esTitle: "Cada barra es un testigo: rojo acusa fraude, azul defiende al cliente",
+      esDesc: "+3,83 no es «3,83 %», sino fuerza en puntos de convicción (log-odds). En 3 segundos un asesor ve los motivos reales (2 fallos CVV, IP distinta, VPN) sin adivinar.",
+      anchor: "#410-figura-09--interpretabilidad-shap-importancia-global-y-reason-codes-locales",
+      linkText: "Ver traducción completa de la Fig. 09 →"
+    }
+  };
+
+  const rosettaOut = document.getElementById("rosetta-out");
+  function showGlyph(key) {
+    const g = ROSETTA[key];
+    if (!g || !rosettaOut) return;
+    document.querySelectorAll(".rosetta-pill").forEach((b) => {
+      const act = b.dataset.glyph === key;
+      b.classList.toggle("is-active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+    rosettaOut.innerHTML = `
+      <div class="rosetta-col">
+        <span>EL JEROGLÍFICO EN EL PAPER</span>
+        <strong>${g.glyphTitle}</strong>
+        <p>${g.glyphDesc}</p>
+      </div>
+      <div class="rosetta-col is-es">
+        <span>TRADUCCIÓN AL ESPAÑOL</span>
+        <strong>${g.esTitle}</strong>
+        <p>${g.esDesc}</p>
+        <div class="rosetta-foot">
+          <a href="${ZBB_BASE}${g.anchor}" target="_blank" rel="noopener">${g.linkText}</a>
+        </div>
+      </div>
+    `;
+  }
+  document.querySelectorAll(".rosetta-pill").forEach((b) => b.addEventListener("click", () => showGlyph(b.dataset.glyph)));
+  showGlyph("log10");
 })();

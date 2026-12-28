@@ -18,7 +18,7 @@
 1. **[Bienvenida e Interiorización de la Data: entender el negocio y las variables antes de tocar un modelo](#1-bienvenida-e-interiorización-de-la-data-entender-el-negocio-y-las-variables-antes-de-tocar-un-modelo)** *(Publicado)*
 2. **[Los modelos utilizados y el poder de los ensambles](#2-los-modelos-utilizados-y-el-poder-de-los-ensambles)** *(Publicado)*
 3. **[Indicadores de medición de resultados y traducción a dinero y riesgo](#3-indicadores-de-medición-de-resultados-y-traducción-a-dinero-y-riesgo)** *(Publicado)*
-4. **[Cómo leer e interpretar las 10 gráficas del proyecto sin paralizarse](#4-cómo-leer-e-interpretar-las-10-gráficas-del-proyecto-sin-paralizarse)** *(Publicado)*
+4. **[Piedra Rosetta: cómo traducir los 10 jeroglíficos estadísticos del proyecto al español](#4-piedra-rosetta-cómo-traducir-los-10-jeroglíficos-estadísticos-del-proyecto-al-español)** *(Publicado)*
 5. **[Marco legal europeo: GDPR aplicado al fraude con tarjetas](#5-marco-legal-europeo-gdpr-aplicado-al-fraude-con-tarjetas)** *(Publicado)*
 6. **[Marco regulatorio bancario: Fed SR 11-7 (Model Risk Management)](#6-marco-regulatorio-bancario-fed-sr-11-7-model-risk-management)** *(Publicado)*
 7. **[Semáforo de criterio práctico, limitaciones honestas y glosario bilingüe](#7-semáforo-de-criterio-práctico-limitaciones-honestas-y-glosario-bilingüe)** *(Publicado)*
@@ -35,7 +35,7 @@ Cuando alguien de negocio, riesgo, auditoría, derecho o un estudiante abre un p
 
 **Qué vas a dominar al recorrer esta guía:**
 - Entender con naturalidad qué datos describen una transacción con tarjeta y por qué algunas señales aparentemente "raras" son justamente lo que busca un banco.
-- Saber explicar en lenguaje claro cómo piensa un modelo de fraude, cómo leer sus 10 gráficas sin quedarte en blanco y qué exige la ley (**GDPR** y **SR 11-7**) antes de ponerlo a bloquear compras reales.
+- Saber explicar en lenguaje claro cómo piensa un modelo de fraude, cómo traducir sus 10 «jeroglíficos estadísticos» (gráficas) al español sin quedarte en blanco y qué exige la ley (**GDPR** y **SR 11-7**) antes de ponerlo a bloquear compras reales.
 - Distinguir con criterio qué decisiones son **innegociables** (seguridad, equidad, no destruir señal) y cuáles son detalles de implementación que puedes delegar sin culpa.
 
 **Qué NO necesitas saber antes de empezar:**
@@ -454,20 +454,29 @@ Para cerrar el mapa de indicadores, conviene conocer tres medidas que casi nadie
 
 ---
 
-## 4. Cómo leer e interpretar las 10 gráficas del proyecto sin paralizarse
+## 4. Piedra Rosetta: cómo traducir los 10 jeroglíficos estadísticos del proyecto al español
 
-Cuando una persona no técnica abre un reporte de ciencia de datos, casi nunca se detiene por el texto: **se paraliza al chocar con la primera gráfica llena de curvas, ejes logarítmicos, mapas de calor y siglas**. Lo curioso es que ningún gráfico de este proyecto requiere matemáticas avanzadas para ser entendido; solo necesita que alguien te explique **de qué piezas está hecho, qué significa cada eje y en qué esquina mirar primero**.
+Cuando una persona que no vive rodeada de fórmulas abre un reporte de ciencia de datos, casi nunca se detiene por el texto: **se paraliza frente a los primeros «jeroglíficos estadísticos»** —gráficas llenas de curvas ROC, ejes en `log10`, cajas IQR, matrices 2×2 y barras de *log-odds* que a primera vista parecen grabadas en la pared de un templo egipcio.
 
-Este capítulo es una **escuela práctica de lectura visual**: vamos a desarmar las **10 gráficas reales** generadas por el cuaderno (en el mismo orden de `01` a `10`) para que la próxima vez que abras cualquier paper de riesgo bancario o *Machine Learning*, sepas leer cada figura en pocos segundos.
+Lo que permitió a la humanidad descifrar los jeroglíficos antiguos fue la **Piedra Rosetta**: una guía bilingüe que traducía símbolos crípticos, línea por línea, a un idioma cotidiano. Este capítulo funciona exactamente como tu **Piedra Rosetta estadística**: vamos a traducir al español las **10 gráficas reales** generadas por el cuaderno (de la `01` a la `10`), símbolo por símbolo, eje por eje y trampa por trampa, para que la próxima vez que abras cualquier paper de riesgo bancario o *Machine Learning* leas cada figura en segundos.
 
-### 4.1 El método de los 4 pasos para leer cualquier gráfica en 15 segundos
+### 4.1 Tu traductor portátil: el método Rosetta de 4 pasos (en 15 segundos)
 
-Antes de ver las 10 figuras, guarda esta brújula mental — funciona con el 95 % de las gráficas técnicas que encontrarás en tu carrera:
+Antes de descifrar las 10 figuras, guarda esta brújula mental — funciona con el 95 % de los jeroglíficos estadísticos que encontrarás en cualquier proyecto:
 
 1. **Lee el título y cuenta los paneles:** muchos gráficos técnicos combinan 2 o 3 paneles lado a lado para contar una historia comparada. Léelos siempre de izquierda a derecha.
 2. **Mira el Eje X (abajo) y el Eje Y (izquierda) antes de mirar las curvas:** pregúntate *«¿qué variable está abajo?, ¿qué mide la altura?, ¿la escala sube de forma pareja (lineal) o multiplicándose por 10 (logarítmica)?»*.
 3. **Ubica la línea de referencia y la leyenda de colores:** casi toda buena gráfica incluye una línea punteada (la tasa promedio, el azar `0,50` o la calibración perfecta `y = x`). Esa línea es tu punto de comparación inmediata.
 4. **Haz la pregunta de cierre:** *«Si solo tuviera 10 segundos frente a un comité, ¿qué decisión práctica respalda este dibujo?»*.
+
+#### Clave rápida Rosetta · 4 símbolos que aparecen en casi todo paper de datos
+
+| Jeroglífico en la gráfica | Traducción directa al español | Dónde aparece aquí |
+| :--- | :--- | :--- |
+| **`log10(p) = -1, -2, -3`** | No son números negativos: son potencias de 10 para comprimir mundos enormes (`-1` = `10 %`, `-2` = `1 %`, `-3` = `0,1 %`). | Fig. 02 y Fig. 10 |
+| **Diagonal punteada `y = x`** | La línea de la verdad: en **ROC** representa adivinar al azar (quieres alejarte hacia arriba-izquierda); en **Calibración** representa honestidad perfecta (quieres pegarte a ella). | Fig. 07 |
+| **Rayita con topes (`± std`)** | «Cuánto tembló la nota» entre los 5 exámenes: más corta = modelo más estable y confiable. | Fig. 06 |
+| **Rojo (`+`) vs. Azul (`-`) en `0`** | Motivos **SHAP** de una sola compra: barras rojas empujan la sospecha hacia fraude; barras azules la calman hacia legítima. | Fig. 09 |
 
 ---
 
@@ -629,9 +638,9 @@ Esta es la figura puente entre la ciencia de datos y la regulación bancaria (**
 ---
 
 > [!NOTE]
-> ### `UNBOXED` · Key Takeaways — Capítulo 4: Lectura Visual de las 10 Gráficas
+> ### `UNBOXED` · Key Takeaways — Capítulo 4: Jeroglíficos Estadísticos Traducidos al Español
 >
-> 1. **Regla de los 15 segundos:** título y paneles → Eje X / Eje Y (revisa siempre si es lineal o logarítmica) → línea de referencia y colores → decisión práctica.
+> 1. **Regla Rosetta de los 15 segundos:** título y paneles → Eje X / Eje Y (revisa siempre si es lineal o logarítmica) → línea de referencia y colores → decisión práctica.
 > 2. **Tres trampas visuales que ya no te engañan:** en escala logarítmica (`Fig. 02` y `Fig. 10`) cada paso multiplica por 10; en **LogLoss** (`Fig. 06`) más corto es mejor; y en porcentajes extremos (`Fig. 05`) siempre revisa el tamaño de muestra `n`.
 > 3. **Las tres curvas reina (`Fig. 07`):** en **ROC** buscas la esquina superior izquierda, en **Precision-Recall** la esquina superior derecha y en **Calibración** abrazar la diagonal `y = x`.
 > 4. **De la matriz a la explicación (`Fig. 08` y `Fig. 09`):** la Matriz de Confusión muestra el equilibrio real entre fraudes atrapados y clientes molestados, mientras los paneles locales de **SHAP** traducen cada alerta a *Reason Codes* legibles para negocio, auditoría y GDPR.
@@ -949,7 +958,7 @@ Guarda esta tabla como referencia rápida cada vez que leas un informe de riesgo
 >
 > 1. **Ya tienes criterio propio:** sabes qué principios son innegociables (calibración, *outliers*, cero fuga, Art. 22 + SHAP, validación independiente) y qué detalles técnicos puedes delegar con tranquilidad.
 > 2. **Rigor también es transparencia:** declarar abiertamente las 5 brechas de la Fase 1 (`card_id`, costos proxy, `customer_age`, latencia `< 50 ms` y deriva adversarial) convierte un buen proyecto en un caso creíble frente a un comité bancario.
-> 3. **Cero cajas negras:** ahora puedes leer las 10 gráficas del proyecto, defender por qué ganó el ensamble `40/40/20` en *log-odds* y conversar de igual a igual con Ciencia de Datos, Riesgos, Ingeniería y Cumplimiento.
+> 3. **Cero cajas negras:** ahora puedes traducir al español los 10 jeroglíficos estadísticos del proyecto, defender por qué ganó el ensamble `40/40/20` en *log-odds* y conversar de igual a igual con Ciencia de Datos, Riesgos, Ingeniería y Cumplimiento.
 
 ---
 

@@ -511,6 +511,58 @@ p code, li code {
 .psi-verdict.is-amber { background: var(--amber-100); border-left: 4px solid var(--amber-700); color: #78350F; }
 .psi-verdict.is-red { background: var(--crimson-100); border-left: 4px solid var(--crimson-600); color: #7F1D1D; }
 
+/* ---- Piedra Rosetta Exprés (Statistical Hieroglyphs → Spanish) ---- */
+.rosetta-card {
+  background: var(--navy-900);
+  border: 1.5px solid #2A436B;
+  border-top: 4px solid var(--purple-700);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 42px;
+  color: #E2E8F0;
+}
+.rosetta-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.rosetta-kicker {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.06em; color: #C4B5FD; margin-bottom: 6px;
+}
+.rosetta-head h3 { margin: 0; font-size: 1.16rem; color: #FFFFFF; line-height: 1.3; }
+.rosetta-card .deep-link {
+  background: rgba(14, 165, 233, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #BAE6FD;
+}
+.rosetta-card .deep-link:hover { background: var(--blue-500); border-color: var(--blue-500); color: var(--navy-950); }
+.rosetta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.rosetta-pill {
+  min-height: 38px; padding: 6px 13px; border-radius: var(--radius-sm);
+  background: #162B4D; border: 1.5px solid #334E7A;
+  color: #E2E8F0; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.rosetta-pill:hover { border-color: #A78BFA; color: #FFFFFF; }
+.rosetta-pill.is-active { background: var(--purple-700); border-color: #C4B5FD; color: #FFFFFF; }
+.rosetta-out {
+  display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 18px;
+  background: var(--navy-950); border: 1px solid #243A5E; border-radius: var(--radius-md);
+  padding: 18px 20px; align-items: start;
+}
+.rosetta-col span {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.05em; padding: 2px 8px; border-radius: 4px;
+  background: rgba(167, 139, 250, 0.18); color: #DDD6FE; margin-bottom: 8px;
+}
+.rosetta-col.is-es span { background: rgba(14, 165, 233, 0.2); color: #7DD3FC; }
+.rosetta-col strong { display: block; font-size: 1rem; color: #FFFFFF; margin-bottom: 6px; }
+.rosetta-col p { margin: 0; font-size: 0.89rem; color: #CBD5E1; line-height: 1.55; }
+.rosetta-foot { margin-top: 10px; }
+.rosetta-foot a {
+  font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+  color: #7DD3FC; text-decoration: none; border-bottom: 1px solid rgba(125, 211, 252, 0.45);
+}
+.rosetta-foot a:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+
 .doorways h3 { margin: 0 0 16px; font-size: 1.24rem; color: var(--text-main); }
 .door-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .door-card {
@@ -574,7 +626,7 @@ p code, li code {
   .nav-links { display: none; }
 }
 @media (max-width: 900px) {
-  .flow-hud, .stage-detail, .editorial-grid, .shap-grid, .comite-spread, .pillars-row, .phase-detail, .door-grid {
+  .flow-hud, .stage-detail, .editorial-grid, .shap-grid, .comite-spread, .pillars-row, .phase-detail, .rosetta-out, .door-grid {
     grid-template-columns: 1fr;
   }
   .footer-right { align-items: flex-start; }
