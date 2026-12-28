@@ -1,5 +1,6 @@
 # ============================================================================
-# Datos pesados, archivos comprimidos y CSVs masivos (alojar en Releases / LFS)
+# Datos descomprimidos, otros comprimidos y CSVs masivos
+# (Se versiona únicamente outputs/data.tar.xz — 35.23 MiB, LZMA2-9 sin pérdida)
 # ============================================================================
 raw/
 data_optimized/
@@ -13,6 +14,7 @@ data.tar.*
 *.parquet
 *.csv
 submission.csv
+!outputs/data.tar.xz
 
 # ============================================================================
 # Carpetas locales no destinadas al repositorio público

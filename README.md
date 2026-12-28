@@ -4,7 +4,7 @@
 [![Documentación Zero-Black-Box](https://img.shields.io/badge/Documentaci%C3%B3n%20(ES)-Zero--Black--Box-6D28D9?style=flat-square&labelColor=0F1E36)](papers/documentacion-zero-black-box.md)
 [![ROC-AUC 5-Fold](https://img.shields.io/badge/ROC--AUC%20CV-0.94783%20%C2%B1%200.00301-6D28D9?style=flat-square)](#resultados-validados-en-5-fold-cv)
 [![PR-AUC OOF](https://img.shields.io/badge/PR--AUC%20OOF-0.51570%20(30.9%C3%97)-047857?style=flat-square)](#resultados-validados-en-5-fold-cv)
-[![Data Integrity](https://img.shields.io/badge/Data%20Archive-data.tar.xz%2035.23%20MiB%20%7C%20SHA--256%20Verified-0F1E36?style=flat-square)](outputs/DATA_ARCHIVAL_REPORT.md)
+[![Descargar Data Archive](https://img.shields.io/badge/Data%20Archive-Descargar%20data.tar.xz%2035.23%20MiB%20%7C%20SHA--256-0F1E36?style=flat-square)](https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/raw/main/outputs/data.tar.xz)
 
 Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Bancario** sobre **699,960 transacciones de entrenamiento** y **299,984 de calificación** (Kaggle Playground Series S6E11). Abarca desde ingeniería columnar en Apache Parquet y validación estratificada sin fuga de datos (*zero leakage*) hasta un **ensamble calibrado en espacio *log-odds*** (`40% LightGBM + 40% XGBoost + 20% HistGradientBoosting`), una **política operativa escalonada de tres bandas**, explicabilidad **SHAP** alineada con auditoría bancaria (Art. 22 GDPR) y hoja de ruta a producción bajo gobierno **SR 11-7**.
 
@@ -67,6 +67,7 @@ Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Banca
 │   ├── app.js
 │   └── assets/                                # PDF ejecutivo, manifiesto SHA-256 y 10 figuras 300 DPI
 ├── outputs/
+│   ├── data.tar.xz                            # 35.23 MiB (archivo único LZMA2-9 con raw/ + data_optimized/)
 │   ├── reporte_corporativo_fraude_s6e11.md    # Reporte corporativo fuente
 │   ├── reporte_corporativo_fraude_s6e11.pdf   # Reporte corporativo PDF
 │   ├── DATA_ARCHIVAL_REPORT.md                # Benchmark de compresión y auditoría SHA-256
@@ -74,9 +75,8 @@ Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Banca
 │   ├── data_sha256_manifest.json / .sha256    # Manifiesto SHA-256 de los 6 archivos originales
 │   └── figures/                               # Biblioteca visual 01..10 (300 DPI)
 └── [excluidos por .gitignore]
-    ├── raw/                                   # 148.00 MB (CSV originales)
-    ├── data_optimized/                        # 22.44 MB (Parquet optimizados)
-    ├── data.tar.xz                            # 35.23 MiB (archivo único LZMA2-9 sin pérdida)
+    ├── raw/                                   # 148.00 MB (CSV originales — incluidos en outputs/data.tar.xz)
+    ├── data_optimized/                        # 22.44 MB (Parquet optimizados — incluidos en outputs/data.tar.xz)
     └── submission.csv                         # 8.55 MB (299,984 predicciones verificadas)
 ```
 
@@ -84,16 +84,16 @@ Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Banca
 
 ## Datos Empaquetados Sin Pérdida y Verificación SHA-256
 
-Los 6 archivos de `raw/` y `data_optimized/` (`162.54 MiB` sin comprimir; `45.80 MiB` en el ZIP original) se empaquetaron en **`data.tar.xz`** (`tar` + XZ/LZMA2 nivel 9 sólido), seleccionado tras superar empíricamente a `data.tar.zst` nivel 22 (`37.33 MiB`, `382.02 s`) y a `data.7z` nivel 9 (`35.23 MiB`, `+6 KB`):
+Los 6 archivos de `raw/` y `data_optimized/` (`162.54 MiB` sin comprimir; `45.80 MiB` en el ZIP original) están empaquetados y versionados directamente en **[`outputs/data.tar.xz`](https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/raw/main/outputs/data.tar.xz)** (`tar` + XZ/LZMA2 nivel 9 sólido), seleccionado tras superar empíricamente a `data.tar.zst` nivel 22 (`37.33 MiB`, `382.02 s`) y a `data.7z` nivel 9 (`35.23 MiB`, `+6 KB`):
 
-- **Tamaño final:** **`35.23 MiB`** (`36,937,844` bytes) — **ratio `4.61×` (`-78.33%`)**, ahorrando `10.57 MiB` frente al ZIP original.
+- **Descarga directa:** [`outputs/data.tar.xz`](https://github.com/seb-glz22/kaggle-s6e11-credit-card-fraud/raw/main/outputs/data.tar.xz) (`35.23 MiB` · `36,937,844` bytes) — **ratio `4.61×` (`-78.33%`)**, ahorrando `10.57 MiB` frente al ZIP original.
 - **Tiempos auditados:** `93.07 s` de compresión · **`1.98 s`** de extracción completa en directorio temporal.
 - **Integridad verificada:** `6/6` coincidencias exactas de **SHA-256**, bytes, número de filas (`699,960` train · `299,984` test/sample) y esquemas (CSV + Parquet v2). Detalle completo en [`outputs/DATA_ARCHIVAL_REPORT.md`](outputs/DATA_ARCHIVAL_REPORT.md).
-- **SHA-256 de `data.tar.xz`:** `d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0`
+- **SHA-256 de `outputs/data.tar.xz`:** `d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0`
 
 ```bash
 # Extraer raw/ y data_optimized/ en la raíz del repositorio y verificar integridad SHA-256
-tar -J -xf data.tar.xz -C .
+tar -J -xf outputs/data.tar.xz -C .
 sha256sum -c outputs/data_sha256_manifest.sha256
 ```
 
@@ -106,11 +106,9 @@ sha256sum -c outputs/data_sha256_manifest.sha256
 2. Seleccionar **Source:** `Deploy from a branch`, **Branch:** `main`, **Folder:** `/docs` y pulsar **Save**.
 3. El portafolio quedará disponible en `https://seb-glz22.github.io/kaggle-s6e11-credit-card-fraud/` (el archivo `docs/.nojekyll` asegura el servicio estático directo sin reprocesado Jekyll).
 
-### 2. Higiene del repositorio y alojamiento de `data.tar.xz`
-- **Excluido de Git (`.gitignore`):** carpetas de datos (`raw/`, `data_optimized/`), archivos comprimidos (`data.tar`, `data.tar.xz`, `*.tar.*`, `*.7z`, `*.zip`), `*.csv`, `*.parquet`, `submission.csv` y cachés de entorno/ejecución. Esto mantiene el repositorio ligero (~17 MB con notebook, reportes y figuras en 300 DPI).
-- **Dónde alojar `data.tar.xz` (`35.23 MiB`):**
-  - **GitHub Releases (recomendado):** crear un release `v1.0-data` y adjuntar `data.tar.xz` junto con `outputs/data_sha256_manifest.sha256` como *release assets* (hasta 2 GB por archivo, gratuito y sin inflar el historial Git).
-  - **Git LFS (alternativa):** útil únicamente si se requiere descarga automática al hacer `git clone` (`git lfs track "data.tar.xz"`), sujeta a la cuota gratuita de 1 GB mensual de almacenamiento/transferencia.
+### 2. Higiene del repositorio y alojamiento de `outputs/data.tar.xz`
+- **Incluido en `main` (sin Git LFS):** [`outputs/data.tar.xz`](outputs/data.tar.xz) (`35.23 MiB`, por debajo del umbral de 50 MB / límite de 100 MB de GitHub) se versiona directamente mediante la excepción `!outputs/data.tar.xz` en `.gitignore`, permitiendo clonar o descargar el dataset íntegro sin cuotas de Git LFS.
+- **Excluido de Git (`.gitignore`):** carpetas descomprimidas (`raw/`, `data_optimized/`), otros archivos comprimidos (`*.tar.*`, `*.7z`, `*.zip`), `*.csv`, `*.parquet`, `submission.csv` y cachés de entorno/ejecución.
 
 ---
 

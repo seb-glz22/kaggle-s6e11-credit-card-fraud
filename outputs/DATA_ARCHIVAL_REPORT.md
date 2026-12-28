@@ -45,16 +45,16 @@ Se extrajo `data.tar.xz` en un directorio temporal aislado y se contrastó cada 
 
 ### Empaquetado (desde la raíz del repositorio)
 ```bash
-tar -J --options xz:compression-level=9 -cf data.tar.xz raw data_optimized
+tar -J --options xz:compression-level=9 -cf outputs/data.tar.xz raw data_optimized
 ```
 
 ### Descompresión y verificación SHA-256 (Linux / macOS / Git Bash)
 ```bash
 # 1. Verificar el paquete antes de extraer
-echo "d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0  data.tar.xz" | sha256sum -c -
+echo "d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0  outputs/data.tar.xz" | sha256sum -c -
 
 # 2. Extraer en carpeta temporal (o en la raíz del repo con -C .)
-mkdir -p /tmp/verify_fraud && tar -J -xf data.tar.xz -C /tmp/verify_fraud
+mkdir -p /tmp/verify_fraud && tar -J -xf outputs/data.tar.xz -C /tmp/verify_fraud
 
 # 3. Validar los 6 hashes SHA-256 uno por uno
 (cd /tmp/verify_fraud && sha256sum -c "$OLDPWD/outputs/data_sha256_manifest.sha256")
@@ -62,11 +62,11 @@ mkdir -p /tmp/verify_fraud && tar -J -xf data.tar.xz -C /tmp/verify_fraud
 
 ### Descompresión y verificación SHA-256 (Windows PowerShell)
 ```powershell
-# 1. Verificar el hash del archivo único data.tar.xz
-(Get-FileHash .\data.tar.xz -Algorithm SHA256).Hash.ToLower() -eq "d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0"
+# 1. Verificar el hash del archivo único outputs/data.tar.xz
+(Get-FileHash .\outputs\data.tar.xz -Algorithm SHA256).Hash.ToLower() -eq "d5674d3d31bc19cc3ba035b3bd410f6c8991ca919652690a3557b7c535835ce0"
 
 # 2. Extraer raw/ y data_optimized/ en la raíz del proyecto
-tar -J -xf .\data.tar.xz -C .
+tar -J -xf .\outputs\data.tar.xz -C .
 
 # 3. Validar cada archivo contra outputs/data_sha256_manifest.sha256
 Get-Content .\outputs\data_sha256_manifest.sha256 | ForEach-Object {
