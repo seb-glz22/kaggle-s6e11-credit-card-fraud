@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="seg5-gdpr-title seg5-gdpr-desc">
+  <title id="seg5-gdpr-title">Mapa GDPR Aplicado al Motor Antifraude S6E11</title>
+  <desc id="seg5-gdpr-desc">Diagrama que traduce cuatro pilares clave del GDPR (Art. 5 Minimización, Art. 6 y Considerando 47 Base Legal, Art. 22 Decisiones Automatizadas y Art. 35 DPIA) en controles concretos del proyecto antifraude (cero PII, SHAP Reason Codes, Política de 3 Bandas y auditoría ética de customer_age).</desc>
+  <defs>
+    <linearGradient id="bg-s5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#111D35"/>
+    </linearGradient>
+    <linearGradient id="bar-s5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <marker id="arr-b5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#38BDF8"/>
+    </marker>
+    <clipPath id="clip-s5">
+      <rect x="12" y="12" width="1176" height="446" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <rect x="12" y="12" width="1176" height="446" rx="18" fill="url(#bg-s5)"/>
+  <g clip-path="url(#clip-s5)">
+    <rect x="12" y="12" width="1176" height="6" fill="url(#bar-s5)"/>
+  </g>
+  <rect x="12" y="12" width="1176" height="446" rx="18" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <rect x="40" y="34" width="320" height="26" rx="13" fill="#1E293B" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="56" cy="47" r="4" fill="#38BDF8"/>
+    <text x="68" y="51" font-size="11" font-weight="700" letter-spacing="0.8" fill="#E0F2FE">MARCO LEGAL EUROPEO · GDPR (UE 2016/679)</text>
+
+    <text x="40" y="88" font-size="22.5" font-weight="800" fill="#F8FAFC">Cómo aterriza el GDPR en un motor antifraude real (de la ley a la arquitectura)</text>
+    <text x="40" y="109" font-size="13" fill="#94A3B8">Cada artículo se traduce en una decisión técnica y operativa concreta dentro de nuestro proyecto S6E11</text>
+
+    <!-- Column headers -->
+    <text x="40" y="140" font-size="11" font-weight="700" letter-spacing="0.7" fill="#7DD3FC">ARTÍCULO GDPR (QUÉ EXIGE LA LEY)</text>
+    <text x="424" y="140" font-size="11" font-weight="700" letter-spacing="0.7" fill="#C4B5FD">CONTROL EN NUESTRO PROYECTO S6E11</text>
+    <text x="844" y="140" font-size="11" font-weight="700" letter-spacing="0.7" fill="#6EE7B7">DERECHO HUMANO PROTEGIDO</text>
+
+    <!-- ROW 1: Art. 5 -->
+    <rect x="40" y="152" width="336" height="64" rx="10" fill="#172033" stroke="#0284C7" stroke-width="1.3"/>
+    <text x="56" y="176" font-size="13.5" font-weight="700" fill="#F8FAFC">Art. 5 · Minimización e Integridad</text>
+    <text x="56" y="196" font-size="11.5" fill="#CBD5E1">Solo datos estrictamente necesarios, exactos y seguros.</text>
+    <line x1="376" y1="184" x2="416" y2="184" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-b5)"/>
+
+    <rect x="424" y="152" width="372" height="64" rx="10" fill="#172033" stroke="#334155" stroke-width="1.2"/>
+    <text x="440" y="176" font-size="12.5" font-weight="700" fill="#E0F2FE">0 PII real · Poda de features · Parquet + SHA-256</text>
+    <text x="440" y="196" font-size="11.5" fill="#CBD5E1">Sin nombres/tarjetas; solo 34 señales justificadas en CV.</text>
+    <line x1="796" y1="184" x2="836" y2="184" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-b5)"/>
+
+    <rect x="844" y="152" width="316" height="64" rx="10" fill="#0B2922" stroke="#10B981" stroke-width="1.2"/>
+    <text x="860" y="176" font-size="12.5" font-weight="700" fill="#A7F3D0">Privacidad desde el diseño</text>
+    <text x="860" y="196" font-size="11.5" fill="#D1FAE5">Reduce exposición si alguien accede a los datos.</text>
+
+    <!-- ROW 2: Art. 6 + Recital 47 -->
+    <rect x="40" y="226" width="336" height="64" rx="10" fill="#172033" stroke="#0284C7" stroke-width="1.3"/>
+    <text x="56" y="250" font-size="13.5" font-weight="700" fill="#F8FAFC">Art. 6 + Cons. 47 · Base Legal</text>
+    <text x="56" y="270" font-size="11.5" fill="#CBD5E1">Prevenir fraude es interés legítimo y protección contractual.</text>
+    <line x1="376" y1="258" x2="416" y2="258" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-b5)"/>
+
+    <rect x="424" y="226" width="372" height="64" rx="10" fill="#172033" stroke="#334155" stroke-width="1.2"/>
+    <text x="440" y="250" font-size="12.5" font-weight="700" fill="#E0F2FE">Finalidad exclusiva antifraude (no comercial)</text>
+    <text x="440" y="270" font-size="11.5" fill="#CBD5E1">Prohibido reciclar puntajes de fraude para marketing o crédito.</text>
+    <line x1="796" y1="258" x2="836" y2="258" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-b5)"/>
+
+    <rect x="844" y="226" width="316" height="64" rx="10" fill="#0B2922" stroke="#10B981" stroke-width="1.2"/>
+    <text x="860" y="250" font-size="12.5" font-weight="700" fill="#A7F3D0">Uso proporcional y legítimo</text>
+    <text x="860" y="270" font-size="11.5" fill="#D1FAE5">Protege tu dinero sin invadir otros fines.</text>
+
+    <!-- ROW 3: Art. 22 (Focal Accent!) -->
+    <rect x="40" y="300" width="336" height="72" rx="10" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="1.8"/>
+    <text x="56" y="324" font-size="13.5" font-weight="800" fill="#FFFFFF">Art. 22 · Decisiones Automatizadas ★</text>
+    <text x="56" y="344" font-size="11.5" fill="#DDD6FE">Ningún bloqueo sin lógica clara ni recurso humano.</text>
+    <text x="56" y="361" font-size="11" fill="#A5B4FC">Exige explicación significativa e intervención humana.</text>
+    <line x1="376" y1="336" x2="416" y2="336" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-b5)"/>
+
+    <rect x="424" y="300" width="372" height="72" rx="10" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="1.6"/>
+    <text x="440" y="324" font-size="12.5" font-weight="700" fill="#FFFFFF">SHAP Reason Codes + Banda Ámbar (Step-Up)</text>
+    <text x="440" y="344" font-size="11.5" fill="#E0E7FF">Motivos concretos por compra (CVV, IP, VPN) y reto</text>
+    <text x="440" y="361" font-size="11.5" fill="#C7D2FE">humano en vez de rechazo ciego (99.4% sin bloqueo duro).</text>
+    <line x1="796" y1="336" x2="836" y2="336" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr-b5)"/>
+
+    <rect x="844" y="300" width="316" height="72" rx="10" fill="#0B2922" stroke="#10B981" stroke-width="1.5"/>
+    <text x="860" y="324" font-size="12.5" font-weight="700" fill="#6EE7B7">Explicación y revisión humana</text>
+    <text x="860" y="344" font-size="11.5" fill="#D1FAE5">Puedes saber por qué se frenó tu pago</text>
+    <text x="860" y="361" font-size="11.5" fill="#D1FAE5">y pedir que una persona lo revise.</text>
+
+    <!-- ROW 4: Art. 35 DPIA + customer_age ethical guardrail -->
+    <rect x="40" y="382" width="336" height="60" rx="10" fill="#2B1D0B" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="56" y="405" font-size="13.5" font-weight="700" fill="#FEF3C7">Art. 35 (DPIA) + No Discriminación</text>
+    <text x="56" y="425" font-size="11.5" fill="#FDE68A">Evaluar riesgos antes de producción y evitar sesgos.</text>
+    <line x1="376" y1="412" x2="416" y2="412" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-b5)"/>
+
+    <rect x="424" y="382" width="372" height="60" rx="10" fill="#2B1D0B" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="440" y="405" font-size="12.5" font-weight="700" fill="#FEF3C7">Dilema real: customer_age (#6 en SHAP)</text>
+    <text x="440" y="425" font-size="11.5" fill="#FDE68A">No usar edad para bloqueos duros; modelo retador sin edad.</text>
+    <line x1="796" y1="412" x2="836" y2="412" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-b5)"/>
+
+    <rect x="844" y="382" width="316" height="60" rx="10" fill="#0B2922" stroke="#10B981" stroke-width="1.2"/>
+    <text x="860" y="405" font-size="12.5" font-weight="700" fill="#A7F3D0">Trato justo y protección activa</text>
+    <text x="860" y="425" font-size="11.5" fill="#D1FAE5">Protege a mayores sin castigar su acceso.</text>
+  </g>
+</svg>

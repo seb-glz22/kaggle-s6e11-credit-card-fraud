@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="seg6-sr-title seg6-sr-desc">
+  <title id="seg6-sr-title">Marco Fed SR 11-7: Los 3 Pilares y las 5 Fases hacia Producción Bancaria</title>
+  <desc id="seg6-sr-desc">Esquema de gobierno de riesgo de modelos bancarios bajo SR 11-7: muestra los tres pilares fundamentales (Desarrollo sólido, Validación independiente o Effective Challenge y Gobernanza continua) sosteniendo las cinco fases Stage-Gate del proyecto antifraude desde PoC hasta Shadow Mode, Canary y operación Champion-Challenger.</desc>
+  <defs>
+    <linearGradient id="bg-s6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#111D35"/>
+    </linearGradient>
+    <linearGradient id="bar-s6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <marker id="arr-s6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#38BDF8"/>
+    </marker>
+    <clipPath id="clip-s6">
+      <rect x="12" y="12" width="1176" height="446" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <rect x="12" y="12" width="1176" height="446" rx="18" fill="url(#bg-s6)"/>
+  <g clip-path="url(#clip-s6)">
+    <rect x="12" y="12" width="1176" height="6" fill="url(#bar-s6)"/>
+  </g>
+  <rect x="12" y="12" width="1176" height="446" rx="18" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <rect x="40" y="34" width="352" height="26" rx="13" fill="#1E293B" stroke="#A78BFA" stroke-width="1" stroke-opacity="0.7"/>
+    <circle cx="56" cy="47" r="4" fill="#A78BFA"/>
+    <text x="68" y="51" font-size="11" font-weight="700" letter-spacing="0.8" fill="#EDE9FE">GOBIERNO BANCARIO · FED SR 11-7 (MRM)</text>
+
+    <text x="40" y="88" font-size="22.5" font-weight="800" fill="#F8FAFC">Cómo pasa un modelo de laboratorio a producción bancaria sin volar a ciegas</text>
+    <text x="40" y="109" font-size="13" fill="#94A3B8">Los 3 pilares de SR 11-7 sosteniendo las 5 fases Stage-Gate, separación RACI y vigilancia continua de deriva (PSI)</text>
+
+    <!-- TOP ROW: 3 Pillars of SR 11-7 -->
+    <text x="40" y="138" font-size="11" font-weight="700" letter-spacing="0.7" fill="#7DD3FC">LOS 3 PILARES DE SR 11-7</text>
+
+    <!-- Pillar 1 -->
+    <rect x="40" y="148" width="356" height="122" rx="12" fill="#172033" stroke="#0284C7" stroke-width="1.4"/>
+    <rect x="56" y="162" width="94" height="20" rx="5" fill="#0C4A6E"/>
+    <text x="103" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7DD3FC">PILAR 1</text>
+    <text x="56" y="204" font-size="14" font-weight="700" fill="#FFFFFF">Desarrollo e Implementación</text>
+    <text x="56" y="224" font-size="11.5" fill="#CBD5E1">• Datos limpios sin fuga · Outliers justificados</text>
+    <text x="56" y="241" font-size="11.5" fill="#CBD5E1">• Reproducibilidad total (SEED=42 + SHA-256)</text>
+    <text x="56" y="258" font-size="11.5" fill="#7DD3FC">• Limitaciones declaradas con transparencia</text>
+
+    <!-- Pillar 2 (Focal) -->
+    <rect x="422" y="148" width="356" height="122" rx="12" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="1.7"/>
+    <rect x="438" y="162" width="160" height="20" rx="5" fill="#4C1D95"/>
+    <text x="518" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#DDD6FE">PILAR 2 · CLAVE</text>
+    <text x="438" y="204" font-size="14" font-weight="700" fill="#FFFFFF">Validación (Effective Challenge)</text>
+    <text x="438" y="224" font-size="11.5" fill="#E0E7FF">• Revisado por un equipo independiente</text>
+    <text x="438" y="241" font-size="11.5" fill="#E0E7FF">• Backtest Out-of-Time (OOT) + retadores</text>
+    <text x="438" y="258" font-size="11.5" fill="#C4B5FD">• Contrasta predicho vs. fraude real ocurrido</text>
+
+    <!-- Pillar 3 -->
+    <rect x="804" y="148" width="356" height="122" rx="12" fill="#0B2922" stroke="#10B981" stroke-width="1.4"/>
+    <rect x="820" y="162" width="94" height="20" rx="5" fill="#065F46"/>
+    <text x="867" y="176" text-anchor="middle" font-size="10.5" font-weight="800" fill="#A7F3D0">PILAR 3</text>
+    <text x="820" y="204" font-size="14" font-weight="700" fill="#FFFFFF">Gobernanza y Monitoreo</text>
+    <text x="820" y="224" font-size="11.5" fill="#D1FAE5">• Matriz RACI (Riesgo / Legal / Tech / Ops)</text>
+    <text x="820" y="241" font-size="11.5" fill="#D1FAE5">• Inventario de modelos y control de cambios</text>
+    <text x="820" y="258" font-size="11.5" fill="#6EE7B7">• Alertas vivas: PSI &gt; 0.25 · Calibración ±15%</text>
+
+    <!-- BOTTOM ROW: 5 Stage-Gates -->
+    <text x="40" y="302" font-size="11" font-weight="700" letter-spacing="0.7" fill="#6EE7B7">HOJA DE RUTA POR ETAPAS (STAGE-GATES CON CRITERIO GO / NO-GO)</text>
+
+    <!-- Stage 1 -->
+    <rect x="40" y="314" width="204" height="122" rx="10" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1.5"/>
+    <text x="54" y="336" font-size="11" font-weight="800" fill="#6EE7B7">FASE 1 · COMPLETADA</text>
+    <text x="54" y="358" font-size="13.5" font-weight="700" fill="#FFFFFF">PoC Validada</text>
+    <text x="54" y="378" font-size="11" fill="#D1FAE5">5-Fold CV · 7A Blend</text>
+    <text x="54" y="394" font-size="11" fill="#D1FAE5">SHAP + 0 fugas</text>
+    <text x="54" y="420" font-size="11" font-weight="700" fill="#A7F3D0">ROC 0.9478 ✓</text>
+
+    <line x1="244" y1="375" x2="262" y2="375" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-s6)"/>
+
+    <!-- Stage 2 -->
+    <rect x="269" y="314" width="204" height="122" rx="10" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+    <text x="283" y="336" font-size="11" font-weight="800" fill="#7DD3FC">FASE 2 · SEM 1–4</text>
+    <text x="283" y="358" font-size="13.5" font-weight="700" fill="#FFFFFF">Calibración Real</text>
+    <text x="283" y="378" font-size="11" fill="#CBD5E1">card_id + CatBoost</text>
+    <text x="283" y="394" font-size="11" fill="#CBD5E1">Costos reales + DPIA</text>
+    <text x="283" y="420" font-size="11" font-weight="700" fill="#93C5FD">Go: Batir OOT 3m</text>
+
+    <line x1="473" y1="375" x2="491" y2="375" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-s6)"/>
+
+    <!-- Stage 3 -->
+    <rect x="498" y="314" width="204" height="122" rx="10" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+    <text x="512" y="336" font-size="11" font-weight="800" fill="#C4B5FD">FASE 3 · SEM 5–8</text>
+    <text x="512" y="358" font-size="13.5" font-weight="700" fill="#FFFFFF">Shadow Mode</text>
+    <text x="512" y="378" font-size="11" fill="#CBD5E1">ONNX + Feature Store</text>
+    <text x="512" y="394" font-size="11" fill="#CBD5E1">100% en sombra (0 bloq.)</text>
+    <text x="512" y="420" font-size="11" font-weight="700" fill="#DDD6FE">Go: P99 &lt; 50ms · PSI&lt;.1</text>
+
+    <line x1="702" y1="375" x2="720" y2="375" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-s6)"/>
+
+    <!-- Stage 4 -->
+    <rect x="727" y="314" width="204" height="122" rx="10" fill="#172033" stroke="#F59E0B" stroke-width="1.3"/>
+    <text x="741" y="336" font-size="11" font-weight="800" fill="#FCD34D">FASE 4 · SEM 9–12</text>
+    <text x="741" y="358" font-size="13.5" font-weight="700" fill="#FFFFFF">Canary 3 Bandas</text>
+    <text x="741" y="378" font-size="11" fill="#CBD5E1">5% → 25% → 100% real</text>
+    <text x="741" y="394" font-size="11" fill="#CBD5E1">Prueba A/B en vivo</text>
+    <text x="741" y="420" font-size="11" font-weight="700" fill="#FDE68A">Go: ↓ USD · Fricción OK</text>
+
+    <line x1="931" y1="375" x2="949" y2="375" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-s6)"/>
+
+    <!-- Stage 5 -->
+    <rect x="956" y="314" width="204" height="122" rx="10" fill="#172033" stroke="#10B981" stroke-width="1.3"/>
+    <text x="970" y="336" font-size="11" font-weight="800" fill="#6EE7B7">FASE 5 · CONTINUA</text>
+    <text x="970" y="358" font-size="13.5" font-weight="700" fill="#FFFFFF">MRM Permanente</text>
+    <text x="970" y="378" font-size="11" fill="#CBD5E1">Champion-Challenger</text>
+    <text x="970" y="394" font-size="11" fill="#CBD5E1">Auditoría anual + PSI</text>
+    <text x="970" y="420" font-size="11" font-weight="700" fill="#A7F3D0">Reentreno por gatillo</text>
+  </g>
+</svg>

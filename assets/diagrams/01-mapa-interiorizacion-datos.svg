@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="seg1-data-title seg1-data-desc">
+  <title id="seg1-data-title">Mapa Zero-Black-Box de Interiorización de Datos — 24 Variables en 5 Familias + 10 Pistas Derivadas</title>
+  <desc id="seg1-data-desc">Diagrama conceptual que agrupa las 24 variables originales del dataset bancario S6E11 en 5 familias humanas, muestra la conservación íntegra de outliers y la creación sin fuga de 10 variables derivadas para alimentar el motor antifraude.</desc>
+  <defs>
+    <linearGradient id="bg-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#111D35"/>
+    </linearGradient>
+    <linearGradient id="top-stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#34D399"/>
+    </marker>
+    <clipPath id="frame-clip">
+      <rect x="12" y="12" width="1176" height="516" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer frame safe for GitHub Light & Dark -->
+  <rect x="12" y="12" width="1176" height="516" rx="18" fill="url(#bg-card)"/>
+  <g clip-path="url(#frame-clip)">
+    <rect x="12" y="12" width="1176" height="6" fill="url(#top-stripe)"/>
+  </g>
+  <rect x="12" y="12" width="1176" height="516" rx="18" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <rect x="40" y="36" width="284" height="26" rx="13" fill="#1E293B" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.65"/>
+    <circle cx="56" cy="49" r="4" fill="#38BDF8"/>
+    <text x="68" y="53" font-size="11" font-weight="700" letter-spacing="0.8" fill="#E0F2FE">INTERIORIZACIÓN DE LA DATA · S6E11</text>
+
+    <text x="40" y="92" font-size="24" font-weight="800" fill="#F8FAFC">Cómo «ve» una compra el motor antifraude (24 señales base → 34 pistas limpias)</text>
+    <text x="40" y="114" font-size="13.5" fill="#94A3B8">699,960 transacciones auditadas · 1.67% fraude (58.88:1) · 0 nulos · 0 duplicados · 0 PII real · 100% outliers conservados</text>
+
+    <!-- LEFT ZONE: 5 Human Families (24 raw features) -->
+    <rect x="40" y="136" width="468" height="364" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+    <text x="60" y="162" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#7DD3FC">LAS 5 FAMILIAS DE VARIABLES ORIGINALES (24)</text>
+
+    <!-- Family 1 -->
+    <rect x="56" y="176" width="436" height="54" rx="10" fill="#172033" stroke="#0284C7" stroke-width="1.2"/>
+    <rect x="68" y="190" width="26" height="26" rx="6" fill="#0C4A6E"/>
+    <text x="81" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="#7DD3FC">$</text>
+    <text x="106" y="198" font-size="13" font-weight="700" fill="#F8FAFC">1. Dinero y Presión Monetaria (2)</text>
+    <text x="106" y="216" font-size="11.5" fill="#CBD5E1">amount_usd (patrón en U: card testing vs &gt;$90) · account_balance_usd</text>
+
+    <!-- Family 2 -->
+    <rect x="56" y="238" width="436" height="54" rx="10" fill="#172033" stroke="#6D28D9" stroke-width="1.2"/>
+    <rect x="68" y="252" width="26" height="26" rx="6" fill="#3B0764"/>
+    <text x="81" y="270" text-anchor="middle" font-size="12" font-weight="800" fill="#DDD6FE">v</text>
+    <text x="106" y="260" font-size="13" font-weight="700" fill="#F8FAFC">2. Velocidad, Ritmo y Distancia (4)</text>
+    <text x="106" y="278" font-size="11.5" fill="#CBD5E1">velocity_score · txn_count_last_24h · hours_since_last_txn · distance_km</text>
+
+    <!-- Family 3 -->
+    <rect x="56" y="300" width="436" height="54" rx="10" fill="#172033" stroke="#D97706" stroke-width="1.2"/>
+    <rect x="68" y="314" width="26" height="26" rx="6" fill="#451A03"/>
+    <text x="81" y="332" text-anchor="middle" font-size="12" font-weight="800" fill="#FDE68A">!</text>
+    <text x="106" y="322" font-size="13" font-weight="700" fill="#F8FAFC">3. Comercio, Autenticación e Historial (5)</text>
+    <text x="106" y="340" font-size="11.5" fill="#CBD5E1">merchant_risk_score · category · auth_method (12.9×) · cvv_retry (10.6×)</text>
+
+    <!-- Family 4 -->
+    <rect x="56" y="362" width="436" height="54" rx="10" fill="#172033" stroke="#DC2626" stroke-width="1.4"/>
+    <rect x="68" y="376" width="26" height="26" rx="6" fill="#450A0A"/>
+    <text x="81" y="394" text-anchor="middle" font-size="12" font-weight="800" fill="#FCA5A5">⚑</text>
+    <text x="106" y="384" font-size="13" font-weight="700" fill="#F8FAFC">4. Banderas de Alerta — Red, Geo y Estafa IA (6)</text>
+    <text x="106" y="402" font-size="11.5" fill="#CBD5E1">ip_mismatch · ai_scam · billing_mismatch · foreign · vpn · new_merchant</text>
+
+    <!-- Family 5 -->
+    <rect x="56" y="424" width="436" height="54" rx="10" fill="#172033" stroke="#475569" stroke-width="1.2"/>
+    <rect x="68" y="438" width="26" height="26" rx="6" fill="#1E293B"/>
+    <text x="81" y="456" text-anchor="middle" font-size="12" font-weight="800" fill="#CBD5E1">i</text>
+    <text x="106" y="446" font-size="13" font-weight="700" fill="#F8FAFC">5. Tiempo, Canal y Perfil de Cliente (7)</text>
+    <text x="106" y="464" font-size="11.5" fill="#CBD5E1">customer_age (7×) · card_age · hora/día · card_type · channel · device</text>
+
+    <!-- Arrow Left -> Center -->
+    <line x1="508" y1="318" x2="554" y2="318" stroke="#38BDF8" stroke-width="2.4" marker-end="url(#arr-sky)"/>
+
+    <!-- CENTER ZONE: 3 Golden Data Rules (Zero-Leakage Filter) -->
+    <rect x="560" y="136" width="320" height="364" rx="14" fill="#0F172A" stroke="#6D28D9" stroke-width="1.5"/>
+    <text x="580" y="162" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#C4B5FD">PREPARACIÓN SIN CAJAS NEGRAS</text>
+
+    <!-- Card C1: Outliers -->
+    <rect x="576" y="180" width="288" height="92" rx="10" fill="#2A1215" stroke="#EF4444" stroke-width="1.2"/>
+    <text x="592" y="202" font-size="12.5" font-weight="700" fill="#FECACA">Regla 1 · Conservar 100% Outliers</text>
+    <text x="592" y="222" font-size="11.5" fill="#E2E8F0">Los extremos concentran hasta 10.6×</text>
+    <text x="592" y="238" font-size="11.5" fill="#E2E8F0">más fraude. Recortarlos borraría</text>
+    <text x="592" y="254" font-size="11.5" fill="#FCA5A5">justamente la huella del ataque.</text>
+
+    <!-- Card C2: 10 Engineered Features -->
+    <rect x="576" y="284" width="288" height="104" rx="10" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.2"/>
+    <text x="592" y="306" font-size="12.5" font-weight="700" fill="#E0E7FF">Regla 2 · +10 Pistas Derivadas (CV)</text>
+    <text x="592" y="326" font-size="11.5" fill="#E2E8F0">• 8 frecuencias relativas (lo habitual</text>
+    <text x="592" y="342" font-size="11.5" fill="#E2E8F0">  vs. lo raro), calculadas por fold.</text>
+    <text x="592" y="360" font-size="11.5" fill="#E2E8F0">• 2 pistas de centavos (amount_cents</text>
+    <text x="592" y="376" font-size="11.5" fill="#C7D2FE">  e is_round_dollar .00).</text>
+
+    <!-- Card C3: Parquet + SHA256 -->
+    <rect x="576" y="400" width="288" height="84" rx="10" fill="#0B2922" stroke="#10B981" stroke-width="1.2"/>
+    <text x="592" y="422" font-size="12.5" font-weight="700" fill="#A7F3D0">Regla 3 · Parquet + Cero Fuga</text>
+    <text x="592" y="442" font-size="11.5" fill="#E2E8F0">-88.5% RAM · 24.2× lectura más rápida</text>
+    <text x="592" y="458" font-size="11.5" fill="#E2E8F0">Deriva train/test nula (≤0.0052σ)</text>
+    <text x="592" y="474" font-size="11.5" fill="#6EE7B7">Integridad verificada con SHA-256</text>
+
+    <!-- Arrow Center -> Right -->
+    <line x1="880" y1="318" x2="926" y2="318" stroke="#34D399" stroke-width="2.4" marker-end="url(#arr-em)"/>
+
+    <!-- RIGHT ZONE: Clean Output for Modeling -->
+    <rect x="932" y="136" width="228" height="364" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.5"/>
+    <text x="952" y="162" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#6EE7B7">LISTO PARA MODELAR</text>
+
+    <rect x="948" y="182" width="196" height="86" rx="10" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1.2"/>
+    <text x="1046" y="216" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">34</text>
+    <text x="1046" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#A7F3D0">Variables Limpias</text>
+    <text x="1046" y="256" text-anchor="middle" font-size="11" fill="#D1FAE5">24 originales + 10 ganadoras</text>
+
+    <rect x="948" y="284" width="196" height="92" rx="10" fill="#172033" stroke="#334155" stroke-width="1.2"/>
+    <text x="962" y="308" font-size="12" font-weight="700" fill="#F8FAFC">Distribución intacta</text>
+    <text x="962" y="328" font-size="11.5" fill="#CBD5E1">Sin SMOTE ni recortes:</text>
+    <text x="962" y="346" font-size="11.5" fill="#CBD5E1">preserva la tasa real de</text>
+    <text x="962" y="364" font-size="11.5" fill="#38BDF8" font-weight="700">1.67% fraude (calibrado)</text>
+
+    <rect x="948" y="392" width="196" height="92" rx="10" fill="#172033" stroke="#334155" stroke-width="1.2"/>
+    <text x="962" y="416" font-size="12" font-weight="700" fill="#F8FAFC">Contrato auditado</text>
+    <text x="962" y="436" font-size="11.5" fill="#CBD5E1">• id excluido de features</text>
+    <text x="962" y="454" font-size="11.5" fill="#CBD5E1">• Imputación defensiva</text>
+    <text x="962" y="472" font-size="11.5" fill="#CBD5E1">• Cero datos personales</text>
+  </g>
+</svg>

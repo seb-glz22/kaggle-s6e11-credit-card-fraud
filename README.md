@@ -1,12 +1,14 @@
 # Prevención Inteligente de Fraude en Tarjetas de Crédito (S6E11)
 
 [![Portfolio Web](https://img.shields.io/badge/GitHub%20Pages-Interactive%20Report-0284C7?style=flat-square)](https://seb-glz22.github.io/kaggle-s6e11-credit-card-fraud/)
+[![Documentación Zero-Black-Box](https://img.shields.io/badge/Documentaci%C3%B3n%20(ES)-Zero--Black--Box-6D28D9?style=flat-square&labelColor=0F1E36)](papers/documentacion-zero-black-box.md)
 [![ROC-AUC 5-Fold](https://img.shields.io/badge/ROC--AUC%20CV-0.94783%20%C2%B1%200.00301-6D28D9?style=flat-square)](#resultados-validados-en-5-fold-cv)
 [![PR-AUC OOF](https://img.shields.io/badge/PR--AUC%20OOF-0.51570%20(30.9%C3%97)-047857?style=flat-square)](#resultados-validados-en-5-fold-cv)
 [![Data Integrity](https://img.shields.io/badge/Data%20Archive-data.tar.xz%2035.23%20MiB%20%7C%20SHA--256%20Verified-0F1E36?style=flat-square)](outputs/DATA_ARCHIVAL_REPORT.md)
 
 Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Bancario** sobre **699,960 transacciones de entrenamiento** y **299,984 de calificación** (Kaggle Playground Series S6E11). Abarca desde ingeniería columnar en Apache Parquet y validación estratificada sin fuga de datos (*zero leakage*) hasta un **ensamble calibrado en espacio *log-odds*** (`40% LightGBM + 40% XGBoost + 20% HistGradientBoosting`), una **política operativa escalonada de tres bandas**, explicabilidad **SHAP** alineada con auditoría bancaria (Art. 22 GDPR) y hoja de ruta a producción bajo gobierno **SR 11-7**.
 
+- **Documentación Zero-Black-Box (ES):** [`papers/documentacion-zero-black-box.md`](papers/documentacion-zero-black-box.md) *(guía pedagógica completa en 7 capítulos sin cajas negras: interiorización de la data, modelos y ensamble Log-Odds, métricas y 3 bandas, lectura de las 10 gráficas, GDPR, Fed SR 11-7 y glosario bilingüe)*.
 - **Web interactiva de portafolio (GitHub Pages):** [`docs/index.html`](docs/index.html) *(simulador interactivo de 3 bandas, explorador de patrones de fraude, comparativa de modelos, inspector SHAP y galería con zoom de las 10 figuras 300 DPI)*.
 - **Reporte corporativo completo:** [`outputs/reporte_corporativo_fraude_s6e11.md`](outputs/reporte_corporativo_fraude_s6e11.md) · [`outputs/reporte_corporativo_fraude_s6e11.pdf`](outputs/reporte_corporativo_fraude_s6e11.pdf).
 - **Cuaderno técnico ejecutado (48 celdas, 0 errores):** [`s6e11_fraud_detection_pipeline.ipynb`](s6e11_fraud_detection_pipeline.ipynb).
@@ -53,6 +55,9 @@ Proyecto integral de **Ciencia de Datos, Machine Learning Tabular y Riesgo Banca
 ```text
 .
 ├── README.md                                  # Resumen ejecutivo, métricas y guía de publicación
+├── papers/
+│   └── documentacion-zero-black-box.md        # Documentación Zero-Black-Box completa (7 capítulos)
+├── assets/diagrams/                           # 5 diagramas vectoriales SVG (Light + Dark GitHub)
 ├── .gitignore                                 # Excluye datasets pesados, archivos comprimidos y cachés
 ├── s6e11_fraud_detection_pipeline.ipynb       # Pipeline completo reproducible (48 celdas, SEED=42)
 ├── docs/                                      # Sitio estático listo para GitHub Pages (/docs)
